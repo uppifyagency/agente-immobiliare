@@ -1,0 +1,36 @@
+{
+  "manifest_version": 3,
+  "name": "agente-immobiliare",
+  "version": "1.0",
+  "minimum_chrome_version": "138",
+  "description": "Legge i portali immobiliari e le aree riservate per il motore di agente-immobiliare, nel Chrome dell'agenzia e senza debug remoto.",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEArXeYTQEFzOTmJLZMOmJio8wUUf6h09UBg3D1DO7zvJrkakyTGCqFtqFrf4YgMIJzmFlOneTh/AW977qx7H530wddsrocGUNtLmNe3VOx25a+RlB7rcppLZIOFra2yGihDeRF8DO+D2UvIWJRxOW6jh2LnT1GjEDJoszQtaC2ViaGrWPiXiPUVeAa4jnIYDoxQnUJDRODPud11MCM4XLIx2/NnlkibPg79MFKjl9eB5eIZkOxDQ4xY8scSMdUDgisSS3IgAnIVNrdadRtqajHEuWH8S5vqLEOaS9DxOW5ZzB8Y7XfyopVIpvw4TvF3oaUKvQA/pUiSgYmcNLmeWHG1QIDAQAB",
+  "permissions": [
+    "tabs",
+    "userScripts",
+    "nativeMessaging",
+    "storage",
+    "alarms"
+  ],
+  "host_permissions": [
+    "https://www.astalegale.net/*",
+    "https://*.bakeca.it/*",
+    "https://www.casa.it/*",
+    "https://www.gate-away.com/*",
+    "https://www.idealista.it/*",
+    "https://www.immobiliare.it/*",
+    "https://www.properstar.it/*",
+    "https://www.subito.it/*",
+    "https://www.wikicasa.it/*",
+    "https://gestionale.immobiliare.it/*",
+    "https://areariservata.subito.it/*",
+    "https://inserimento.subito.it/*",
+    "https://impresapiu.subito.it/*",
+    "https://aziende.subito.it/*",
+    "https://www2.subito.it/*",
+    "https://tavolare.regione.fvg.it/*"
+  ],
+  "background": {
+    "service_worker": "ponte.js"
+  }
+}
