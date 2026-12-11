@@ -1,0 +1,17 @@
+# Funzioni dell'agente
+
+Una riga per funzione. La casella è spuntata solo quando la prova è stata eseguita e la colonna "Prova" dice il comando
+e il risultato. Le prove dal vivo sono del 12/12/2026, su un Mac con Chrome 158 e Python 3.12.
+
+| # | Funzione | Stato | Prova |
+|---|---|---|---|
+| 1 | Ricerca su 13 portali (immobiliare, idealista, casa.it, wikicasa, subito, bakeca, cercacasa, casadaprivato, tuttocasa, gate-away, properstar, astalegale, astegiudiziarie) | [x] | Offline: `python3 -m pytest -q` dà 297 passati e 2 saltati (solo Windows), con Python 3.12 e 3.10. Dal vivo, strumento `cerca` del server MCP su stdio, 1 pagina: immobiliare Bologna 1902, idealista Bologna 1418, wikicasa Bologna 820, cercacasa Bologna 352, properstar Bologna 47, tuttocasa Bologna 1548, astalegale Bologna 15, astegiudiziarie Provincia di Bologna 24, subito Cervia (RA) 269, bakeca Cervia (RA) 30, casadaprivato Cervia (RA) 33 annunci sul portale. **Non provati dal vivo in questa PR:** casa.it (403 DataDome) e gate-away (verifica Cloudflare) nel profilo Chrome temporaneo della prova; le loro prove offline passano. |
+| 2 | Orchestrazione di Chrome: estensione, native messaging, userScripts, eventi JS input/change/blur/keyup | [x] parziale, senza eventi JS | `python3 plugin/installa_ponte.py` scrive l'host `it.uppify.agente_immobiliare` e l'estensione `agente-immobiliare` (id `ldckcjmogccphjflbnbbnmnlnigbjffa`). Con l'estensione caricata, `stato_ponte()` risponde `{"ponte": "funziona", "script_utente": "acceso"}` e le ricerche dal vivo della riga 1 su immobiliare, idealista, subito e bakeca passano dal ponte (properstar e wikicasa anche loro via Chrome). `tests/test_estensione.py` e `tests/test_ponte.py` provano estensione e host offline. **Eventi JS input/change/blur/keyup non provati:** stanno nella compilazione degli annunci (riga 7), che arriva con la sua PR. Limite: l'estensione era caricata in un profilo temporaneo via `Extensions.loadUnpacked`, non con i clic in `chrome://extensions` di un profilo normale. |
+| 3 | Tavolare con token di sessione cifrato, Windows e Mac | [x] parziale, solo Mac | `python3 -m pytest -q tests/test_segreti.py tests/test_tavolare.py`: 9 passati, 1 saltato. Il test vero sul Portachiavi salva, legge, aggiorna e cancella una voce di prova del servizio `agente-immobiliare`. **Windows non provato:** il test DPAPI salta su Mac; il codice DPAPI è quello già in uso, spostato dietro `motore/portali/segreti.py`. Il login SPID non è provato: serve la persona configurata in `AGENTE_IMMOBILIARE_TAVOLARE_SPID`. |
+| 4 | Foglio dei pignoramenti dal Tavolare | [x] | `python3 -m pytest -q tests/test_giornale.py`: 15 passati. Da riga di comando, con `AGENTE_IMMOBILIARE_UFFICIO_TAVOLARE=Gorizia` e una pratica sintetica: `python3 -m motore.portali.giornale foglio` scrive `Pignoramenti_Gorizia_2026_2026-12-12.xlsx` dal modello vuoto, con titolo "PIGNORAMENTI IMMOBILIARI GORIZIA 2026", la pratica 20/2026 a priorità alta e l'importo del precetto. La raccolta dal Tavolare vero non è provata: serve l'accesso SPID. |
+| 5 | Configurazione guidata | [ ] | PR successiva. Oggi la sostituiscono le variabili d'ambiente del README. |
+| 6 | CRM Delera completo | [ ] | PR successiva. |
+| 7 | Annunci su Getrix, idealista e ponte su subito | [ ] | PR successiva. |
+| 8 | Bot Telegram | [ ] | PR successiva. |
+| 9 | Benvenuto e controllo dell'installazione | [ ] | PR successiva. |
+| 10 | Vetrina: README, SVG animati, documentazione, landing | [ ] | PR successiva. Questa PR ha solo un README minimo. |
