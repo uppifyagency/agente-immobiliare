@@ -1,0 +1,18 @@
+[project]
+name = "agente-immobiliare"
+version = "0.1.0"
+description = "Agente immobiliare per le agenzie partner Delera: ricerca sui portali, Tavolare, foglio dei pignoramenti."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+dependencies = [
+    "openpyxl",   # foglio dei pignoramenti
+    "Pillow",     # chiesto per le immagini; oggi nessun modulo lo importa
+    "pymupdf",    # pagine PDF dei titoli del Tavolare (giornale.py)
+]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
