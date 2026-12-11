@@ -1,0 +1,124 @@
+(function ($) {
+
+    'use strict';
+
+    var $win = $(window),
+            $doc = $(document),
+            $hBody = $('html, body');
+
+    var c, currentScrollTop = 0,
+            header = $('header.scroll');
+
+    $win.on('scroll', function () {
+        var a = $win.scrollTop();
+        var b = header.height();
+
+        currentScrollTop = a;
+
+        if (c < currentScrollTop && a > b + b) {
+            header.removeClass('nav-down').addClass('nav-up', 200);
+        }
+        else if (c > currentScrollTop && !(a <= b)) {
+            header.removeClass('nav-up').addClass('nav-down', 200);
+        }
+        else if (c = currentScrollTop) {
+            header.removeClass('nav-down')
+        }
+        c = currentScrollTop;
+    });
+
+    /* Smooth scroll on click */
+    $doc.on('click', '.sub-menu-wrapper .sub-menu a[href^="#"]', function (event) {
+        event.preventDefault();
+
+        $hBody.animate({
+            scrollTop: $($.attr(this, 'href')).offset().top
+        }, 2000);
+    });
+
+    var $sideNav = $('.sidenav');
+    $sideNav.slimscroll({
+        allowPageScroll: true,
+        wheelStep: 10
+    });
+
+    var $openBtn = $('.open-btn');
+    $openBtn.on('click', function () {
+        $('.sidenav').addClass('open')
+    });
+
+    var $closeBtn = $('.closebtn');
+    $closeBtn.on('click', function () {
+        $('.sidenav').removeClass('open')
+    });
+
+    var $forgotPassLink = $('.forget-pass'),
+            $newAccountLink = $('.new-account'),
+            $loginLink = $('.log'),
+            $fpBox = $('.forgot-password'),
+            $loginBox = $('.login-wrapper'),
+            $accountBox = $('.create-new-account');
+
+    $forgotPassLink.on('click', function () {
+
+        $fbBox.removeClass('hide');
+        $loginBox.addClass('hide');
+    });
+
+    $newAccountLink.on('click', function () {
+        $accountBox.removeClass('hide');
+        $loginBox.addClass('hide');
+    });
+
+    $loginLink.on('click', function () {
+        $loginBox.removeClass('hide');
+        $accountBox.addClass('hide');
+        $fpBox.addClass('hide');
+    });
+
+    /* tabbed content */
+    var $tabContent = $('.tab_content'),
+            $tabHeading = $('.tab_drawer_heading'),
+            $tabLi = $('ul.tabs li');
+
+    $tabContent.hide();
+    $(".tab_content:first").show();
+
+    /* if in tab mode */
+    $tabLi.on('click', function () {
+
+        $tabContent.hide();
+        var activeTab = $(this).attr("rel");
+        $("#" + activeTab).fadeIn();
+
+        $tabLi.removeClass("active");
+        $(this).addClass("active");
+
+        $tabHeading.removeClass("d_active");
+        $(".tab_drawer_heading[rel^='" + activeTab + "']").addClass("d_active");
+    });
+
+    /* if in drawer mode */
+    $tabHeading.on('click', function () {
+
+        $tabContent.hide();
+        var d_activeTab = $(this).attr("rel");
+        $("#" + d_activeTab).fadeIn();
+
+        $tabHeading.removeClass("d_active");
+        $(this).addClass("d_active");
+
+        $tabLi.removeClass("active");
+        $("ul.tabs li[rel^='" + d_activeTab + "']").addClass("active");
+    });
+
+    /* Extra class "tab_last" to add border to right side of last tab */
+    $tabLi.last().addClass("tab_last");
+
+    var $counter = $('.counter');
+    $counter.counterUp({
+        delay: 10,
+        time: 3000
+    });
+
+})(jQuery);

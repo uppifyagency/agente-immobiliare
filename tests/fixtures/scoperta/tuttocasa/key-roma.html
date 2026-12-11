@@ -1,0 +1,743 @@
+
+<!doctype html>
+<html lang="it">
+    <head>
+        <title>TuttoCasa | Immobili</title>
+    </head>
+    <body>
+        <header class="fifth-header scroll">
+    <nav class="navbar navbar-default">
+        <div class="navbar-header">
+            <button type="button" class="open-btn navbar-toggle collapsed" data-toggle="collapse" data-target="#bs-example-navbar-collapse-1" aria-expanded="false">
+                <span class="icon-bar"></span>
+            </button>
+            <a href="/" class="logo" title="TuttoCasa">  
+                <img src="/assets/images/logo.png" alt="TuttoCasa" title="TuttoCasa">
+            </a>
+        </div>
+        <div class="collapse navbar-collapse nopad" id="bs-example-navbar-collapse-1">
+            <ul class="nav navbar-nav text-uppercase font1">
+                <li><a href="/" title="Home">Home</a></li>
+                <li ><a href="/agenzie" title="Agenzie">Agenzie</a></li>
+                                <li ><a href="/chi-siamo" title="Chi siamo">Chi siamo</a></li>
+            </ul>
+        </div>
+        <div class="header-right">
+            <ul>
+                                    <li class="hidden-xs">
+                        <a href="/registrazione" title="Registrati"><i class="fa fa-user-plus"></i> <span>Registrati</span></a>
+                    </li>
+                    <li class="btn-2 btn-3">
+                        <a href="/accesso" title="Accedi"><span>Accedi</span></a>
+                    </li>
+                            </ul>
+        </div>
+        <div id="mySidenav" class="sidenav font1">
+    <div class="closebtn-wrapper">
+        <p class="closebtn">
+            <span></span>
+        </p>
+    </div>
+    <div class="panel-group" id="accordion">
+        <div class="panel panel-default">
+            <div class="panel-heading">
+                <h4 class="panel-title">
+                    <a href="/" title="Home">Home</a>
+                    <a href="/agenzie" title="Agenzie">Agenzie</a>
+                                        <a href="/chi-siamo" title="Chi siamo">Chi siamo</a>
+                </h4>
+            </div>
+        </div>
+    </div>
+</div>    </nav>
+</header>
+<section class="search-bar section-padding index list-search">
+    <form action="/index.php" method="get">
+        <input type="hidden" name="act" value="annunci"/>
+        <input type="hidden" name="agenzia" value="no"/>
+        <div class="row">
+            <div class="col-md-4">
+                <input type="text" id="location" name="key" minlength="3" pattern=".{3,}" value="roma" placeholder="Cerca per provincia, città o zona" required="required">
+            </div>
+            <div class="col-md-2 col-sm-4 col-xs-6">
+                <select id="contratto" name="contratto">
+                                            <option value="1" >Vendita</option>
+                                            <option value="2" >Affitto</option>
+                                            <option value="3" >Affitto vacanze</option>
+                                    </select>
+            </div>
+            <div class="col-md-2 col-sm-4 col-xs-6">
+                <select id="tipologia" name="tipologia">
+                                                                                                                                <optgroup label="Residenziali">
+                                                        <option label="Appartamento" value="1" >Appartamento</option>
+                                                                            <option label="Loft/open space" value="2" >Loft/open space</option>
+                                                                            <option label="Attico" value="3" >Attico</option>
+                                                                            <option label="Mansarda" value="4" >Mansarda</option>
+                                                                            <option label="Camere" value="5" >Camere</option>
+                                                                            <option label="Casa indipendente" value="6" >Casa indipendente</option>
+                                                                            <option label="Casa semi-indipendente" value="7" >Casa semi-indipendente</option>
+                                                                            <option label="Villetta" value="8" >Villetta</option>
+                                                                            <option label="Villetta a schiera" value="9" >Villetta a schiera</option>
+                                                                            <option label="Villetta a schiera angolare" value="10" >Villetta a schiera angolare</option>
+                                                                            <option label="Viareggina" value="11" >Viareggina</option>
+                                                                            <option label="Villa" value="12" >Villa</option>
+                                                                            <option label="Terratetto" value="13" >Terratetto</option>
+                                                                            <option label="Palazzo" value="14" >Palazzo</option>
+                                                                            <option label="Rustico" value="15" >Rustico</option>
+                                                                            <option label="Colonica" value="16" >Colonica</option>
+                                                                            <option label="Fienile" value="17" >Fienile</option>
+                                                                            <option label="Cascinale" value="18" >Cascinale</option>
+                                                                            <option label="Residence" value="19" >Residence</option>
+                                                                            <option label="Baita/chalet/trullo/stazzo" value="20" >Baita/chalet/trullo/stazzo</option>
+                                                                            <option label="Fabbricato" value="21" >Fabbricato</option>
+                                                                            <option label="Garage/box/posto auto" value="22" >Garage/box/posto auto</option>
+                                                                            <option label="Castello/torre" value="23" >Castello/torre</option>
+                                                                            <option label="Seminterrato" value="24" >Seminterrato</option>
+                                                                            <option label="Multiproprietà" value="25" >Multiproprietà</option>
+                                                                            <option label="Duplex" value="26" >Duplex</option>
+                                                                            <option label="Porzione di casa" value="27" >Porzione di casa</option>
+                                                                            <option label="Posto barca" value="28" >Posto barca</option>
+                                                                            <option label="Azienda agricola" value="48" >Azienda agricola</option>
+                                                                            <option label="Altro" value="53" >Altro</option>
+                                                                                                            </optgroup>
+                                                                                    <optgroup label="Uffici-Fondi commerciali">
+                                                        <option label="Ufficio" value="29" >Ufficio</option>
+                                                                            <option label="Capannone" value="30" >Capannone</option>
+                                                                            <option label="Laboratorio" value="31" >Laboratorio</option>
+                                                                            <option label="Fondo" value="32" >Fondo</option>
+                                                                            <option label="Fondo commerciale" value="33" >Fondo commerciale</option>
+                                                                            <option label="Fondo artigianale" value="34" >Fondo artigianale</option>
+                                                                            <option label="Magazzino" value="35" >Magazzino</option>
+                                                                            <option label="Negozio" value="36" >Negozio</option>
+                                                                            <option label="Show room" value="37" >Show room</option>
+                                                                            <option label="Altro" value="54" >Altro</option>
+                                                                                                            </optgroup>
+                                                                                    <optgroup label="Attivita'">
+                                                        <option label="Azienda agricola" value="38" >Azienda agricola</option>
+                                                                            <option label="Albergo/hotel" value="39" >Albergo/hotel</option>
+                                                                            <option label="Ristorazione" value="40" >Ristorazione</option>
+                                                                            <option label="Attività commerciale" value="41" >Attività commerciale</option>
+                                                                            <option label="Azienda agrituristica" value="42" >Azienda agrituristica</option>
+                                                                            <option label="Attività artigianale" value="43" >Attività artigianale</option>
+                                                                            <option label="Attività industriale" value="44" >Attività industriale</option>
+                                                                            <option label="Residence" value="45" >Residence</option>
+                                                                            <option label="Bar" value="46" >Bar</option>
+                                                                            <option label="Discoteca" value="47" >Discoteca</option>
+                                                                            <option label="Altro" value="55" >Altro</option>
+                                                                                                            </optgroup>
+                                                                                    <optgroup label="Terreni">
+                                                        <option label="Terreno agricolo" value="49" >Terreno agricolo</option>
+                                                                            <option label="Terreno edificabile" value="50" >Terreno edificabile</option>
+                                                                            <option label="Terreno industriale" value="51" >Terreno industriale</option>
+                                                                            <option label="Annesso agricolo" value="52" >Annesso agricolo</option>
+                                                                            <option label="Altro" value="56" >Altro</option>
+                                            </optgroup>
+                </select>
+            </div>
+            <div class="col-md-2 col-sm-4 col-xs-6">
+                <input type="number"  name="prezzoda" step="100" placeholder="Prezzo da" title="Prezzo da">
+            </div>
+            <div class="col-md-2 col-sm-4 col-xs-6">
+                <input type="number"  name="prezzoa" step="100" placeholder="Prezzo a" title="Prezzo a">
+            </div>
+            <div class="col-md-2 col-sm-4 col-xs-6">
+                <input type="number"  name="mqda" step="10" placeholder="Superficie da" title="Superficie da">
+            </div>
+            <div class="col-md-2 col-sm-4 col-xs-6">
+                <input type="number"  name="mqa" step="10" placeholder="Superficie a" title="Superficie a">
+            </div>
+            <div class="col-md-2 col-sm-4 col-xs-6">
+                <input type="number"  name="vanida" step="1" placeholder="Vani da" title="Vani da">
+            </div>
+            <div class="col-md-2 col-sm-4 col-xs-6">
+                <input type="number"  name="vania" step="1" placeholder="Vani a" title="Vani a">
+            </div>
+            <div class="col-md-2 col-sm-4">
+                <ul class="amenities">
+                    <li>
+                        <label>Solo <strong>Annunci di Privati</strong>
+                            <input type="checkbox" name="privati" value="1" >
+                            <span class="checkmark"></span>
+                        </label>
+                    </li>
+                </ul>
+            </div>
+            <div class="col-md-2 col-sm-12">
+                <button type="submit" class="blue btn-1">
+                    <span><i class="fa fa-search"></i> Cerca</span>
+                </button>
+            </div>
+        </div>
+    </form>
+</section>
+        <section class="property-list-sidebar-wrapper text-center index section-padding pt-40">
+        <div class="container">
+                        <h2 class="main-title">
+                Immobili                                    <br/>
+                    <small>"roma"</small>
+                            </h2>
+            <div class="row">
+                <div class="col-xs-12 col-sm-7 col-md-9 nopad">
+                                            <div class="col-xs-12 col-sm-12 col-md-12">
+                            <div class="property-grids-filter">
+                                <div class="row">
+                                    <div class="col-xs-12 col-sm-12 col-md-7">
+                                        <h3 class="text-left">6.133 annunci trovati</h3>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                                                                                <div class="col-md-12 col-sm-12 col-xs-12">
+                                <div class="property-list">
+                                    <div class="row">
+                                        <div class="col-xs-12 col-sm-12 col-md-4">
+                                            <figure>
+                                                <a href="/dettagli/2656398" title="Appartamento in vendita a Roma (RM)">
+                                                    <img src="https://cdn5.gestim.biz/custom/02414/foto/2026/11/20261114122729-17.jpeg" title="Appartamento in vendita a Roma (RM)" alt="Appartamento in vendita a Roma (RM)" class="annunci_img">
+                                                    <span class="rent bg1">vendita</span>
+                                                    <span class="overlay-1"></span>
+                                                </a>
+                                            </figure>
+                                        </div>
+                                        <div class="col-xs-12 col-sm-12 col-md-8">
+                                            <div class="property-list-detail text-left">
+                                                <div class="property-title">
+                                                    <h5>
+                                                        <a href="/dettagli/2656398" title="Appartamento in vendita a Roma (RM)">Appartamento</a>
+                                                        <small>Roma (RM)</small>
+                                                    </h5>
+                                                    <h6><strong>€ 469.000</strong></h6>
+                                                </div>
+                                                <p>Pigneto - Il fascino di una casa d'epoca, 130 mq all'ultimo piano nel verde
+Il fascino delle case romane di un tempo,...</p>
+                                                <ul>
+                                                                                                            <li>4 Vani</li>
+                                                                                                                                                                <li>131 M<sup>2</sup></li>
+                                                                                                    </ul>
+                                                <div class="talk-to">
+                                                                                                            <a href="/?act=annunci&agenzia=2810" class="font1 btn-5 btn-1 text-uppercase" title="resimmobiliare">
+                                                            <span>resimmobiliare</span>
+                                                        </a>
+                                                                                                        <a href="/dettagli/2656398" class="font1 btn-4 btn-1 text-uppercase" title="Appartamento in vendita a Roma (RM)">
+                                                        <span>Dettagli <i class="fa fa-chevron-right"></i></span>
+                                                    </a>
+                                                </div>
+                                                <span class="pull-left">
+                                                                                                            <div class="preferito">
+                                                            <a href="javascript:void(0);" class="addPreferito" data-id="2656398" title="Aggiungi ai preferiti"><i class="fa fa-plus"></i> <strong>Preferiti</strong></a>
+                                                        </div>
+                                                                                                    </span>
+                                                <span class="pull-right">
+                                                    <ul>
+                                                        <li><i class="fa fa-calendar-plus-o"></i> <strong title="Inserito il 14/11/2026">14/11/2026</strong></li>
+                                                                                                            </ul>                                                
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                                                                                <div class="col-md-12 col-sm-12 col-xs-12">
+                                <div class="property-list">
+                                    <div class="row">
+                                        <div class="col-xs-12 col-sm-12 col-md-4">
+                                            <figure>
+                                                <a href="/dettagli/2656378" title="Appartamento in vendita a Roma (RM)">
+                                                    <img src="https://cdn2.gestim.biz/custom/0527/foto/2026/11/20261114104055-6af82ca72fe02-1.jpg" title="Appartamento in vendita a Roma (RM)" alt="Appartamento in vendita a Roma (RM)" class="annunci_img">
+                                                    <span class="rent bg1">vendita</span>
+                                                    <span class="overlay-1"></span>
+                                                </a>
+                                            </figure>
+                                        </div>
+                                        <div class="col-xs-12 col-sm-12 col-md-8">
+                                            <div class="property-list-detail text-left">
+                                                <div class="property-title">
+                                                    <h5>
+                                                        <a href="/dettagli/2656378" title="Appartamento in vendita a Roma (RM)">Appartamento</a>
+                                                        <small>Roma (RM)</small>
+                                                    </h5>
+                                                    <h6><strong>€ 189.000</strong></h6>
+                                                </div>
+                                                <p>In zona Acilia e più precisamente in Via Giuseppe Maria Zampi (strada che collega Via Valle Porcina e Via Landi)...</p>
+                                                <ul>
+                                                                                                            <li>3 Vani</li>
+                                                                                                                                                                <li>75 M<sup>2</sup></li>
+                                                                                                    </ul>
+                                                <div class="talk-to">
+                                                                                                            <a href="/?act=annunci&agenzia=2688" class="font1 btn-5 btn-1 text-uppercase" title="Agenzia Esempio">
+                                                            <span>Agenzia Esempio</span>
+                                                        </a>
+                                                                                                        <a href="/dettagli/2656378" class="font1 btn-4 btn-1 text-uppercase" title="Appartamento in vendita a Roma (RM)">
+                                                        <span>Dettagli <i class="fa fa-chevron-right"></i></span>
+                                                    </a>
+                                                </div>
+                                                <span class="pull-left">
+                                                                                                            <div class="preferito">
+                                                            <a href="javascript:void(0);" class="addPreferito" data-id="2656378" title="Aggiungi ai preferiti"><i class="fa fa-plus"></i> <strong>Preferiti</strong></a>
+                                                        </div>
+                                                                                                    </span>
+                                                <span class="pull-right">
+                                                    <ul>
+                                                        <li><i class="fa fa-calendar-plus-o"></i> <strong title="Inserito il 14/11/2026">14/11/2026</strong></li>
+                                                                                                            </ul>                                                
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                                                                                <div class="col-md-12 col-sm-12 col-xs-12">
+                                <div class="property-list">
+                                    <div class="row">
+                                        <div class="col-xs-12 col-sm-12 col-md-4">
+                                            <figure>
+                                                <a href="/dettagli/2656315" title="Loft/Open space in affitto a Roma (RM)">
+                                                    <img src="https://images.gestionaleimmobiliare.it/foto/annunci/261114/5219687/800x800/01_50499-2026-11-14t12-05-26-124z-dsc03178.jpg" title="Loft/Open space in affitto a Roma (RM)" alt="Loft/Open space in affitto a Roma (RM)" class="annunci_img">
+                                                    <span class="rent bg2">affitto</span>
+                                                    <span class="overlay-1"></span>
+                                                </a>
+                                            </figure>
+                                        </div>
+                                        <div class="col-xs-12 col-sm-12 col-md-8">
+                                            <div class="property-list-detail text-left">
+                                                <div class="property-title">
+                                                    <h5>
+                                                        <a href="/dettagli/2656315" title="Loft/Open space in affitto a Roma (RM)">Loft/Open space</a>
+                                                        <small>Roma (RM)</small>
+                                                    </h5>
+                                                    <h6><strong>€ 2.200</strong></h6>
+                                                </div>
+                                                <p>Esclusivo Loft con giardino e accesso privato diretto al Parco – Adiacente Piazza Nerazzini
+Nelle immediate vicinanze...</p>
+                                                <ul>
+                                                                                                            <li>1 Vani</li>
+                                                                                                                                                                <li>84 M<sup>2</sup></li>
+                                                                                                    </ul>
+                                                <div class="talk-to">
+                                                                                                            <a href="/?act=annunci&agenzia=5765" class="font1 btn-5 btn-1 text-uppercase" title="Agenzia Esempio">
+                                                            <span>Agenzia Esempio</span>
+                                                        </a>
+                                                                                                        <a href="/dettagli/2656315" class="font1 btn-4 btn-1 text-uppercase" title="Loft/Open space in affitto a Roma (RM)">
+                                                        <span>Dettagli <i class="fa fa-chevron-right"></i></span>
+                                                    </a>
+                                                </div>
+                                                <span class="pull-left">
+                                                                                                            <div class="preferito">
+                                                            <a href="javascript:void(0);" class="addPreferito" data-id="2656315" title="Aggiungi ai preferiti"><i class="fa fa-plus"></i> <strong>Preferiti</strong></a>
+                                                        </div>
+                                                                                                    </span>
+                                                <span class="pull-right">
+                                                    <ul>
+                                                        <li><i class="fa fa-calendar-plus-o"></i> <strong title="Inserito il 14/11/2026">14/11/2026</strong></li>
+                                                                                                            </ul>                                                
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                                                                                <div class="col-md-12 col-sm-12 col-xs-12">
+                                <div class="property-list">
+                                    <div class="row">
+                                        <div class="col-xs-12 col-sm-12 col-md-4">
+                                            <figure>
+                                                <a href="/dettagli/2656281" title="Appartamento in vendita a Labaro, Roma (RM)">
+                                                    <img src="https://images.gestionaleimmobiliare.it/foto/annunci/261114/5219505/800x800/000__img_5812.jpg" title="Appartamento in vendita a Labaro, Roma (RM)" alt="Appartamento in vendita a Labaro, Roma (RM)" class="annunci_img">
+                                                    <span class="rent bg1">vendita</span>
+                                                    <span class="overlay-1"></span>
+                                                </a>
+                                            </figure>
+                                        </div>
+                                        <div class="col-xs-12 col-sm-12 col-md-8">
+                                            <div class="property-list-detail text-left">
+                                                <div class="property-title">
+                                                    <h5>
+                                                        <a href="/dettagli/2656281" title="Appartamento in vendita a Labaro, Roma (RM)">Appartamento</a>
+                                                        <small>Labaro, Roma (RM)</small>
+                                                    </h5>
+                                                    <h6><strong>€ 239.000</strong></h6>
+                                                </div>
+                                                <p>Agenzia Esempio propone in vendita un interessante appartamento trilocale di ampia metratura (104 mq) situato nel...</p>
+                                                <ul>
+                                                                                                            <li>3 Vani</li>
+                                                                                                                                                                <li>104 M<sup>2</sup></li>
+                                                                                                    </ul>
+                                                <div class="talk-to">
+                                                                                                            <a href="/?act=annunci&agenzia=7915" class="font1 btn-5 btn-1 text-uppercase" title="Agenzia Esempio">
+                                                            <span>Agenzia Esempio</span>
+                                                        </a>
+                                                                                                        <a href="/dettagli/2656281" class="font1 btn-4 btn-1 text-uppercase" title="Appartamento in vendita a Labaro, Roma (RM)">
+                                                        <span>Dettagli <i class="fa fa-chevron-right"></i></span>
+                                                    </a>
+                                                </div>
+                                                <span class="pull-left">
+                                                                                                            <div class="preferito">
+                                                            <a href="javascript:void(0);" class="addPreferito" data-id="2656281" title="Aggiungi ai preferiti"><i class="fa fa-plus"></i> <strong>Preferiti</strong></a>
+                                                        </div>
+                                                                                                    </span>
+                                                <span class="pull-right">
+                                                    <ul>
+                                                        <li><i class="fa fa-calendar-plus-o"></i> <strong title="Inserito il 14/11/2026">14/11/2026</strong></li>
+                                                                                                            </ul>                                                
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                                                                                <div class="col-md-12 col-sm-12 col-xs-12">
+                                <div class="property-list">
+                                    <div class="row">
+                                        <div class="col-xs-12 col-sm-12 col-md-4">
+                                            <figure>
+                                                <a href="/dettagli/2656267" title="Garage/Box/Posto auto in vendita a Borgo Roma, Verona (VR)">
+                                                    <img src="https://images.gestionaleimmobiliare.it/foto/annunci/261114/5219387/800x800/000__img_4278.jpg" title="Garage/Box/Posto auto in vendita a Borgo Roma, Verona (VR)" alt="Garage/Box/Posto auto in vendita a Borgo Roma, Verona (VR)" class="annunci_img">
+                                                    <span class="rent bg1">vendita</span>
+                                                    <span class="overlay-1"></span>
+                                                </a>
+                                            </figure>
+                                        </div>
+                                        <div class="col-xs-12 col-sm-12 col-md-8">
+                                            <div class="property-list-detail text-left">
+                                                <div class="property-title">
+                                                    <h5>
+                                                        <a href="/dettagli/2656267" title="Garage/Box/Posto auto in vendita a Borgo Roma, Verona (VR)">Garage/Box/Posto auto</a>
+                                                        <small>Borgo Roma, Verona (VR)</small>
+                                                    </h5>
+                                                    <h6><strong>€ 15.000</strong></h6>
+                                                </div>
+                                                <p>Borgo Roma 
+In zona residenziale, proponiamo in vendita garage di 13 mq, situato al primo piano interrato di un...</p>
+                                                <ul>
+                                                                                                                                                                <li>13 M<sup>2</sup></li>
+                                                                                                    </ul>
+                                                <div class="talk-to">
+                                                                                                            <a href="/?act=annunci&agenzia=5851" class="font1 btn-5 btn-1 text-uppercase" title="Agenzia Esempio">
+                                                            <span>Agenzia Esempio</span>
+                                                        </a>
+                                                                                                        <a href="/dettagli/2656267" class="font1 btn-4 btn-1 text-uppercase" title="Garage/Box/Posto auto in vendita a Borgo Roma, Verona (VR)">
+                                                        <span>Dettagli <i class="fa fa-chevron-right"></i></span>
+                                                    </a>
+                                                </div>
+                                                <span class="pull-left">
+                                                                                                            <div class="preferito">
+                                                            <a href="javascript:void(0);" class="addPreferito" data-id="2656267" title="Aggiungi ai preferiti"><i class="fa fa-plus"></i> <strong>Preferiti</strong></a>
+                                                        </div>
+                                                                                                    </span>
+                                                <span class="pull-right">
+                                                    <ul>
+                                                        <li><i class="fa fa-calendar-plus-o"></i> <strong title="Inserito il 14/11/2026">14/11/2026</strong></li>
+                                                                                                            </ul>                                                
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                                                                                <div class="col-md-12 col-sm-12 col-xs-12">
+                                <div class="property-list">
+                                    <div class="row">
+                                        <div class="col-xs-12 col-sm-12 col-md-4">
+                                            <figure>
+                                                <a href="/dettagli/2656261" title="Appartamento in affitto a Esquilino, Roma (RM)">
+                                                    <img src="https://images.gestionaleimmobiliare.it/foto/annunci/261114/5219662/800x800/000__santa_croce_in_gerusalemme.jpg" title="Appartamento in affitto a Esquilino, Roma (RM)" alt="Appartamento in affitto a Esquilino, Roma (RM)" class="annunci_img">
+                                                    <span class="rent bg2">affitto</span>
+                                                    <span class="overlay-1"></span>
+                                                </a>
+                                            </figure>
+                                        </div>
+                                        <div class="col-xs-12 col-sm-12 col-md-8">
+                                            <div class="property-list-detail text-left">
+                                                <div class="property-title">
+                                                    <h5>
+                                                        <a href="/dettagli/2656261" title="Appartamento in affitto a Esquilino, Roma (RM)">Appartamento</a>
+                                                        <small>Esquilino, Roma (RM)</small>
+                                                    </h5>
+                                                    <h6><strong>€ 1.000</strong></h6>
+                                                </div>
+                                                <p>PIAZZA SANTA CROCE IN GERUSALEMME - esattamente Via Germano Sommeiller appartamento disponibile dal 1° Gennaio 
+in...</p>
+                                                <ul>
+                                                                                                            <li>2 Vani</li>
+                                                                                                                                                                <li>56 M<sup>2</sup></li>
+                                                                                                    </ul>
+                                                <div class="talk-to">
+                                                                                                            <a href="/?act=annunci&agenzia=5895" class="font1 btn-5 btn-1 text-uppercase" title="Agenzia Esempio">
+                                                            <span>Agenzia Esempio</span>
+                                                        </a>
+                                                                                                        <a href="/dettagli/2656261" class="font1 btn-4 btn-1 text-uppercase" title="Appartamento in affitto a Esquilino, Roma (RM)">
+                                                        <span>Dettagli <i class="fa fa-chevron-right"></i></span>
+                                                    </a>
+                                                </div>
+                                                <span class="pull-left">
+                                                                                                            <div class="preferito">
+                                                            <a href="javascript:void(0);" class="addPreferito" data-id="2656261" title="Aggiungi ai preferiti"><i class="fa fa-plus"></i> <strong>Preferiti</strong></a>
+                                                        </div>
+                                                                                                    </span>
+                                                <span class="pull-right">
+                                                    <ul>
+                                                        <li><i class="fa fa-calendar-plus-o"></i> <strong title="Inserito il 14/11/2026">14/11/2026</strong></li>
+                                                                                                            </ul>                                                
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                                                                                <div class="col-md-12 col-sm-12 col-xs-12">
+                                <div class="property-list">
+                                    <div class="row">
+                                        <div class="col-xs-12 col-sm-12 col-md-4">
+                                            <figure>
+                                                <a href="/dettagli/2656260" title="Appartamento in affitto a Talenti, Roma (RM)">
+                                                    <img src="https://images.gestionaleimmobiliare.it/foto/annunci/261015/5193445/800x800/000__dsc_0269.jpg" title="Appartamento in affitto a Talenti, Roma (RM)" alt="Appartamento in affitto a Talenti, Roma (RM)" class="annunci_img">
+                                                    <span class="rent bg2">affitto</span>
+                                                    <span class="overlay-1"></span>
+                                                </a>
+                                            </figure>
+                                        </div>
+                                        <div class="col-xs-12 col-sm-12 col-md-8">
+                                            <div class="property-list-detail text-left">
+                                                <div class="property-title">
+                                                    <h5>
+                                                        <a href="/dettagli/2656260" title="Appartamento in affitto a Talenti, Roma (RM)">Appartamento</a>
+                                                        <small>Talenti, Roma (RM)</small>
+                                                    </h5>
+                                                    <h6><strong>€ 990</strong></h6>
+                                                </div>
+                                                <p>TALENTI Via Franco Sacchetti proponiamo luminoso terzo piano in edificio in Cortina con ascensore. L' appartamento  è...</p>
+                                                <ul>
+                                                                                                            <li>2 Vani</li>
+                                                                                                                                                                <li>62 M<sup>2</sup></li>
+                                                                                                    </ul>
+                                                <div class="talk-to">
+                                                                                                            <a href="/?act=annunci&agenzia=5895" class="font1 btn-5 btn-1 text-uppercase" title="Agenzia Esempio">
+                                                            <span>Agenzia Esempio</span>
+                                                        </a>
+                                                                                                        <a href="/dettagli/2656260" class="font1 btn-4 btn-1 text-uppercase" title="Appartamento in affitto a Talenti, Roma (RM)">
+                                                        <span>Dettagli <i class="fa fa-chevron-right"></i></span>
+                                                    </a>
+                                                </div>
+                                                <span class="pull-left">
+                                                                                                            <div class="preferito">
+                                                            <a href="javascript:void(0);" class="addPreferito" data-id="2656260" title="Aggiungi ai preferiti"><i class="fa fa-plus"></i> <strong>Preferiti</strong></a>
+                                                        </div>
+                                                                                                    </span>
+                                                <span class="pull-right">
+                                                    <ul>
+                                                        <li><i class="fa fa-calendar-plus-o"></i> <strong title="Inserito il 16/10/2026">16/10/2026</strong></li>
+                                                                                                            </ul>                                                
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                                                                                <div class="col-md-12 col-sm-12 col-xs-12">
+                                <div class="property-list">
+                                    <div class="row">
+                                        <div class="col-xs-12 col-sm-12 col-md-4">
+                                            <figure>
+                                                <a href="/dettagli/2656259" title="Appartamento in affitto a Appio Latino, Roma (RM)">
+                                                    <img src="https://images.gestionaleimmobiliare.it/foto/annunci/261015/5193397/800x800/000__dsc_0029.jpg" title="Appartamento in affitto a Appio Latino, Roma (RM)" alt="Appartamento in affitto a Appio Latino, Roma (RM)" class="annunci_img">
+                                                    <span class="rent bg2">affitto</span>
+                                                    <span class="overlay-1"></span>
+                                                </a>
+                                            </figure>
+                                        </div>
+                                        <div class="col-xs-12 col-sm-12 col-md-8">
+                                            <div class="property-list-detail text-left">
+                                                <div class="property-title">
+                                                    <h5>
+                                                        <a href="/dettagli/2656259" title="Appartamento in affitto a Appio Latino, Roma (RM)">Appartamento</a>
+                                                        <small>Appio Latino, Roma (RM)</small>
+                                                    </h5>
+                                                    <h6><strong>€ 1.550</strong></h6>
+                                                </div>
+                                                <p>APPIO LATINO - VIA FIORINI adiacenze Via Macedonia,  In elegante e silenzioso comprensorio con giardino condominiale e...</p>
+                                                <ul>
+                                                                                                            <li>4 Vani</li>
+                                                                                                                                                                <li>125 M<sup>2</sup></li>
+                                                                                                    </ul>
+                                                <div class="talk-to">
+                                                                                                            <a href="/?act=annunci&agenzia=5895" class="font1 btn-5 btn-1 text-uppercase" title="Agenzia Esempio">
+                                                            <span>Agenzia Esempio</span>
+                                                        </a>
+                                                                                                        <a href="/dettagli/2656259" class="font1 btn-4 btn-1 text-uppercase" title="Appartamento in affitto a Appio Latino, Roma (RM)">
+                                                        <span>Dettagli <i class="fa fa-chevron-right"></i></span>
+                                                    </a>
+                                                </div>
+                                                <span class="pull-left">
+                                                                                                            <div class="preferito">
+                                                            <a href="javascript:void(0);" class="addPreferito" data-id="2656259" title="Aggiungi ai preferiti"><i class="fa fa-plus"></i> <strong>Preferiti</strong></a>
+                                                        </div>
+                                                                                                    </span>
+                                                <span class="pull-right">
+                                                    <ul>
+                                                        <li><i class="fa fa-calendar-plus-o"></i> <strong title="Inserito il 16/10/2026">16/10/2026</strong></li>
+                                                                                                            </ul>                                                
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                                                                                <div class="col-md-12 col-sm-12 col-xs-12">
+                                <div class="property-list">
+                                    <div class="row">
+                                        <div class="col-xs-12 col-sm-12 col-md-4">
+                                            <figure>
+                                                <a href="/dettagli/2656240" title="Ufficio in affitto a Roma (RM)">
+                                                    <img src="https://api.gabettigroup.com/olympus/imgviewer/?TipoImmagine=0&IdImmobile=3393421&IdAgenzia=1003&Filename=22514601-9533-4749-98de-851d32e18b62.jpg" title="Ufficio in affitto a Roma (RM)" alt="Ufficio in affitto a Roma (RM)" class="annunci_img">
+                                                    <span class="rent bg2">affitto</span>
+                                                    <span class="overlay-1"></span>
+                                                </a>
+                                            </figure>
+                                        </div>
+                                        <div class="col-xs-12 col-sm-12 col-md-8">
+                                            <div class="property-list-detail text-left">
+                                                <div class="property-title">
+                                                    <h5>
+                                                        <a href="/dettagli/2656240" title="Ufficio in affitto a Roma (RM)">Ufficio</a>
+                                                        <small>Roma (RM)</small>
+                                                    </h5>
+                                                    <h6><strong>€ 650</strong></h6>
+                                                </div>
+                                                <p>LIBERA DA DICEMBRE 
+L'Agenzia Gabetti Prati - Borgo propone la locazione di una luminosa stanza ad uso ufficio situata...</p>
+                                                <ul>
+                                                                                                            <li>1 Vani</li>
+                                                                                                                                                                <li>16 M<sup>2</sup></li>
+                                                                                                    </ul>
+                                                <div class="talk-to">
+                                                                                                            <a href="/?act=annunci&agenzia=4053" class="font1 btn-5 btn-1 text-uppercase" title="Roma Prati">
+                                                            <span>Roma Prati</span>
+                                                        </a>
+                                                                                                        <a href="/dettagli/2656240" class="font1 btn-4 btn-1 text-uppercase" title="Ufficio in affitto a Roma (RM)">
+                                                        <span>Dettagli <i class="fa fa-chevron-right"></i></span>
+                                                    </a>
+                                                </div>
+                                                <span class="pull-left">
+                                                                                                            <div class="preferito">
+                                                            <a href="javascript:void(0);" class="addPreferito" data-id="2656240" title="Aggiungi ai preferiti"><i class="fa fa-plus"></i> <strong>Preferiti</strong></a>
+                                                        </div>
+                                                                                                    </span>
+                                                <span class="pull-right">
+                                                    <ul>
+                                                        <li><i class="fa fa-calendar-plus-o"></i> <strong title="Inserito il 15/11/2026">15/11/2026</strong></li>
+                                                                                                            </ul>                                                
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                                                                                <div class="col-md-12 col-sm-12 col-xs-12">
+                                <div class="property-list">
+                                    <div class="row">
+                                        <div class="col-xs-12 col-sm-12 col-md-4">
+                                            <figure>
+                                                <a href="/dettagli/2656137" title="Appartamento in vendita a Roma (RM)">
+                                                    <img src="https://img.miogest.com/5859/3/imm_37718-20261114100356-1280-.png" title="Appartamento in vendita a Roma (RM)" alt="Appartamento in vendita a Roma (RM)" class="annunci_img">
+                                                    <span class="rent bg1">vendita</span>
+                                                    <span class="overlay-1"></span>
+                                                </a>
+                                            </figure>
+                                        </div>
+                                        <div class="col-xs-12 col-sm-12 col-md-8">
+                                            <div class="property-list-detail text-left">
+                                                <div class="property-title">
+                                                    <h5>
+                                                        <a href="/dettagli/2656137" title="Appartamento in vendita a Roma (RM)">Appartamento</a>
+                                                        <small>Roma (RM)</small>
+                                                    </h5>
+                                                    <h6><strong>€ 170.000</strong></h6>
+                                                </div>
+                                                <p>In una moderna palazzina di nuova costruzione, a pochi passi dalla fermata Metro C ''Graniti'' , proponiamo in vendita...</p>
+                                                <ul>
+                                                                                                            <li>2 Vani</li>
+                                                                                                                                                                <li>50 M<sup>2</sup></li>
+                                                                                                    </ul>
+                                                <div class="talk-to">
+                                                                                                            <a href="/?act=annunci&agenzia=1177" class="font1 btn-5 btn-1 text-uppercase" title="email@esempio.invalid">
+                                                            <span>email@esempio.invalid</span>
+                                                        </a>
+                                                                                                        <a href="/dettagli/2656137" class="font1 btn-4 btn-1 text-uppercase" title="Appartamento in vendita a Roma (RM)">
+                                                        <span>Dettagli <i class="fa fa-chevron-right"></i></span>
+                                                    </a>
+                                                </div>
+                                                <span class="pull-left">
+                                                                                                            <div class="preferito">
+                                                            <a href="javascript:void(0);" class="addPreferito" data-id="2656137" title="Aggiungi ai preferiti"><i class="fa fa-plus"></i> <strong>Preferiti</strong></a>
+                                                        </div>
+                                                                                                    </span>
+                                                <span class="pull-right">
+                                                    <ul>
+                                                        <li><i class="fa fa-calendar-plus-o"></i> <strong title="Inserito il 17/10/2026">17/10/2026</strong></li>
+                                                                                                            </ul>                                                
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                                                <div class="clearfix"></div>
+                                                                                <nav aria-label="Paginazione">
+                                <ul class="pagination">
+                                    <li><a aria-label="Prima" href="/?act=annunci&key=roma&contratto=no&tipologia=no&prezzoda=no&prezzoa=no&mqda=no&mqa=no&vanida=no&vania=no&agenzia=no&privati=no&page=1"><span aria-hidden="true"><i class="fa fa-angle-double-left"></i></span></a></li>
+                                                                                                                                                <li class="active"><a href="javascript:void(0);">1</a></li>
+                                                                            <li><a href="/?act=annunci&key=roma&contratto=no&tipologia=no&prezzoda=no&prezzoa=no&mqda=no&mqa=no&vanida=no&vania=no&agenzia=no&privati=no&page=2">2</a></li>
+                                                                                                                <li><a href="/?act=annunci&key=roma&contratto=no&tipologia=no&prezzoda=no&prezzoa=no&mqda=no&mqa=no&vanida=no&vania=no&agenzia=no&privati=no&page=3">3</a></li>
+                                                                                                                <li><a aria-label="Successiva" href="/?act=annunci&key=roma&contratto=no&tipologia=no&prezzoda=no&prezzoa=no&mqda=no&mqa=no&vanida=no&vania=no&agenzia=no&privati=no&page=2"><span aria-hidden="true"><i class="fa fa-angle-right"></i></span></a></li>
+                                                                        <li><a aria-label="Ultima" href="/?act=annunci&key=roma&contratto=no&tipologia=no&prezzoda=no&prezzoa=no&mqda=no&mqa=no&vanida=no&vania=no&agenzia=no&privati=no&page=614"><span aria-hidden="true"><i class="fa fa-angle-double-right"></i></span></a></li>
+                                </ul>
+                            </nav>
+                                                            </div>
+                <div class="col-xs-12 col-sm-5 col-md-3 side-bar">
+                                    </div>
+            </div>
+        </div>
+    </section>
+<section class="subscribe-wrapper bg3 reveal index">
+    <div class="container">
+        <div class="row">
+            <div class="col-xs-12 col-sm-12 col-md-10 col-md-offset-1">
+                <p>Vuoi pubblicare anche tu un annuncio?</p>
+                <div class="subscribe">
+                    <a href="/registrazione" class="btn-1 bg2 font1" title="Registrati"><span>Registrati subito</span></a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+        <footer>
+            <div class="container">
+                <div class="footer-wrapper section-padding">
+                    <div class="row">
+                        <div class="col-xs-6 col-sm-3 col-md-3">
+                            <ul class="company-links">
+                                <li><a href="https://www.iubenda.com/privacy-policy/76768010" class="iubenda-nostyle iubenda-embed" title="Privacy Policy">Privacy Policy</a></li>
+                                <li><a href="https://www.iubenda.com/privacy-policy/76768010/cookie-policy" class="iubenda-nostyle iubenda-embed" title="Cookie Policy">Cookie Policy</a></li>
+                                <li><a href="/dati" title="Dati societari">Dati societari</a></li>
+                            </ul>
+                        </div>
+                        <div class="col-xs-6 col-sm-3 col-md-3">
+                            <ul class="company-links">
+                                <li><a href="/agenzie" title="Agenzie">Agenzie</a></li>
+                                <li><a href="/chi-siamo" title="Chi siamo">Chi siamo</a></li>
+                                <li><a href="/contatti" title="Contatti">Contatti</a></li>
+                                <li><a href="/istruzioni" title="Istruzioni">Istruzioni</a></li>
+                            </ul>
+                        </div>
+                        <div class="col-xs-6 col-sm-6 col-md-6">
+                            <a href="/" class="footer-logo" title="TuttoCasa">
+                                <img src="/assets/images/logo.png" alt="TuttoCasa" title="TuttoCasa">
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <p class="copyright text-center"><i class="fa fa-copyright"></i> 2021 <strong>Tuttocasa.it</strong></p>
+            </div>
+        </footer>
+            </body>
+</html>

@@ -1,0 +1,111 @@
+$('.addPreferito').on('click', function () {
+    var id = $(this).attr('data-id');
+    $.ajax({
+        method: "GET",
+        url: "../../ajax/addPreferito.php",
+        data: {id: id}
+    });
+    $(this).parent().html('<span class="link" title="Annuncio nei preferiti"><i class="fa fa-star"></i> <strong>Preferito</strong></span>');
+});
+
+$('.delPreferito').on('click', function () {
+    var id = $(this).attr('data-id');
+    $.ajax({
+        method: "GET",
+        url: "../../ajax/delPreferito.php",
+        data: {id: id}
+    }).done(function (msg) {
+        if (msg === '1') {
+            alert("Annuncio rimosso dai preferiti!");
+        } else {
+            alert("Spiacenti. Si è verificato un errore!");
+        }
+        window.location.href = '?act=preferiti';
+    });
+});
+
+$('.delPreferiti').on('click', function () {
+    $.ajax({
+        method: "GET",
+        url: "../../ajax/delPreferiti.php"}).done(function (msg) {
+        if (msg === '1') {
+            alert("Tutti i preferiti sono stati cancellati!");
+        } else {
+            alert("Spiacenti. Si è verificato un errore!");
+        }
+        window.location.href = '?act=preferiti';
+    });
+});
+
+/* Click telefono */
+$('.mostra_tel').on('click', function () {
+    var user_id = $(this).attr('data-user');
+    var annuncio_id = $(this).attr('data-annuncio');
+    var user_id_original = $(this).attr('data-user-original');
+    var annuncio_id_original = $(this).attr('data-annuncio-original');
+    var fonte_id = $(this).attr('data-fonte');
+
+    if (fonte_id === '7') { /* Annuncio arriva da CasaGest24 */
+        //tipo_click = 1 mostra telefono, portale_id = 2 (TuttoCasa)
+        $.getJSON('https://www.casagest24.it/api/index.php/clickFromPortali/addExternalClickCount', {tipo_click: 1, portale_id: 2, agency_id: user_id_original, property_id: annuncio_id_original});
+    }
+
+    $.getJSON('/application/controller/operation.php?evento=click_portali', {tipo_click: 1, utente_id: user_id, annuncio_id: annuncio_id});
+
+    $('span', this).text($(this).attr('data-tel'));
+});
+/* /Click telefono */
+
+/* Registrazione */
+$('form[name=registrazione]').on('submit', function () {
+
+    error = [];
+
+    pass = $('#password').val();
+    vpass = $('#conferma_password').val();
+    username = $('#username').val();
+    ragsoc = $('#ragsoc').val();
+    email = $('#email').val();
+
+    if (pass === vpass) {
+        $.ajax({
+            method: "POST",
+            async: false,
+            dataType: "json",
+            url: "/application/controller/operation.php?evento=controllo_dati",
+            data: {login: username, ragsoc: ragsoc, email: email}
+        }).done(function (msg) {
+            if ($.inArray('login', msg) > -1) {
+                error.push("Username già in uso!");
+            } else if ($.inArray('ragsoc', msg) > -1) {
+                error.push("Ragione sociale già in uso!");
+            } else if ($.inArray('email', msg) > -1) {
+                error.push("Email già in uso!");
+            }
+        });
+    } else {
+        error.push('Le password non coincidono!');
+    }
+
+    if (error.length > 0) {
+        alert(error[0]);
+        return false;
+    }
+
+    return true;
+});
+/* /Registrazione */
+
+/* SmoothScroll per ancore */
+$('a.ancora[href*=#]').click(function () {
+    if (location.pathname.replace(/^\//, '') == this.pathname.replace(/^\//, '') && location.hostname == this.hostname) {
+        var $target = $(this.hash);
+        $target = $target.length && $target || $('[name=' + this.hash.slice(1) + ']');
+        if ($target.length) {
+            var targetOffset = $target.offset().top;
+            $('html,body').animate({scrollTop: targetOffset}, 1000);
+            return false;
+        }
+    }
+});
+/* /SmoothScroll per ancore */

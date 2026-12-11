@@ -1,0 +1,739 @@
+
+<!doctype html>
+<html lang="it">
+    <head>
+        <title>TuttoCasa | Immobili</title>
+    </head>
+    <body>
+        <header class="fifth-header scroll">
+    <nav class="navbar navbar-default">
+        <div class="navbar-header">
+            <button type="button" class="open-btn navbar-toggle collapsed" data-toggle="collapse" data-target="#bs-example-navbar-collapse-1" aria-expanded="false">
+                <span class="icon-bar"></span>
+            </button>
+            <a href="/" class="logo" title="TuttoCasa">  
+                <img src="/assets/images/logo.png" alt="TuttoCasa" title="TuttoCasa">
+            </a>
+        </div>
+        <div class="collapse navbar-collapse nopad" id="bs-example-navbar-collapse-1">
+            <ul class="nav navbar-nav text-uppercase font1">
+                <li><a href="/" title="Home">Home</a></li>
+                <li ><a href="/agenzie" title="Agenzie">Agenzie</a></li>
+                                <li ><a href="/chi-siamo" title="Chi siamo">Chi siamo</a></li>
+            </ul>
+        </div>
+        <div class="header-right">
+            <ul>
+                                    <li class="hidden-xs">
+                        <a href="/registrazione" title="Registrati"><i class="fa fa-user-plus"></i> <span>Registrati</span></a>
+                    </li>
+                    <li class="btn-2 btn-3">
+                        <a href="/accesso" title="Accedi"><span>Accedi</span></a>
+                    </li>
+                            </ul>
+        </div>
+        <div id="mySidenav" class="sidenav font1">
+    <div class="closebtn-wrapper">
+        <p class="closebtn">
+            <span></span>
+        </p>
+    </div>
+    <div class="panel-group" id="accordion">
+        <div class="panel panel-default">
+            <div class="panel-heading">
+                <h4 class="panel-title">
+                    <a href="/" title="Home">Home</a>
+                    <a href="/agenzie" title="Agenzie">Agenzie</a>
+                                        <a href="/chi-siamo" title="Chi siamo">Chi siamo</a>
+                </h4>
+            </div>
+        </div>
+    </div>
+</div>    </nav>
+</header>
+<section class="search-bar section-padding index list-search">
+    <form action="/index.php" method="get">
+        <input type="hidden" name="act" value="annunci"/>
+        <input type="hidden" name="agenzia" value="no"/>
+        <div class="row">
+            <div class="col-md-4">
+                <input type="text" id="location" name="key" minlength="3" pattern=".{3,}" value="trieste" placeholder="Cerca per provincia, città o zona" required="required">
+            </div>
+            <div class="col-md-2 col-sm-4 col-xs-6">
+                <select id="contratto" name="contratto">
+                                            <option value="1" >Vendita</option>
+                                            <option value="2" >Affitto</option>
+                                            <option value="3" >Affitto vacanze</option>
+                                    </select>
+            </div>
+            <div class="col-md-2 col-sm-4 col-xs-6">
+                <select id="tipologia" name="tipologia">
+                                                                                                                                <optgroup label="Residenziali">
+                                                        <option label="Appartamento" value="1" >Appartamento</option>
+                                                                            <option label="Loft/open space" value="2" >Loft/open space</option>
+                                                                            <option label="Attico" value="3" >Attico</option>
+                                                                            <option label="Mansarda" value="4" >Mansarda</option>
+                                                                            <option label="Camere" value="5" >Camere</option>
+                                                                            <option label="Casa indipendente" value="6" >Casa indipendente</option>
+                                                                            <option label="Casa semi-indipendente" value="7" >Casa semi-indipendente</option>
+                                                                            <option label="Villetta" value="8" >Villetta</option>
+                                                                            <option label="Villetta a schiera" value="9" >Villetta a schiera</option>
+                                                                            <option label="Villetta a schiera angolare" value="10" >Villetta a schiera angolare</option>
+                                                                            <option label="Viareggina" value="11" >Viareggina</option>
+                                                                            <option label="Villa" value="12" >Villa</option>
+                                                                            <option label="Terratetto" value="13" >Terratetto</option>
+                                                                            <option label="Palazzo" value="14" >Palazzo</option>
+                                                                            <option label="Rustico" value="15" >Rustico</option>
+                                                                            <option label="Colonica" value="16" >Colonica</option>
+                                                                            <option label="Fienile" value="17" >Fienile</option>
+                                                                            <option label="Cascinale" value="18" >Cascinale</option>
+                                                                            <option label="Residence" value="19" >Residence</option>
+                                                                            <option label="Baita/chalet/trullo/stazzo" value="20" >Baita/chalet/trullo/stazzo</option>
+                                                                            <option label="Fabbricato" value="21" >Fabbricato</option>
+                                                                            <option label="Garage/box/posto auto" value="22" >Garage/box/posto auto</option>
+                                                                            <option label="Castello/torre" value="23" >Castello/torre</option>
+                                                                            <option label="Seminterrato" value="24" >Seminterrato</option>
+                                                                            <option label="Multiproprietà" value="25" >Multiproprietà</option>
+                                                                            <option label="Duplex" value="26" >Duplex</option>
+                                                                            <option label="Porzione di casa" value="27" >Porzione di casa</option>
+                                                                            <option label="Posto barca" value="28" >Posto barca</option>
+                                                                            <option label="Azienda agricola" value="48" >Azienda agricola</option>
+                                                                            <option label="Altro" value="53" >Altro</option>
+                                                                                                            </optgroup>
+                                                                                    <optgroup label="Uffici-Fondi commerciali">
+                                                        <option label="Ufficio" value="29" >Ufficio</option>
+                                                                            <option label="Capannone" value="30" >Capannone</option>
+                                                                            <option label="Laboratorio" value="31" >Laboratorio</option>
+                                                                            <option label="Fondo" value="32" >Fondo</option>
+                                                                            <option label="Fondo commerciale" value="33" >Fondo commerciale</option>
+                                                                            <option label="Fondo artigianale" value="34" >Fondo artigianale</option>
+                                                                            <option label="Magazzino" value="35" >Magazzino</option>
+                                                                            <option label="Negozio" value="36" >Negozio</option>
+                                                                            <option label="Show room" value="37" >Show room</option>
+                                                                            <option label="Altro" value="54" >Altro</option>
+                                                                                                            </optgroup>
+                                                                                    <optgroup label="Attivita'">
+                                                        <option label="Azienda agricola" value="38" >Azienda agricola</option>
+                                                                            <option label="Albergo/hotel" value="39" >Albergo/hotel</option>
+                                                                            <option label="Ristorazione" value="40" >Ristorazione</option>
+                                                                            <option label="Attività commerciale" value="41" >Attività commerciale</option>
+                                                                            <option label="Azienda agrituristica" value="42" >Azienda agrituristica</option>
+                                                                            <option label="Attività artigianale" value="43" >Attività artigianale</option>
+                                                                            <option label="Attività industriale" value="44" >Attività industriale</option>
+                                                                            <option label="Residence" value="45" >Residence</option>
+                                                                            <option label="Bar" value="46" >Bar</option>
+                                                                            <option label="Discoteca" value="47" >Discoteca</option>
+                                                                            <option label="Altro" value="55" >Altro</option>
+                                                                                                            </optgroup>
+                                                                                    <optgroup label="Terreni">
+                                                        <option label="Terreno agricolo" value="49" >Terreno agricolo</option>
+                                                                            <option label="Terreno edificabile" value="50" >Terreno edificabile</option>
+                                                                            <option label="Terreno industriale" value="51" >Terreno industriale</option>
+                                                                            <option label="Annesso agricolo" value="52" >Annesso agricolo</option>
+                                                                            <option label="Altro" value="56" >Altro</option>
+                                            </optgroup>
+                </select>
+            </div>
+            <div class="col-md-2 col-sm-4 col-xs-6">
+                <input type="number"  name="prezzoda" step="100" placeholder="Prezzo da" title="Prezzo da">
+            </div>
+            <div class="col-md-2 col-sm-4 col-xs-6">
+                <input type="number"  name="prezzoa" step="100" placeholder="Prezzo a" title="Prezzo a">
+            </div>
+            <div class="col-md-2 col-sm-4 col-xs-6">
+                <input type="number"  name="mqda" step="10" placeholder="Superficie da" title="Superficie da">
+            </div>
+            <div class="col-md-2 col-sm-4 col-xs-6">
+                <input type="number"  name="mqa" step="10" placeholder="Superficie a" title="Superficie a">
+            </div>
+            <div class="col-md-2 col-sm-4 col-xs-6">
+                <input type="number"  name="vanida" step="1" placeholder="Vani da" title="Vani da">
+            </div>
+            <div class="col-md-2 col-sm-4 col-xs-6">
+                <input type="number"  name="vania" step="1" placeholder="Vani a" title="Vani a">
+            </div>
+            <div class="col-md-2 col-sm-4">
+                <ul class="amenities">
+                    <li>
+                        <label>Solo <strong>Annunci di Privati</strong>
+                            <input type="checkbox" name="privati" value="1" >
+                            <span class="checkmark"></span>
+                        </label>
+                    </li>
+                </ul>
+            </div>
+            <div class="col-md-2 col-sm-12">
+                <button type="submit" class="blue btn-1">
+                    <span><i class="fa fa-search"></i> Cerca</span>
+                </button>
+            </div>
+        </div>
+    </form>
+</section>
+        <section class="property-list-sidebar-wrapper text-center index section-padding pt-40">
+        <div class="container">
+                        <h2 class="main-title">
+                Immobili                                    <br/>
+                    <small>"trieste"</small>
+                            </h2>
+            <div class="row">
+                <div class="col-xs-12 col-sm-7 col-md-9 nopad">
+                                            <div class="col-xs-12 col-sm-12 col-md-12">
+                            <div class="property-grids-filter">
+                                <div class="row">
+                                    <div class="col-xs-12 col-sm-12 col-md-7">
+                                        <h3 class="text-left">322 annunci trovati</h3>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                                                                                <div class="col-md-12 col-sm-12 col-xs-12">
+                                <div class="property-list">
+                                    <div class="row">
+                                        <div class="col-xs-12 col-sm-12 col-md-4">
+                                            <figure>
+                                                <a href="/dettagli/2655132" title="Appartamento in affitto a Trieste (TS)">
+                                                    <img src="https://cdn6.gestim.biz/custom/02252/foto/2026/11/2026110595040-16.jpg" title="Appartamento in affitto a Trieste (TS)" alt="Appartamento in affitto a Trieste (TS)" class="annunci_img">
+                                                    <span class="rent bg2">affitto</span>
+                                                    <span class="overlay-1"></span>
+                                                </a>
+                                            </figure>
+                                        </div>
+                                        <div class="col-xs-12 col-sm-12 col-md-8">
+                                            <div class="property-list-detail text-left">
+                                                <div class="property-title">
+                                                    <h5>
+                                                        <a href="/dettagli/2655132" title="Appartamento in affitto a Trieste (TS)">Appartamento</a>
+                                                        <small>Trieste (TS)</small>
+                                                    </h5>
+                                                    <h6><strong>€ 1.100</strong></h6>
+                                                </div>
+                                                <p>Appartamento signorile luminosissimo, con balcone vista mare, nella zona del colle di San Vito, a pochi passi dal Colle...</p>
+                                                <ul>
+                                                                                                            <li>3 Vani</li>
+                                                                                                                                                                <li>80 M<sup>2</sup></li>
+                                                                                                    </ul>
+                                                <div class="talk-to">
+                                                                                                            <a href="/?act=annunci&agenzia=2851" class="font1 btn-5 btn-1 text-uppercase" title="Agenzia Esempio 15">
+                                                            <span>Agenzia Esempio 15</span>
+                                                        </a>
+                                                                                                        <a href="/dettagli/2655132" class="font1 btn-4 btn-1 text-uppercase" title="Appartamento in affitto a Trieste (TS)">
+                                                        <span>Dettagli <i class="fa fa-chevron-right"></i></span>
+                                                    </a>
+                                                </div>
+                                                <span class="pull-left">
+                                                                                                            <div class="preferito">
+                                                            <a href="javascript:void(0);" class="addPreferito" data-id="2655132" title="Aggiungi ai preferiti"><i class="fa fa-plus"></i> <strong>Preferiti</strong></a>
+                                                        </div>
+                                                                                                    </span>
+                                                <span class="pull-right">
+                                                    <ul>
+                                                        <li><i class="fa fa-calendar-plus-o"></i> <strong title="Inserito il 12/11/2026">12/11/2026</strong></li>
+                                                                                                            </ul>                                                
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                                                                                <div class="col-md-12 col-sm-12 col-xs-12">
+                                <div class="property-list">
+                                    <div class="row">
+                                        <div class="col-xs-12 col-sm-12 col-md-4">
+                                            <figure>
+                                                <a href="/dettagli/2654778" title="Appartamento in vendita a Trieste (TS)">
+                                                    <img src="https://images.gestionaleimmobiliare.it/foto/annunci/261111/5217478/800x800/000__01_wmk_0.jpg" title="Appartamento in vendita a Trieste (TS)" alt="Appartamento in vendita a Trieste (TS)" class="annunci_img">
+                                                    <span class="rent bg1">vendita</span>
+                                                    <span class="overlay-1"></span>
+                                                </a>
+                                            </figure>
+                                        </div>
+                                        <div class="col-xs-12 col-sm-12 col-md-8">
+                                            <div class="property-list-detail text-left">
+                                                <div class="property-title">
+                                                    <h5>
+                                                        <a href="/dettagli/2654778" title="Appartamento in vendita a Trieste (TS)">Appartamento</a>
+                                                        <small>Trieste (TS)</small>
+                                                    </h5>
+                                                    <h6><strong>€ 280.000</strong></h6>
+                                                </div>
+                                                <p>Stabile d'epoca con facciate rifatte e dotato di ascensore a breve distanza dalle Rive e dal colle di San Vito....</p>
+                                                <ul>
+                                                                                                            <li>3 Vani</li>
+                                                                                                                                                                <li>80 M<sup>2</sup></li>
+                                                                                                    </ul>
+                                                <div class="talk-to">
+                                                                                                            <a href="/?act=annunci&agenzia=5892" class="font1 btn-5 btn-1 text-uppercase" title="Agenzia Esempio 83">
+                                                            <span>Agenzia Esempio 83</span>
+                                                        </a>
+                                                                                                        <a href="/dettagli/2654778" class="font1 btn-4 btn-1 text-uppercase" title="Appartamento in vendita a Trieste (TS)">
+                                                        <span>Dettagli <i class="fa fa-chevron-right"></i></span>
+                                                    </a>
+                                                </div>
+                                                <span class="pull-left">
+                                                                                                            <div class="preferito">
+                                                            <a href="javascript:void(0);" class="addPreferito" data-id="2654778" title="Aggiungi ai preferiti"><i class="fa fa-plus"></i> <strong>Preferiti</strong></a>
+                                                        </div>
+                                                                                                    </span>
+                                                <span class="pull-right">
+                                                    <ul>
+                                                        <li><i class="fa fa-calendar-plus-o"></i> <strong title="Inserito il 11/11/2026">11/11/2026</strong></li>
+                                                                                                            </ul>                                                
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                                                                                <div class="col-md-12 col-sm-12 col-xs-12">
+                                <div class="property-list">
+                                    <div class="row">
+                                        <div class="col-xs-12 col-sm-12 col-md-4">
+                                            <figure>
+                                                <a href="/dettagli/2654777" title="Appartamento in vendita a Trieste (TS)">
+                                                    <img src="https://images.gestionaleimmobiliare.it/foto/annunci/260921/5135233/800x800/000__img_2840_wmk_0.jpg" title="Appartamento in vendita a Trieste (TS)" alt="Appartamento in vendita a Trieste (TS)" class="annunci_img">
+                                                    <span class="rent bg1">vendita</span>
+                                                    <span class="overlay-1"></span>
+                                                </a>
+                                            </figure>
+                                        </div>
+                                        <div class="col-xs-12 col-sm-12 col-md-8">
+                                            <div class="property-list-detail text-left">
+                                                <div class="property-title">
+                                                    <h5>
+                                                        <a href="/dettagli/2654777" title="Appartamento in vendita a Trieste (TS)">Appartamento</a>
+                                                        <small>Trieste (TS)</small>
+                                                    </h5>
+                                                    <h6><strong>€ 68.000</strong></h6>
+                                                </div>
+                                                <p>Palazzo d'epoca in zona centralissima a breve distanza da Piazza Oberdan. Terzo nonchè ultimo piano mansardato (non...</p>
+                                                <ul>
+                                                                                                            <li>1 Vani</li>
+                                                                                                                                                                <li>31 M<sup>2</sup></li>
+                                                                                                    </ul>
+                                                <div class="talk-to">
+                                                                                                            <a href="/?act=annunci&agenzia=5892" class="font1 btn-5 btn-1 text-uppercase" title="Agenzia Esempio 83">
+                                                            <span>Agenzia Esempio 83</span>
+                                                        </a>
+                                                                                                        <a href="/dettagli/2654777" class="font1 btn-4 btn-1 text-uppercase" title="Appartamento in vendita a Trieste (TS)">
+                                                        <span>Dettagli <i class="fa fa-chevron-right"></i></span>
+                                                    </a>
+                                                </div>
+                                                <span class="pull-left">
+                                                                                                            <div class="preferito">
+                                                            <a href="javascript:void(0);" class="addPreferito" data-id="2654777" title="Aggiungi ai preferiti"><i class="fa fa-plus"></i> <strong>Preferiti</strong></a>
+                                                        </div>
+                                                                                                    </span>
+                                                <span class="pull-right">
+                                                    <ul>
+                                                        <li><i class="fa fa-calendar-plus-o"></i> <strong title="Inserito il 12/11/2026">12/11/2026</strong></li>
+                                                                                                            </ul>                                                
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                                                                                <div class="col-md-12 col-sm-12 col-xs-12">
+                                <div class="property-list">
+                                    <div class="row">
+                                        <div class="col-xs-12 col-sm-12 col-md-4">
+                                            <figure>
+                                                <a href="/dettagli/2654747" title="Negozio in vendita a Trieste (TS)">
+                                                    <img src="https://images.gestionaleimmobiliare.it/foto/annunci/261112/5218077/800x800/000__4_wmk_0.jpg" title="Negozio in vendita a Trieste (TS)" alt="Negozio in vendita a Trieste (TS)" class="annunci_img">
+                                                    <span class="rent bg1">vendita</span>
+                                                    <span class="overlay-1"></span>
+                                                </a>
+                                            </figure>
+                                        </div>
+                                        <div class="col-xs-12 col-sm-12 col-md-8">
+                                            <div class="property-list-detail text-left">
+                                                <div class="property-title">
+                                                    <h5>
+                                                        <a href="/dettagli/2654747" title="Negozio in vendita a Trieste (TS)">Negozio</a>
+                                                        <small>Trieste (TS)</small>
+                                                    </h5>
+                                                    <h6><strong>€ 150.000</strong></h6>
+                                                </div>
+                                                <p>In Via Conti all'angolo con la Via Garibaldi, ampio locale d'affari molto particolare su due livelli composto da...</p>
+                                                <ul>
+                                                                                                            <li>2 Vani</li>
+                                                                                                                                                                <li>180 M<sup>2</sup></li>
+                                                                                                    </ul>
+                                                <div class="talk-to">
+                                                                                                            <a href="/?act=annunci&agenzia=5366" class="font1 btn-5 btn-1 text-uppercase" title="Agenzia Esempio 124">
+                                                            <span>Agenzia Esempio 124</span>
+                                                        </a>
+                                                                                                        <a href="/dettagli/2654747" class="font1 btn-4 btn-1 text-uppercase" title="Negozio in vendita a Trieste (TS)">
+                                                        <span>Dettagli <i class="fa fa-chevron-right"></i></span>
+                                                    </a>
+                                                </div>
+                                                <span class="pull-left">
+                                                                                                            <div class="preferito">
+                                                            <a href="javascript:void(0);" class="addPreferito" data-id="2654747" title="Aggiungi ai preferiti"><i class="fa fa-plus"></i> <strong>Preferiti</strong></a>
+                                                        </div>
+                                                                                                    </span>
+                                                <span class="pull-right">
+                                                    <ul>
+                                                        <li><i class="fa fa-calendar-plus-o"></i> <strong title="Inserito il 12/11/2026">12/11/2026</strong></li>
+                                                                                                            </ul>                                                
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                                                                                <div class="col-md-12 col-sm-12 col-xs-12">
+                                <div class="property-list">
+                                    <div class="row">
+                                        <div class="col-xs-12 col-sm-12 col-md-4">
+                                            <figure>
+                                                <a href="/dettagli/2653837" title="Appartamento in affitto a Trieste (TS)">
+                                                    <img src="https://images.gestionaleimmobiliare.it/foto/annunci/261111/5217408/800x800/000__1.jpg" title="Appartamento in affitto a Trieste (TS)" alt="Appartamento in affitto a Trieste (TS)" class="annunci_img">
+                                                    <span class="rent bg2">affitto</span>
+                                                    <span class="overlay-1"></span>
+                                                </a>
+                                            </figure>
+                                        </div>
+                                        <div class="col-xs-12 col-sm-12 col-md-8">
+                                            <div class="property-list-detail text-left">
+                                                <div class="property-title">
+                                                    <h5>
+                                                        <a href="/dettagli/2653837" title="Appartamento in affitto a Trieste (TS)">Appartamento</a>
+                                                        <small>Trieste (TS)</small>
+                                                    </h5>
+                                                    <h6><strong>€ 1.450</strong></h6>
+                                                </div>
+                                                <p>In palazzo d'epoca con ascensore, ampio appartamento completamente arredato composto da ingresso, cucina abitabile,...</p>
+                                                <ul>
+                                                                                                            <li>4 Vani</li>
+                                                                                                                                                                <li>120 M<sup>2</sup></li>
+                                                                                                    </ul>
+                                                <div class="talk-to">
+                                                                                                            <a href="/?act=annunci&agenzia=5366" class="font1 btn-5 btn-1 text-uppercase" title="Agenzia Esempio 124">
+                                                            <span>Agenzia Esempio 124</span>
+                                                        </a>
+                                                                                                        <a href="/dettagli/2653837" class="font1 btn-4 btn-1 text-uppercase" title="Appartamento in affitto a Trieste (TS)">
+                                                        <span>Dettagli <i class="fa fa-chevron-right"></i></span>
+                                                    </a>
+                                                </div>
+                                                <span class="pull-left">
+                                                                                                            <div class="preferito">
+                                                            <a href="javascript:void(0);" class="addPreferito" data-id="2653837" title="Aggiungi ai preferiti"><i class="fa fa-plus"></i> <strong>Preferiti</strong></a>
+                                                        </div>
+                                                                                                    </span>
+                                                <span class="pull-right">
+                                                    <ul>
+                                                        <li><i class="fa fa-calendar-plus-o"></i> <strong title="Inserito il 11/11/2026">11/11/2026</strong></li>
+                                                                                                            </ul>                                                
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                                                                                <div class="col-md-12 col-sm-12 col-xs-12">
+                                <div class="property-list">
+                                    <div class="row">
+                                        <div class="col-xs-12 col-sm-12 col-md-4">
+                                            <figure>
+                                                <a href="/dettagli/2653836" title="Appartamento in vendita a Sistiana, Duino Aurisina-devin Nabrežina (TS)">
+                                                    <img src="https://images.gestionaleimmobiliare.it/foto/annunci/261104/5213494/800x800/000__9_wmk_0.jpg" title="Appartamento in vendita a Sistiana, Duino Aurisina-devin Nabrežina (TS)" alt="Appartamento in vendita a Sistiana, Duino Aurisina-devin Nabrežina (TS)" class="annunci_img">
+                                                    <span class="rent bg1">vendita</span>
+                                                    <span class="overlay-1"></span>
+                                                </a>
+                                            </figure>
+                                        </div>
+                                        <div class="col-xs-12 col-sm-12 col-md-8">
+                                            <div class="property-list-detail text-left">
+                                                <div class="property-title">
+                                                    <h5>
+                                                        <a href="/dettagli/2653836" title="Appartamento in vendita a Sistiana, Duino Aurisina-devin Nabrežina (TS)">Appartamento</a>
+                                                        <small>Sistiana, Duino Aurisina-devin Nabrežina (TS)</small>
+                                                    </h5>
+                                                    <h6><strong>€ 619.000</strong></h6>
+                                                </div>
+                                                <p>Nel suggestivo e contesto unico di Portopiccolo, proponiamo in vendita un elegante appartamento di 73 mq composto da...</p>
+                                                <ul>
+                                                                                                            <li>2 Vani</li>
+                                                                                                                                                                <li>73 M<sup>2</sup></li>
+                                                                                                    </ul>
+                                                <div class="talk-to">
+                                                                                                            <a href="/?act=annunci&agenzia=5366" class="font1 btn-5 btn-1 text-uppercase" title="Agenzia Esempio 124">
+                                                            <span>Agenzia Esempio 124</span>
+                                                        </a>
+                                                                                                        <a href="/dettagli/2653836" class="font1 btn-4 btn-1 text-uppercase" title="Appartamento in vendita a Sistiana, Duino Aurisina-devin Nabrežina (TS)">
+                                                        <span>Dettagli <i class="fa fa-chevron-right"></i></span>
+                                                    </a>
+                                                </div>
+                                                <span class="pull-left">
+                                                                                                            <div class="preferito">
+                                                            <a href="javascript:void(0);" class="addPreferito" data-id="2653836" title="Aggiungi ai preferiti"><i class="fa fa-plus"></i> <strong>Preferiti</strong></a>
+                                                        </div>
+                                                                                                    </span>
+                                                <span class="pull-right">
+                                                    <ul>
+                                                        <li><i class="fa fa-calendar-plus-o"></i> <strong title="Inserito il 11/11/2026">11/11/2026</strong></li>
+                                                                                                            </ul>                                                
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                                                                                <div class="col-md-12 col-sm-12 col-xs-12">
+                                <div class="property-list">
+                                    <div class="row">
+                                        <div class="col-xs-12 col-sm-12 col-md-4">
+                                            <figure>
+                                                <a href="/dettagli/2651307" title="Appartamento in affitto a Trieste (TS)">
+                                                    <img src="https://images.gestionaleimmobiliare.it/foto/annunci/261109/5216101/800x800/000__1_wmk_0.jpg" title="Appartamento in affitto a Trieste (TS)" alt="Appartamento in affitto a Trieste (TS)" class="annunci_img">
+                                                    <span class="rent bg2">affitto</span>
+                                                    <span class="overlay-1"></span>
+                                                </a>
+                                            </figure>
+                                        </div>
+                                        <div class="col-xs-12 col-sm-12 col-md-8">
+                                            <div class="property-list-detail text-left">
+                                                <div class="property-title">
+                                                    <h5>
+                                                        <a href="/dettagli/2651307" title="Appartamento in affitto a Trieste (TS)">Appartamento</a>
+                                                        <small>Trieste (TS)</small>
+                                                    </h5>
+                                                    <h6><strong>€ 1.000</strong></h6>
+                                                </div>
+                                                <p>In posizione centralissima, elegante primingresso molto silenzioso, completamente arredato e climatizzato composto da...</p>
+                                                <ul>
+                                                                                                            <li>2 Vani</li>
+                                                                                                                                                                <li>96 M<sup>2</sup></li>
+                                                                                                    </ul>
+                                                <div class="talk-to">
+                                                                                                            <a href="/?act=annunci&agenzia=5366" class="font1 btn-5 btn-1 text-uppercase" title="Agenzia Esempio 124">
+                                                            <span>Agenzia Esempio 124</span>
+                                                        </a>
+                                                                                                        <a href="/dettagli/2651307" class="font1 btn-4 btn-1 text-uppercase" title="Appartamento in affitto a Trieste (TS)">
+                                                        <span>Dettagli <i class="fa fa-chevron-right"></i></span>
+                                                    </a>
+                                                </div>
+                                                <span class="pull-left">
+                                                                                                            <div class="preferito">
+                                                            <a href="javascript:void(0);" class="addPreferito" data-id="2651307" title="Aggiungi ai preferiti"><i class="fa fa-plus"></i> <strong>Preferiti</strong></a>
+                                                        </div>
+                                                                                                    </span>
+                                                <span class="pull-right">
+                                                    <ul>
+                                                        <li><i class="fa fa-calendar-plus-o"></i> <strong title="Inserito il 000 0000000">000 0000000</strong></li>
+                                                                                                            </ul>                                                
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                                                                                <div class="col-md-12 col-sm-12 col-xs-12">
+                                <div class="property-list">
+                                    <div class="row">
+                                        <div class="col-xs-12 col-sm-12 col-md-4">
+                                            <figure>
+                                                <a href="/dettagli/2651306" title="Appartamento in affitto a Trieste (TS)">
+                                                    <img src="https://images.gestionaleimmobiliare.it/foto/annunci/261109/5215942/800x800/000__3.jpg" title="Appartamento in affitto a Trieste (TS)" alt="Appartamento in affitto a Trieste (TS)" class="annunci_img">
+                                                    <span class="rent bg2">affitto</span>
+                                                    <span class="overlay-1"></span>
+                                                </a>
+                                            </figure>
+                                        </div>
+                                        <div class="col-xs-12 col-sm-12 col-md-8">
+                                            <div class="property-list-detail text-left">
+                                                <div class="property-title">
+                                                    <h5>
+                                                        <a href="/dettagli/2651306" title="Appartamento in affitto a Trieste (TS)">Appartamento</a>
+                                                        <small>Trieste (TS)</small>
+                                                    </h5>
+                                                    <h6><strong>€ 850</strong></h6>
+                                                </div>
+                                                <p>In zona centralissima, a due passi dal Viale Venti Settembre e dall'Ospedale Maggiore, in palazzo moderno servito da...</p>
+                                                <ul>
+                                                                                                            <li>3 Vani</li>
+                                                                                                                                                                <li>65 M<sup>2</sup></li>
+                                                                                                    </ul>
+                                                <div class="talk-to">
+                                                                                                            <a href="/?act=annunci&agenzia=5366" class="font1 btn-5 btn-1 text-uppercase" title="Agenzia Esempio 124">
+                                                            <span>Agenzia Esempio 124</span>
+                                                        </a>
+                                                                                                        <a href="/dettagli/2651306" class="font1 btn-4 btn-1 text-uppercase" title="Appartamento in affitto a Trieste (TS)">
+                                                        <span>Dettagli <i class="fa fa-chevron-right"></i></span>
+                                                    </a>
+                                                </div>
+                                                <span class="pull-left">
+                                                                                                            <div class="preferito">
+                                                            <a href="javascript:void(0);" class="addPreferito" data-id="2651306" title="Aggiungi ai preferiti"><i class="fa fa-plus"></i> <strong>Preferiti</strong></a>
+                                                        </div>
+                                                                                                    </span>
+                                                <span class="pull-right">
+                                                    <ul>
+                                                        <li><i class="fa fa-calendar-plus-o"></i> <strong title="Inserito il 000 0000000">000 0000000</strong></li>
+                                                                                                            </ul>                                                
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                                                                                <div class="col-md-12 col-sm-12 col-xs-12">
+                                <div class="property-list">
+                                    <div class="row">
+                                        <div class="col-xs-12 col-sm-12 col-md-4">
+                                            <figure>
+                                                <a href="/dettagli/2651305" title="Magazzino in affitto a Trieste (TS)">
+                                                    <img src="https://images.gestionaleimmobiliare.it/foto/annunci/261109/5215661/800x800/000__1_wmk_0.jpg" title="Magazzino in affitto a Trieste (TS)" alt="Magazzino in affitto a Trieste (TS)" class="annunci_img">
+                                                    <span class="rent bg2">affitto</span>
+                                                    <span class="overlay-1"></span>
+                                                </a>
+                                            </figure>
+                                        </div>
+                                        <div class="col-xs-12 col-sm-12 col-md-8">
+                                            <div class="property-list-detail text-left">
+                                                <div class="property-title">
+                                                    <h5>
+                                                        <a href="/dettagli/2651305" title="Magazzino in affitto a Trieste (TS)">Magazzino</a>
+                                                        <small>Trieste (TS)</small>
+                                                    </h5>
+                                                    <h6><strong>€ 390</strong></h6>
+                                                </div>
+                                                <p>Nella parte alta di Via Fabio Severo, foro fronte strada uso magazzino con grande vetrina e acqua. --- annuncio...</p>
+                                                <ul>
+                                                                                                            <li>1 Vani</li>
+                                                                                                                                                                <li>24 M<sup>2</sup></li>
+                                                                                                    </ul>
+                                                <div class="talk-to">
+                                                                                                            <a href="/?act=annunci&agenzia=5366" class="font1 btn-5 btn-1 text-uppercase" title="Agenzia Esempio 124">
+                                                            <span>Agenzia Esempio 124</span>
+                                                        </a>
+                                                                                                        <a href="/dettagli/2651305" class="font1 btn-4 btn-1 text-uppercase" title="Magazzino in affitto a Trieste (TS)">
+                                                        <span>Dettagli <i class="fa fa-chevron-right"></i></span>
+                                                    </a>
+                                                </div>
+                                                <span class="pull-left">
+                                                                                                            <div class="preferito">
+                                                            <a href="javascript:void(0);" class="addPreferito" data-id="2651305" title="Aggiungi ai preferiti"><i class="fa fa-plus"></i> <strong>Preferiti</strong></a>
+                                                        </div>
+                                                                                                    </span>
+                                                <span class="pull-right">
+                                                    <ul>
+                                                        <li><i class="fa fa-calendar-plus-o"></i> <strong title="Inserito il 000 0000000">000 0000000</strong></li>
+                                                                                                            </ul>                                                
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                                                                                <div class="col-md-12 col-sm-12 col-xs-12">
+                                <div class="property-list">
+                                    <div class="row">
+                                        <div class="col-xs-12 col-sm-12 col-md-4">
+                                            <figure>
+                                                <a href="/dettagli/2651304" title="Altro in vendita a Trieste (TS)">
+                                                    <img src="https://images.gestionaleimmobiliare.it/foto/annunci/261105/5214100/800x800/000__1_wmk_0.jpg" title="Altro in vendita a Trieste (TS)" alt="Altro in vendita a Trieste (TS)" class="annunci_img">
+                                                    <span class="rent bg1">vendita</span>
+                                                    <span class="overlay-1"></span>
+                                                </a>
+                                            </figure>
+                                        </div>
+                                        <div class="col-xs-12 col-sm-12 col-md-8">
+                                            <div class="property-list-detail text-left">
+                                                <div class="property-title">
+                                                    <h5>
+                                                        <a href="/dettagli/2651304" title="Altro in vendita a Trieste (TS)">Altro</a>
+                                                        <small>Trieste (TS)</small>
+                                                    </h5>
+                                                    <h6><strong>€ 130.000</strong></h6>
+                                                </div>
+                                                <p>Nella parte iniziale di Via Garibaldi, al quinto piano di un palazzo signorile del 1979 servito da ascensore,...</p>
+                                                <ul>
+                                                                                                            <li>1 Vani</li>
+                                                                                                                                                                <li>57 M<sup>2</sup></li>
+                                                                                                    </ul>
+                                                <div class="talk-to">
+                                                                                                            <a href="/?act=annunci&agenzia=5366" class="font1 btn-5 btn-1 text-uppercase" title="Agenzia Esempio 124">
+                                                            <span>Agenzia Esempio 124</span>
+                                                        </a>
+                                                                                                        <a href="/dettagli/2651304" class="font1 btn-4 btn-1 text-uppercase" title="Altro in vendita a Trieste (TS)">
+                                                        <span>Dettagli <i class="fa fa-chevron-right"></i></span>
+                                                    </a>
+                                                </div>
+                                                <span class="pull-left">
+                                                                                                            <div class="preferito">
+                                                            <a href="javascript:void(0);" class="addPreferito" data-id="2651304" title="Aggiungi ai preferiti"><i class="fa fa-plus"></i> <strong>Preferiti</strong></a>
+                                                        </div>
+                                                                                                    </span>
+                                                <span class="pull-right">
+                                                    <ul>
+                                                        <li><i class="fa fa-calendar-plus-o"></i> <strong title="Inserito il 000 0000000">000 0000000</strong></li>
+                                                                                                            </ul>                                                
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                                                <div class="clearfix"></div>
+                                                                                <nav aria-label="Paginazione">
+                                <ul class="pagination">
+                                    <li><a aria-label="Prima" href="/?act=annunci&key=trieste&contratto=no&tipologia=no&prezzoda=no&prezzoa=no&mqda=no&mqa=no&vanida=no&vania=no&agenzia=no&privati=no&page=1"><span aria-hidden="true"><i class="fa fa-angle-double-left"></i></span></a></li>
+                                                                                                                                                <li class="active"><a href="javascript:void(0);">1</a></li>
+                                                                            <li><a href="/?act=annunci&key=trieste&contratto=no&tipologia=no&prezzoda=no&prezzoa=no&mqda=no&mqa=no&vanida=no&vania=no&agenzia=no&privati=no&page=2">2</a></li>
+                                                                                                                <li><a href="/?act=annunci&key=trieste&contratto=no&tipologia=no&prezzoda=no&prezzoa=no&mqda=no&mqa=no&vanida=no&vania=no&agenzia=no&privati=no&page=3">3</a></li>
+                                                                                                                <li><a aria-label="Successiva" href="/?act=annunci&key=trieste&contratto=no&tipologia=no&prezzoda=no&prezzoa=no&mqda=no&mqa=no&vanida=no&vania=no&agenzia=no&privati=no&page=2"><span aria-hidden="true"><i class="fa fa-angle-right"></i></span></a></li>
+                                                                        <li><a aria-label="Ultima" href="/?act=annunci&key=trieste&contratto=no&tipologia=no&prezzoda=no&prezzoa=no&mqda=no&mqa=no&vanida=no&vania=no&agenzia=no&privati=no&page=33"><span aria-hidden="true"><i class="fa fa-angle-double-right"></i></span></a></li>
+                                </ul>
+                            </nav>
+                                                            </div>
+                <div class="col-xs-12 col-sm-5 col-md-3 side-bar">
+                                    </div>
+            </div>
+        </div>
+    </section>
+<section class="subscribe-wrapper bg3 reveal index">
+    <div class="container">
+        <div class="row">
+            <div class="col-xs-12 col-sm-12 col-md-10 col-md-offset-1">
+                <p>Vuoi pubblicare anche tu un annuncio?</p>
+                <div class="subscribe">
+                    <a href="/registrazione" class="btn-1 bg2 font1" title="Registrati"><span>Registrati subito</span></a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+        <footer>
+            <div class="container">
+                <div class="footer-wrapper section-padding">
+                    <div class="row">
+                        <div class="col-xs-6 col-sm-3 col-md-3">
+                            <ul class="company-links">
+                                <li><a href="https://www.iubenda.com/privacy-policy/76768010" class="iubenda-nostyle iubenda-embed" title="Privacy Policy">Privacy Policy</a></li>
+                                <li><a href="https://www.iubenda.com/privacy-policy/76768010/cookie-policy" class="iubenda-nostyle iubenda-embed" title="Cookie Policy">Cookie Policy</a></li>
+                                <li><a href="/dati" title="Dati societari">Dati societari</a></li>
+                            </ul>
+                        </div>
+                        <div class="col-xs-6 col-sm-3 col-md-3">
+                            <ul class="company-links">
+                                <li><a href="/agenzie" title="Agenzie">Agenzie</a></li>
+                                <li><a href="/chi-siamo" title="Chi siamo">Chi siamo</a></li>
+                                <li><a href="/contatti" title="Contatti">Contatti</a></li>
+                                <li><a href="/istruzioni" title="Istruzioni">Istruzioni</a></li>
+                            </ul>
+                        </div>
+                        <div class="col-xs-6 col-sm-6 col-md-6">
+                            <a href="/" class="footer-logo" title="TuttoCasa">
+                                <img src="/assets/images/logo.png" alt="TuttoCasa" title="TuttoCasa">
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <p class="copyright text-center"><i class="fa fa-copyright"></i> 2021 <strong>Tuttocasa.it</strong></p>
+            </div>
+        </footer>
+            </body>
+</html>
