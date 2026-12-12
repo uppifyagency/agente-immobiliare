@@ -52,6 +52,7 @@ contatto. Dove lo stato di una pratica è cambiato, la strategia si apre con «�
 
 ## Stato
 
-Righe 3 e 4 di [FUNZIONI.md](../../FUNZIONI.md). Provati su Mac: il token nel Portachiavi (salva, legge, aggiorna,
-cancella) e il foglio da una pratica inventata. Non provati: DPAPI su un PC Windows, il login SPID e la raccolta dal
-Tavolare vero.
+Righe 3 e 4 di [FUNZIONI.md](../../FUNZIONI.md). In produzione presso l'agenzia pilota, il 10/12/2026 sul PC Windows:
+login SPID di una persona dell'agenzia, token cifrato con DPAPI e riletto dal disco, raccolta vera dal Giornale
+tavolare, foglio consegnato nel Drive dell'agenzia. Nel core: il token nel Portachiavi del Mac e il foglio da una
+pratica inventata. Non provati: un riavvio vero di Chrome e il rinnovo dopo la scadenza del token.

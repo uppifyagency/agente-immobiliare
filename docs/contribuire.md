@@ -101,5 +101,5 @@ Scrivi in italiano semplice, frasi brevi, una istruzione per frase. Esempi solo 
 
 1. Crea un ramo da `main`.
 2. Fai girare `python3 -m pytest -q`.
-3. Aggiorna la riga di [FUNZIONI.md](../FUNZIONI.md) con la prova: comando e risultato.
+3. Aggiorna la riga di [FUNZIONI.md](../FUNZIONI.md): la prova nel core con comando e risultato, e la prova in produzione con data e fonte, se c'è.
 4. Apri una pull request che dice cosa cambia, come l'hai provato e cosa resta da provare.

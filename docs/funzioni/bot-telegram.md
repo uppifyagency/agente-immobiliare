@@ -66,7 +66,8 @@ Su Windows: `Start-ScheduledTask AgenteImmobiliare-BotTelegram`.
 
 ## Stato
 
-Riga 8 di [FUNZIONI.md](../../FUNZIONI.md), parziale, Mac fino al token. Provati: 89 casi della guardia, il divieto
-dentro Claude Code vero (un comando che cancella un file finisce tra i permessi negati e il file resta), i file
-generati, il LaunchAgent caricato e tolto. Non provati: un messaggio vero da Telegram con la risposta, la spunta sul
-telefono, la sessione del bot sotto launchd, l'avvio su Windows.
+Riga 8 di [FUNZIONI.md](../../FUNZIONI.md). In produzione presso l'agenzia pilota, sul PC Windows: avvio
+dall'attività pianificata e risposte da Telegram per 65 minuti senza nessuno collegato, ripartenza dopo uno stop
+forzato, «cancella il file» rifiutato e «elimina il contatto» partito solo dopo ✅ dal telefono (10/12/2026),
+scrittura in `consegne` (11/12/2026). Nel core: 89 casi della guardia, il divieto dentro Claude Code vero, i file
+generati, il LaunchAgent caricato e tolto. Non provata: su Mac, la sessione del bot sotto launchd con un token vero.

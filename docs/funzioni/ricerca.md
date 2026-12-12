@@ -74,5 +74,6 @@ Due annunci dello stesso portale non si uniscono mai. Le regole complete sono in
 
 ## Stato
 
-Riga 1 di [FUNZIONI.md](../../FUNZIONI.md). 11 portali su 13 sono provati dal vivo il 12/12/2026. casa.it e gate-away
-sono provati solo offline: nella prova dal vivo DataDome e Cloudflare hanno bloccato il profilo Chrome temporaneo.
+Riga 1 di [FUNZIONI.md](../../FUNZIONI.md). In produzione, il 20/11/2026 sul PC Windows dell'agenzia pilota, 12
+portali su 13 rispondono dal vivo, casa.it compreso. gate-away è provato dal vivo solo dal Mac, il 16/11/2026: la rete
+della pilota non lo raggiunge. Nel core, 11 portali su 13 sono provati dal vivo il 12/12/2026 e tutti e 13 offline.
