@@ -1,7 +1,7 @@
 [project]
 name = "agente-immobiliare"
-version = "0.2.0"
-description = "Agente immobiliare per le agenzie partner Delera: ricerca sui portali, CRM Delera, annunci, Tavolare."
+version = "0.3.0"
+description = "Agente immobiliare per le agenzie partner Delera: ricerca sui portali, CRM Delera, annunci, Tavolare, bot Telegram."
 readme = "README.md"
 license = { file = "LICENSE" }
 requires-python = ">=3.10"

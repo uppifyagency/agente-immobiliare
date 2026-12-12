@@ -11,7 +11,8 @@ non si ricrea, il ponte installato non si riscrive.
 
 Voci provate: cartelle (si scrive davvero), Delera (la location risponde con il PIT), mappa del CRM (utenti, pipeline,
 campi: registrata in <cartella di lavoro>/delera-mappa.json, utenti in agenzia.toml), oggetto Immobile con i campi
-degli annunci, ponte con Chrome (installa_ponte), token del Tavolare se l'ufficio è configurato.
+degli annunci, ponte con Chrome (installa_ponte), token del Tavolare se l'ufficio è configurato, bot Telegram (token
+da BotFather cifrato come il PIT, persone ammesse in agenzia.toml, cartella del bot, plugin Telegram, avvio automatico).
 """
 import argparse
 import getpass
@@ -21,7 +22,7 @@ import time
 from dataclasses import asdict, dataclass
 from pathlib import Path
 
-from . import agenzia, delera
+from . import agenzia, bot, delera
 from .portali import browser, segreti, tavolare
 
 PLUGIN = Path(__file__).resolve().parents[1]
@@ -127,10 +128,105 @@ def controlla() -> list[Voce]:
     voci.append(Voce("Portali degli annunci", bool(a.portali_annunci), ", ".join(a.portali_annunci) or "nessuno",
                      "" if a.portali_annunci else "rilancia la configurazione guidata e scegli i portali"))
     voci += [prova_ponte(), prova_tavolare(a.tavolare)]
+    voci += [Voce(*v) for v in bot.stato(a)]
     return voci
 
 
 # --- configurazione guidata ---
+
+def _ammessi(testo: str) -> tuple[list[dict], str]:
+    """«Anna Rossi=123456789, Luca=987654321» -> righe di [[ammessi]], oppure l'errore da mostrare."""
+    righe = []
+    for parte in _elenco(testo):
+        nome, _, numero = parte.rpartition("=")
+        nome, numero = nome.strip(), numero.strip()
+        if not nome or not numero.isdigit():
+            return [], f"«{parte}» va scritto nome=numero, per esempio Anna Rossi=123456789 (il numero lo dà @userinfobot)"
+        righe.append({"nome": nome, "telegram_id": numero})
+    if not righe:
+        return [], "serve almeno una persona: senza nessuno nell'elenco il bot non risponde a nessuno"
+    return righe, ""
+
+
+def _token_telegram(domande: Domande) -> None:
+    """Il token che funziona già non si richiede. Quello nuovo si prova con getMe e si salva cifrato."""
+    salvato = segreti.leggi(bot.NOME_SEGRETO)
+    if salvato:
+        try:
+            domande.di(f"  Bot: @{bot.nome_del_bot(salvato)}, token già salvato")
+            return
+        except bot.ErroreBot as errore:
+            domande.di(f"  Il token salvato non va: {errore}")
+    for _ in range(TENTATIVI_PIT):
+        token = domande.segreto("Token del bot (in Telegram, @BotFather > /newbot, oppure /mybots > API Token)")
+        if not token:
+            continue
+        try:
+            nome = bot.nome_del_bot(token)
+        except bot.ErroreBot as errore:
+            domande.di(f"  {errore}")
+            continue
+        segreti.salva(bot.NOME_SEGRETO, token)
+        domande.di(f"  Bot: @{nome}, token salvato cifrato su questo computer")
+        return
+    raise agenzia.ErroreConfigurazione(
+        f"Telegram non ha accettato il token dopo {TENTATIVI_PIT} tentativi: copialo di nuovo da @BotFather e rilancia")
+
+
+def passo_telegram(domande: Domande, prima: dict) -> dict:
+    """Le sezioni [telegram] e [[ammessi]] di agenzia.toml, o {} se l'agenzia non usa il bot."""
+    sezione = prima.get("telegram") if isinstance(prima.get("telegram"), dict) else None
+    if not domande.si("Bot Telegram dell'agenzia (vi scrivete con l'agente da Telegram): lo usate?", sezione is not None):
+        return {}
+    _token_telegram(domande)
+    ammessi_prima = prima.get("ammessi") if isinstance(prima.get("ammessi"), list) else []
+    ammessi_prima = [r for r in ammessi_prima if isinstance(r, dict)]
+    proposta = ", ".join(f"{r.get('nome', '')}={r.get('telegram_id', '')}" for r in ammessi_prima)
+    while True:
+        ammessi, errore = _ammessi(domande.testo(
+            "Chi può scrivere al bot: nome=numero Telegram, separati da virgola (il numero lo dà @userinfobot)", proposta))
+        if not errore:
+            break
+        domande.di(f"  {errore}")
+    responsabile = ""
+    while not responsabile:
+        responsabile = domande.testo("Chi fa dal computer quello che il bot non fa (cancellare file, impostazioni)",
+                                     (sezione or {}).get("responsabile") or ammessi[0]["nome"])
+    nuova = {"responsabile": responsabile}
+    if sezione and sezione.get("cartella"):
+        nuova = {"cartella": sezione["cartella"], **nuova}
+    return {"telegram": nuova, "ammessi": ammessi}
+
+
+def installa_bot(domande: Domande, a: agenzia.Agenzia) -> None:
+    """Cartella del bot, elenco degli ammessi, plugin Telegram, prima accensione, avvio automatico. Rilanciata non
+    rifà quello che va: file uguali non si riscrivono, plugin e avvio già installati restano."""
+    t = a.telegram
+    cambiati = bot.prepara(a)
+    domande.di(f"Bot: cartella {t.cartella}, " + (f"scritti {', '.join(cambiati)}" if cambiati else "già a posto"))
+    if sys.platform not in ("win32", "darwin"):
+        domande.di("Bot: l'avvio automatico c'è solo su macOS e Windows")
+        return
+    mancano = [n for n in ("claude", "bun") if not bot.programma(n)]
+    if mancano:
+        domande.di(f"Bot: manca {', '.join(mancano)}: {bot._cosa_installare(mancano, sys.platform)}")
+        return
+    installazioni = bot.plugin_telegram(t.cartella)
+    if not installazioni:
+        bot.installa_plugin_telegram(t.cartella)
+        domande.di("Bot: plugin Telegram installato, acceso solo nella cartella del bot")
+    elif bot.acceso_per_tutti(installazioni):
+        domande.di(f"Bot: attenzione, il plugin Telegram è acceso per tutte le sessioni di Claude: ognuna accenderebbe "
+                   f"un poller. Spegnilo con `claude plugin disable {bot.PLUGIN_TELEGRAM} --scope user`")
+    if not bot.cartella_accettata(t.cartella) and not bot.avvio_installato():
+        if not domande.si("Bot: prima accensione qui, per rispondere sì a «Ti fidi di questa cartella?» di Claude Code; "
+                          "quando il bot risponde su Telegram chiudilo con /exit. La faccio?"):
+            domande.di("Bot: senza la prima accensione l'avvio automatico resterebbe fermo su quella domanda. "
+                       "Rilancia la configurazione quando puoi.")
+            return
+        bot.accendi_qui(a)
+    if domande.si("Bot: installo l'avvio automatico (all'accesso al computer, e riparte da solo)?"):
+        domande.di("Bot: avvio automatico " + bot.installa_avvio(a))
 
 def _elenco(testo: str) -> list[str]:
     return [p.strip() for p in testo.replace(";", ",").split(",") if p.strip()]
@@ -234,6 +330,7 @@ def configura(domande: Domande) -> list[Voce]:
             spid = domande.testo("Chi fa il login SPID per il Tavolare (nome e cognome)",
                                  sez("tavolare").get("persona_spid", ""))
         dati["tavolare"] = {"ufficio": ufficio, "persona_spid": spid}
+    dati.update(passo_telegram(domande, prima))
 
     scritta = agenzia.scrivi(dati)
     domande.di(f"\nScritto {agenzia.percorso()}: {scritta.nome}, {len(scritta.utenti)} utenti.")
@@ -243,6 +340,8 @@ def configura(domande: Domande) -> list[Voce]:
         import installa_ponte
         cambiati = installa_ponte.installa()
         domande.di("Ponte con Chrome: " + ("installato" if cambiati else "già installato"))
+    if scritta.telegram:
+        installa_bot(domande, scritta)
     return controlla()
 
 
@@ -267,7 +366,7 @@ def main(argv: list[str] | None = None) -> int:
     a = p.parse_args(argv)
     try:
         voci = controlla() if a.controlla else configura(Domande())
-    except (agenzia.ErroreConfigurazione, delera.ErroreDelera, segreti.ErroreSegreti) as errore:
+    except (agenzia.ErroreConfigurazione, delera.ErroreDelera, segreti.ErroreSegreti, bot.ErroreBot) as errore:
         print(f"Fermato: {errore}", file=sys.stderr)
         return 2
     except (KeyboardInterrupt, EOFError):
