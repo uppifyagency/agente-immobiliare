@@ -47,6 +47,8 @@ un valore finito nel campo sbagliato.
 
 ## Stato
 
-Riga 7 di [FUNZIONI.md](../../FUNZIONI.md), parziale. Provati: la compilazione su due moduli finti in Chrome headless,
-la guardia, le aree di subito nell'estensione. Non provati: la compilazione su Getrix e idealista veri, il ponte su
-subito dal vivo e la revisione con `claude -p`. Nessun annuncio è stato salvato o pubblicato.
+Riga 7 di [FUNZIONI.md](../../FUNZIONI.md). In produzione presso l'agenzia pilota, il 10/12/2026 sul PC Windows e su
+un immobile di prova: Getrix e idealista veri compilati e riletti, revisione con `claude -p` senza campi sbagliati,
+nessun clic su Salva. Nel core: la compilazione su due moduli finti in Chrome headless, la guardia, le aree di subito
+nell'estensione. Su subito sono provati solo la lettura delle aree riservate e i permessi: nessuna compilazione.
+Nessun annuncio è stato salvato o pubblicato.

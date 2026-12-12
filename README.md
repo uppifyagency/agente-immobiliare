@@ -159,7 +159,7 @@ in [docs/installazione.md](docs/installazione.md).
 
 | Cosa | Versione | A cosa serve |
 |---|---|---|
-| macOS o Windows | macOS provato; Windows scritto ma non provato su un PC | il computer dell'agenzia |
+| macOS o Windows | Windows in produzione presso l'agenzia pilota; macOS provato nel core | il computer dell'agenzia |
 | Claude Code | con il login normale (`claude auth login`) | l'agente |
 | Google Chrome | recente; le prove usano Chrome 158 | portali, annunci, Tavolare |
 | Python | 3.10 o più recente | il plugin e il server MCP |
@@ -207,20 +207,22 @@ Dove vanno i dati e cosa resta a una persona: [docs/sicurezza.md](docs/sicurezza
 
 ## Cosa è provato e cosa no
 
-Ogni funzione ha la sua prova in [FUNZIONI.md](FUNZIONI.md), con il comando e il risultato. Quello che non è
-provato si dice.
+Il codice viene da un'agenzia pilota, dove l'agente lavora sul PC Windows dell'agenzia con il suo CRM e i suoi
+portali. Qui è stato portato e reso configurabile con `agenzia.toml`, con la suite di test che lo copre.
+[FUNZIONI.md](FUNZIONI.md) ha per ogni funzione due prove, con data e fonte: in produzione presso la pilota e nel core
+di questo repository. Quello che nessuna delle due copre si dice.
 
-| Funzione | Stato | Cosa manca |
+| Funzione | Stato | Cosa non è provato |
 |---|---|---|
-| Ricerca su 13 portali | ✅ provata | casa.it e gate-away provati solo offline (blocchi antibot nella prova dal vivo) |
-| Chrome con ponte ed eventi | ✅ provata | eventi provati su moduli finti, non attraverso userScripts su un portale vero |
-| CRM Delera | ✅ provato | 59 passi su 59 su una location di prova; messaggi ai clienti non provati dal vivo |
-| Foglio dei pignoramenti | ✅ provato | su una pratica inventata |
-| Benvenuto | ✅ provato | il comando che legge è provato; la skill dentro una sessione no |
-| Tavolare, token cifrato | 🟡 parziale | solo Mac; login SPID e Tavolare vero non provati |
-| Configurazione guidata | 🟡 parziale | solo Mac; il passo Telegram dal vivo non è provato |
-| Annunci | 🟡 parziale | moduli finti; Getrix, idealista e subito veri non provati |
-| Bot Telegram | 🟡 parziale | guardia e file provati su Mac; un messaggio vero e la spunta sul telefono non provati |
+| Ricerca su 13 portali | ✅ in produzione | gate-away provato dal vivo solo dal Mac: la rete della pilota non lo raggiunge |
+| Chrome con ponte ed eventi | ✅ in produzione | |
+| Tavolare, login SPID e token cifrato | ✅ in produzione | un riavvio vero di Chrome e il rinnovo dopo la scadenza |
+| Foglio dei pignoramenti | ✅ in produzione | |
+| CRM Delera | ✅ in produzione | i messaggi ai clienti |
+| Annunci su Getrix e idealista, con revisore | ✅ in produzione | subito: provate solo la lettura delle aree riservate e i permessi |
+| Bot Telegram con conferma | ✅ in produzione | su Mac, la sessione del bot sotto launchd con un token vero |
+| Benvenuto e controllo dell'installazione | ✅ in produzione | |
+| Configurazione guidata | 🟡 provata su Mac | Windows e il passo Telegram dal vivo |
 
 ## Documentazione
 

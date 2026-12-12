@@ -73,6 +73,8 @@ Dopo un no non riprova per altre strade.
 
 ## Stato
 
-Riga 6 di [FUNZIONI.md](../../FUNZIONI.md). 15 test su un Delera finto in locale. Dal vivo, su una location di prova:
+Riga 6 di [FUNZIONI.md](../../FUNZIONI.md). In produzione presso l'agenzia pilota: import dei dati e assegnazioni
+scritti dal PC e riletti (01/12 e 02/12/2026), ricette sul CRM vero e, dal telefono, contatto, nota e sopralluogo
+creati ed eliminati (10/12/2026). Nel core: 15 test su un Delera finto in locale. Dal vivo, su una location di prova:
 59 passi riusciti su 59 (contatto, tag, nota, attività, opportunità, scheda Immobile, collegamento, appuntamento,
 letture), e nessun dato di prova rimasto alla fine.

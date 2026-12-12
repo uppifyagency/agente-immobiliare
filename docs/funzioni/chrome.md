@@ -47,7 +47,7 @@ qualcosa.
 
 ## Stato
 
-Riga 2 di [FUNZIONI.md](../../FUNZIONI.md). Provati: ponte e risposta dell'estensione, ricerche dal vivo attraverso il
-ponte, eventi e guardia su due moduli finti in Chrome 158 headless (13 valori su 13 su Getrix, 13 campi su
-idealista, 3 invii bloccati su 3). Non provati: gli eventi attraverso userScripts su un portale vero e il
-caricamento dell'estensione con i clic in un profilo normale.
+Riga 2 di [FUNZIONI.md](../../FUNZIONI.md). In produzione presso l'agenzia pilota, sul PC Windows: il ponte risponde,
+le ricerche Chrome passano dal ponte (20/11/2026) e i moduli veri di Getrix e idealista ricevono gli eventi, con il
+contatore della descrizione di Getrix che si aggiorna (10/12/2026). Nel core: ponte, estensione, eventi e guardia
+provati su due moduli finti in Chrome 158 headless, 3 invii bloccati su 3.

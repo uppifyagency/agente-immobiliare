@@ -64,6 +64,8 @@ python3 -m motore.configura --controlla
 
 ## Stato
 
-Riga 5 di [FUNZIONI.md](../../FUNZIONI.md), parziale, solo Mac. 32 test su schema, errori, scrittura, rilancio e
+Riga 5 di [FUNZIONI.md](../../FUNZIONI.md), parziale. In produzione presso l'agenzia pilota c'è solo il controllo
+dell'installazione, provato sul PC Windows il 20/11/2026; la configurazione guidata nella pilota non c'era. Nel core,
+solo Mac: 32 test su schema, errori, scrittura, rilancio e
 valori sbagliati. Dal vivo su Mac: domande, PIT nel Portachiavi, mappa di Delera, oggetto Immobile, `agenzia.toml`
 identico byte per byte al rilancio. Non provati: Windows e il passo Telegram dal vivo.
