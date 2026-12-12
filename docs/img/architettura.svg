@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" width="720" height="400" role="img" aria-labelledby="t d">
+<title id="t">Architettura di agente-immobiliare</title>
+<desc id="d">Le richieste arrivano da Claude Code sul computer dell'agenzia o da Telegram attraverso la sessione del bot con la guardia. Il plugin ha skill, server MCP e strumenti Python. Il plugin legge i portali via HTTP o via Chrome con ponte ed estensione, usa l'API di Delera con il PIT e tiene i segreti nella cassaforte del computer. agenzia.toml contiene la configurazione senza segreti.</desc>
+<style>
+svg{--bg:#fbf8f3;--card:#fff;--line:#e5dccd;--ink:#1f2933;--mute:#5f6b78;--acc:#c4572e;--teal:#1f7a6d;--gold:#a86a12}
+@media (prefers-color-scheme:dark){svg{--bg:#14191f;--card:#1e252d;--line:#313b46;--ink:#ece6db;--mute:#a3adb8;--acc:#ec8a5f;--teal:#52c4b1;--gold:#e2b552}}
+text{font-family:ui-sans-serif,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;fill:var(--ink);font-size:12px}
+.m{fill:var(--mute)}.b{font-weight:700}.s{font-size:10.5px}
+.c{fill:var(--card);stroke:var(--line)}
+.i{fill:var(--bg);stroke:var(--line)}
+.f{stroke:var(--teal);stroke-width:1.6;fill:none;stroke-dasharray:5 5;animation:scorre 1.2s linear infinite}
+.f2{stroke:var(--gold)}
+@keyframes scorre{to{stroke-dashoffset:-10}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<rect x="1" y="1" width="718" height="398" rx="18" fill="var(--bg)" stroke="var(--line)"/>
+<text x="24" y="40" class="b" font-size="18">Come è fatto</text>
+<text x="24" y="62" class="m" font-size="13">Tutto gira sul computer dell'agenzia. Nessun server esterno oltre ai portali, a Delera e al Tavolare.</text>
+<text x="24" y="84" class="m s">CHI CHIEDE</text>
+<rect x="24" y="94" width="150" height="54" rx="10" class="c"/><text x="38" y="117" class="b">Claude Code</text><text x="38" y="134" class="m s">sul computer dell'agenzia</text>
+<rect x="24" y="178" width="150" height="48" rx="10" class="c"/><text x="38" y="199" class="b">Telegram</text><text x="38" y="215" class="m s">dal telefono</text>
+<rect x="24" y="250" width="150" height="58" rx="10" class="c" stroke="var(--acc)"/><text x="38" y="272" class="b">Sessione del bot</text><text x="38" y="290" class="m s">Claude Code con la guardia</text>
+<path d="M99 226 V250" stroke="var(--line)" stroke-width="2"/>
+<rect x="24" y="330" width="150" height="48" rx="10" class="c" stroke="var(--gold)"/><text x="38" y="351" class="b">agenzia.toml</text><text x="38" y="367" class="m s">configurazione, no segreti</text>
+<path class="f" d="M174 121 H212 M174 279 H212"/>
+<path class="f f2" d="M174 354 H192 V330 H212"/>
+<text x="212" y="84" class="m s">IL PLUGIN</text>
+<rect x="212" y="94" width="236" height="284" rx="12" class="c" stroke-width="1.5"/>
+<text x="226" y="117" class="b">agente-immobiliare</text>
+<rect x="226" y="130" width="208" height="70" rx="8" class="i"/><text x="238" y="150" class="b">Skill</text>
+<text x="238" y="168" class="s">cerca-casa, delera, annunci,</text><text x="238" y="184" class="s">tavolare, configura, benvenuto</text>
+<rect x="226" y="210" width="208" height="70" rx="8" class="i"/><text x="238" y="230" class="b">Server MCP</text>
+<text x="238" y="248" class="s">elenco_portali, elenco_filtri,</text><text x="238" y="264" class="s">cerca, unisci, dettagli</text>
+<rect x="226" y="290" width="208" height="76" rx="8" class="i"/><text x="238" y="310" class="b">Strumenti Python</text>
+<text x="238" y="328" class="s">delera.py, annuncio.py,</text><text x="238" y="344" class="s">giornale, configura, guardia</text>
+<path class="f" d="M448 116 H486 M448 186 H486 M448 268 H486"/>
+<path class="f f2" d="M448 336 H486"/>
+<text x="486" y="84" class="m s">COSA USA</text>
+<rect x="486" y="94" width="210" height="44" rx="10" class="c"/><text x="500" y="113" class="b">Portali via HTTP</text><text x="500" y="129" class="m s">i portali che rispondono senza browser</text>
+<rect x="486" y="148" width="210" height="94" rx="10" class="c"/><text x="500" y="168" class="b">Chrome dell'agenzia</text>
+<text x="500" y="186" class="s">ponte: native messaging</text><text x="500" y="202" class="s">estensione: userScripts</text><text x="500" y="222" class="m s">portali Chrome, annunci, Tavolare</text>
+<rect x="486" y="252" width="210" height="44" rx="10" class="c"/><text x="500" y="271" class="b">API di Delera</text><text x="500" y="287" class="m s">con il PIT della location</text>
+<rect x="486" y="306" width="210" height="72" rx="10" class="c" stroke="var(--gold)"/><text x="500" y="326" class="b">Cassaforte del computer</text>
+<text x="500" y="344" class="s">Portachiavi su Mac, DPAPI su Windows</text><text x="500" y="362" class="m s">PIT, token Tavolare, token del bot</text>
+</svg>

@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 340" width="720" height="340" role="img" aria-labelledby="t d">
+<title id="t">Orchestrazione di Chrome con eventi JavaScript</title>
+<desc id="d">Claude Code parla con Chrome attraverso il ponte (native messaging) e l'estensione (userScripts). I campi del modulo si riempiono e ricevono gli eventi input, change, blur e keyup. La guardia blocca il clic su Salva fatto da uno script.</desc>
+<style>
+svg{--bg:#fbf8f3;--card:#fff;--line:#e5dccd;--ink:#1f2933;--mute:#5f6b78;--acc:#c4572e;--teal:#1f7a6d;--gold:#a86a12}
+svg{--bg:#14191f;--card:#1e252d;--line:#313b46;--ink:#ece6db;--mute:#a3adb8;--acc:#ec8a5f;--teal:#52c4b1;--gold:#e2b552}
+text{font-family:ui-sans-serif,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;fill:var(--ink);font-size:12px}
+.m{fill:var(--mute)}.b{font-weight:700}.s{font-size:10.5px}
+.c{fill:var(--card);stroke:var(--line)}
+.f{fill:var(--bg);stroke:var(--line)}
+.ev rect{fill:none;stroke:var(--teal)}.ev text{font-size:10.5px;text-anchor:middle;fill:var(--teal)}
+.cop{fill:var(--bg);transform-box:fill-box;transform-origin:right center;transform:scaleX(0)}
+.k1{animation:k1 8s infinite}.k2{animation:k2 8s infinite}.k3{animation:k3 8s infinite}
+@keyframes k1{0%,5%{transform:scaleX(1)}14%,100%{transform:scaleX(0)}}
+@keyframes k2{0%,24%{transform:scaleX(1)}31%,100%{transform:scaleX(0)}}
+@keyframes k3{0%,42%{transform:scaleX(1)}56%,100%{transform:scaleX(0)}}
+.e1{animation:e1 8s infinite}.e2{animation:e2 8s infinite}.e3{animation:e3 8s infinite}
+@keyframes e1{0%,14%{opacity:.15}19%,100%{opacity:1}}
+@keyframes e2{0%,31%{opacity:.15}36%,100%{opacity:1}}
+@keyframes e3{0%,56%{opacity:.15}61%,100%{opacity:1}}
+.blocco{animation:blocco 8s infinite}
+@keyframes blocco{0%,66%{opacity:0}70%,94%{opacity:1}100%{opacity:0}}
+.punto{fill:var(--teal);animation:scende 1.6s linear infinite}
+@keyframes scende{0%{transform:translateY(0);opacity:0}20%{opacity:1}80%{opacity:1}100%{transform:translateY(22px);opacity:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}.punto{opacity:0}}
+</style>
+<rect x="1" y="1" width="718" height="338" rx="18" fill="var(--bg)" stroke="var(--line)"/>
+<text x="24" y="40" class="b" font-size="18">Chrome guidato come da una persona</text>
+<text x="24" y="62" class="m" font-size="13">Il ponte e l'estensione scrivono nei moduli e mandano gli eventi che la pagina ascolta.</text>
+<rect x="24" y="92" width="150" height="44" rx="10" class="c"/><text x="40" y="119" class="b">Claude Code</text>
+<rect x="24" y="160" width="150" height="48" rx="10" class="c"/><text x="40" y="181" class="b">Ponte</text><text x="40" y="198" class="m s">native messaging</text>
+<rect x="24" y="232" width="150" height="48" rx="10" class="c"/><text x="40" y="253" class="b">Estensione</text><text x="40" y="270" class="m s">userScripts nella pagina</text>
+<path d="M99 136 V160 M99 208 V232" stroke="var(--line)" stroke-width="2"/>
+<circle class="punto" cx="99" cy="137" r="3.5"/><circle class="punto" cx="99" cy="209" r="3.5" style="animation-delay:.8s"/>
+<path d="M174 256 H200" stroke="var(--teal)" stroke-width="2"/>
+<rect x="200" y="86" width="496" height="238" rx="12" class="c"/>
+<path d="M200 114 H696" stroke="var(--line)"/>
+<circle cx="216" cy="100" r="4" fill="var(--line)"/><circle cx="230" cy="100" r="4" fill="var(--line)"/><circle cx="244" cy="100" r="4" fill="var(--line)"/>
+<rect x="262" y="91" width="230" height="18" rx="9" class="f"/><text x="274" y="104" class="m s">portale.example / nuovo annuncio</text>
+<text x="218" y="146">Superficie (m²)</text>
+<rect x="340" y="128" width="176" height="28" rx="6" class="f"/><text x="350" y="147">85</text>
+<rect class="cop k1" x="346" y="132" width="164" height="20"/>
+<g class="ev e1"><rect x="524" y="132" width="44" height="20" rx="10"/><text x="546" y="146">input</text><rect x="572" y="132" width="54" height="20" rx="10"/><text x="599" y="146">change</text><rect x="630" y="132" width="40" height="20" rx="10"/><text x="650" y="146">blur</text></g>
+<text x="218" y="190">Locali</text>
+<rect x="340" y="172" width="176" height="28" rx="6" class="f"/><text x="350" y="191">3</text>
+<rect class="cop k2" x="346" y="176" width="164" height="20"/>
+<g class="ev e2"><rect x="524" y="176" width="44" height="20" rx="10"/><text x="546" y="190">input</text><rect x="572" y="176" width="54" height="20" rx="10"/><text x="599" y="190">change</text><rect x="630" y="176" width="40" height="20" rx="10"/><text x="650" y="190">blur</text></g>
+<text x="218" y="234">Descrizione</text>
+<rect x="340" y="216" width="176" height="28" rx="6" class="f"/><text x="350" y="235">Trilocale luminoso…</text>
+<rect class="cop k3" x="346" y="220" width="164" height="20"/>
+<g class="ev e3"><rect x="524" y="220" width="44" height="20" rx="10"/><text x="546" y="234">input</text><rect x="572" y="220" width="48" height="20" rx="10"/><text x="596" y="234">keyup</text><rect x="624" y="220" width="54" height="20" rx="10"/><text x="651" y="234">change</text></g>
+<path d="M220 282 l8 -4 l8 4 v6 c0 6 -4 9 -8 11 c-4 -2 -8 -5 -8 -11z" fill="none" stroke="var(--teal)" stroke-width="1.6"/>
+<text x="244" y="293" class="m">Guardia attiva: il modulo non si salva da solo</text>
+<rect x="588" y="274" width="88" height="30" rx="8" fill="var(--bg)" stroke="var(--line)"/><text x="632" y="294" text-anchor="middle" class="m">Salva</text>
+<g class="blocco"><rect x="588" y="274" width="88" height="30" rx="8" fill="none" stroke="var(--acc)" stroke-width="2"/><text x="632" y="320" text-anchor="middle" class="s b" style="fill:var(--acc)">clic di script bloccato</text></g>
+</svg>

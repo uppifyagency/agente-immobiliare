@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 340" width="720" height="340" role="img" aria-labelledby="t d">
+<title id="t">Bot Telegram con conferma</title>
+<desc id="d">Dal telefono si chiede all'agente quello che si chiede al computer. Le richieste normali partono subito. Per eliminare qualcosa il bot chiede una conferma con il segno di spunta; senza conferma non elimina. La guardia nega i comandi pericolosi.</desc>
+<style>
+svg{--bg:#fbf8f3;--card:#fff;--line:#e5dccd;--ink:#1f2933;--mute:#5f6b78;--acc:#c4572e;--teal:#1f7a6d;--gold:#a86a12;--io:#dcefe9}
+svg{--bg:#14191f;--card:#1e252d;--line:#313b46;--ink:#ece6db;--mute:#a3adb8;--acc:#ec8a5f;--teal:#52c4b1;--gold:#e2b552;--io:#1f3b37}
+text{font-family:ui-sans-serif,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;fill:var(--ink);font-size:12px}
+.m{fill:var(--mute)}.b{font-weight:700}.s{font-size:10.5px}
+.c{fill:var(--card);stroke:var(--line)}
+.io{fill:var(--io)}
+.r{animation:r 12s infinite both}
+.r2{animation-delay:1.2s}.r3{animation-delay:2.6s}.r4{animation-delay:4s}.r5{animation-delay:5.6s}.r6{animation-delay:6.6s}
+@keyframes r{0%{opacity:0;transform:translateY(8px)}4%,82%{opacity:1;transform:none}90%,100%{opacity:0}}
+.tap{transform-box:fill-box;transform-origin:center;animation:tap 12s infinite}
+@keyframes tap{0%,52%{transform:scale(1)}55%{transform:scale(.86)}58%,100%{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<rect x="1" y="1" width="718" height="338" rx="18" fill="var(--bg)" stroke="var(--line)"/>
+<text x="24" y="40" class="b" font-size="18">Bot Telegram con conferma</text>
+<text x="24" y="62" class="m" font-size="13">Le richieste normali partono subito. Per eliminare serve un tocco sulla spunta.</text>
+<rect x="24" y="80" width="300" height="248" rx="26" class="c" stroke-width="2"/>
+<rect x="134" y="88" width="80" height="6" rx="3" fill="var(--line)"/>
+<text x="44" y="116" class="b">Agente dell'agenzia</text><text x="44" y="131" class="m s">bot dell'agenzia, solo persone ammesse</text>
+<g class="r"><rect x="96" y="142" width="216" height="30" rx="12" class="io"/><text x="108" y="161">Aggiungi una nota a Sara Esempio</text></g>
+<g class="r r2"><rect x="38" y="178" width="150" height="30" rx="12" fill="var(--bg)"/><text x="50" y="197">Fatto, nota salvata.</text></g>
+<g class="r r3"><rect x="128" y="214" width="184" height="30" rx="12" class="io"/><text x="140" y="233">Elimina il contatto di prova</text></g>
+<g class="r r4"><rect x="38" y="250" width="240" height="64" rx="12" fill="var(--bg)"/><text x="50" y="269">Eliminare «Contatto di prova»?</text>
+<g class="tap"><rect x="50" y="279" width="58" height="26" rx="8" fill="var(--teal)"/><path d="M68 292 l5 5 l10 -11" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></g>
+<rect x="116" y="279" width="58" height="26" rx="8" fill="none" stroke="var(--line)"/><path d="M139 286 l12 12 M151 286 l-12 12" stroke="var(--mute)" stroke-width="2.2" stroke-linecap="round"/></g>
+<g class="r r5"><rect x="352" y="92" width="344" height="76" rx="12" class="c"/>
+<text x="368" y="116" class="b" style="fill:var(--teal)">Parte subito</text>
+<text x="368" y="136" class="s">cercare case, leggere e scrivere nel CRM, note,</text>
+<text x="368" y="152" class="s">appuntamenti, file nella cartella consegne</text></g>
+<g class="r r5"><rect x="352" y="178" width="344" height="60" rx="12" class="c"/>
+<text x="368" y="202" class="b" style="fill:var(--gold)">Chiede la spunta</text>
+<text x="368" y="222" class="s">eliminare contatti, opportunità, file su Drive, mail</text></g>
+<g class="r r6"><rect x="352" y="248" width="344" height="80" rx="12" class="c"/>
+<text x="368" y="272" class="b" style="fill:var(--acc)">Negato dalla guardia</text>
+<text x="368" y="292" class="s">cancellare file, spegnere, chiudere programmi,</text>
+<text x="368" y="308" class="s">leggere il token, cambiare regole e impostazioni</text></g>
+</svg>

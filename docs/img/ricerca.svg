@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 340" width="720" height="340" role="img" aria-labelledby="t d">
+<title id="t">Ricerca su 13 portali e unione dei doppioni</title>
+<desc id="d">Una richiesta diventa filtri per ogni portale. Gli annunci arrivano da più portali; due annunci della stessa casa si uniscono in una scheda con due link. Le aste restano in una sezione a parte.</desc>
+<style>
+svg{--bg:#fbf8f3;--card:#fff;--line:#e5dccd;--ink:#1f2933;--mute:#5f6b78;--acc:#c4572e;--teal:#1f7a6d;--gold:#a86a12}
+@media (prefers-color-scheme:dark){svg{--bg:#14191f;--card:#1e252d;--line:#313b46;--ink:#ece6db;--mute:#a3adb8;--acc:#ec8a5f;--teal:#52c4b1;--gold:#e2b552}}
+text{font-family:ui-sans-serif,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;fill:var(--ink);font-size:12px}
+.m{fill:var(--mute)}.b{font-weight:700}.s{font-size:10.5px}
+.c{fill:var(--card);stroke:var(--line)}
+.dup{stroke:var(--acc);stroke-width:1.5}
+.fan{stroke:var(--teal);stroke-width:1.5;fill:none;stroke-dasharray:4 5;animation:scorre 1s linear infinite}
+@keyframes scorre{to{stroke-dashoffset:-9}}
+.in{animation:entra 9s ease-out infinite both}
+.i2{animation-delay:.3s}.i3{animation-delay:.6s}.i4{animation-delay:.9s}.i5{animation-delay:1.2s}
+@keyframes entra{0%{opacity:0;transform:translateX(-36px)}8%,86%{opacity:1;transform:none}95%,100%{opacity:0}}
+.unisci{animation:unisci 9s ease-out infinite both}
+@keyframes unisci{0%,30%{opacity:0}38%,86%{opacity:1}95%,100%{opacity:0}}
+.esito{animation:esito 9s ease-out infinite both}
+@keyframes esito{0%,42%{opacity:0;transform:translateY(8px)}50%,86%{opacity:1;transform:none}95%,100%{opacity:0}}
+.aste{animation:aste 9s ease-out infinite both}
+@keyframes aste{0%,55%{opacity:0;transform:translateY(8px)}63%,86%{opacity:1;transform:none}95%,100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<rect x="1" y="1" width="718" height="338" rx="18" fill="var(--bg)" stroke="var(--line)"/>
+<text x="24" y="40" class="b" font-size="18">Ricerca su 13 portali</text>
+<text x="24" y="62" class="m" font-size="13">Una richiesta, tanti portali. La stessa casa compare una volta, con tutti i suoi link.</text>
+<rect x="24" y="92" width="164" height="128" rx="12" class="c"/>
+<text x="38" y="116" class="m s">LA RICHIESTA</text>
+<text x="38" y="140" class="b" font-size="14">Trilocale</text>
+<text x="38" y="160">Bologna, vendita</text>
+<text x="38" y="180">fino a 200.000 €</text>
+<text x="38" y="200">con ascensore</text>
+<text x="24" y="250" class="m s">Filtri scritti per ogni portale,</text>
+<text x="24" y="266" class="m s">un portale Chrome alla volta</text>
+<path class="fan" d="M188 156 C200 156 200 112 214 112 M188 156 C200 156 200 160 214 160 M188 156 C200 156 200 208 214 208 M188 156 C200 156 200 256 214 256 M188 156 C200 156 200 304 214 304"/>
+<g class="in"><rect x="214" y="92" width="250" height="40" rx="9" class="c dup"/><text x="228" y="108" class="m s">immobiliare</text><text x="228" y="125">Trilocale, via Roma 12 · 185.000 €</text></g>
+<g class="in i2"><rect x="214" y="140" width="250" height="40" rx="9" class="c dup"/><text x="228" y="156" class="m s">idealista</text><text x="228" y="173">Trilocale, via Roma 12 · 185.000 €</text></g>
+<g class="in i3"><rect x="214" y="188" width="250" height="40" rx="9" class="c"/><text x="228" y="204" class="m s">wikicasa</text><text x="228" y="221">Trilocale, Navile · 179.000 €</text></g>
+<g class="in i4"><rect x="214" y="236" width="250" height="40" rx="9" class="c"/><text x="228" y="252" class="m s">subito</text><text x="228" y="269">Trilocale da privato · 192.000 €</text></g>
+<g class="in i5"><rect x="214" y="284" width="250" height="40" rx="9" class="c" stroke="var(--gold)"/><text x="228" y="300" class="m s">astalegale</text><text x="228" y="317">Asta: prezzo base 96.000 €</text></g>
+<path class="unisci" d="M466 112 H476 V160 H466 M476 136 H488" fill="none" stroke="var(--acc)" stroke-width="2"/>
+<g class="esito"><rect x="490" y="92" width="206" height="150" rx="12" fill="var(--card)" stroke="var(--acc)" stroke-width="1.5"/>
+<text x="504" y="114" class="b" style="fill:var(--acc)">1 casa, 2 portali</text>
+<text x="504" y="138" class="b" font-size="14">Trilocale, via Roma 12</text>
+<text x="504" y="158">185.000 € · 85 m² · 2° piano</text>
+<text x="504" y="180" class="m s">Unite: stessa via e civico,</text>
+<text x="504" y="195" class="m s">prezzo e m² quasi uguali</text>
+<rect x="504" y="206" width="84" height="22" rx="11" fill="none" stroke="var(--teal)"/><text x="546" y="221" class="s" text-anchor="middle">immobiliare</text>
+<rect x="594" y="206" width="72" height="22" rx="11" fill="none" stroke="var(--teal)"/><text x="630" y="221" class="s" text-anchor="middle">idealista</text></g>
+<g class="aste"><rect x="490" y="252" width="206" height="72" rx="12" fill="var(--card)" stroke="var(--gold)" stroke-width="1.5"/>
+<text x="504" y="274" class="b" style="fill:var(--gold)">Aste in una sezione a parte</text>
+<text x="504" y="293" class="s">Prezzo base, data e tribunale,</text>
+<text x="504" y="309" class="m s">mai confrontati con il mercato</text></g>
+</svg>

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 340" width="720" height="340" role="img" aria-labelledby="t d">
+<title id="t">Configurazione guidata</title>
+<desc id="d">Nel terminale la configurazione guidata fa le domande, prova ogni voce e scrive agenzia.toml. Alla fine mostra una tabella: voci pronte e voci che mancano, con l'azione da fare. Rilanciarla corregge senza rifare.</desc>
+<style>
+svg{--bg:#fbf8f3;--card:#fff;--line:#e5dccd;--ink:#1f2933;--mute:#5f6b78;--acc:#c4572e;--teal:#1f7a6d;--gold:#a86a12;--term:#1b2129;--tink:#e6e1d6}
+svg{--bg:#14191f;--card:#1e252d;--line:#313b46;--ink:#ece6db;--mute:#a3adb8;--acc:#ec8a5f;--teal:#52c4b1;--gold:#e2b552;--term:#0d1116}
+text{font-family:ui-sans-serif,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;fill:var(--ink);font-size:12px}
+.m{fill:var(--mute)}.b{font-weight:700}.s{font-size:10.5px}
+.t{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;fill:var(--tink)}
+.tm{fill:#8f9aa6}.ok{fill:#5cc28a}.no{fill:#e2b552}.p{fill:#ec8a5f}
+.r{animation:r 10s infinite both}
+.r1{animation-delay:.2s}.r2{animation-delay:.8s}.r3{animation-delay:1.4s}.r4{animation-delay:2s}.r5{animation-delay:2.6s}.r6{animation-delay:3.2s}.r7{animation-delay:3.8s}.r8{animation-delay:4.4s}.r9{animation-delay:5.2s}
+@keyframes r{0%{opacity:0}3%,84%{opacity:1}92%,100%{opacity:0}}
+.cur{fill:var(--tink);animation:lampeggia 1s steps(1) infinite}
+@keyframes lampeggia{50%{opacity:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<rect x="1" y="1" width="718" height="338" rx="18" fill="var(--bg)" stroke="var(--line)"/>
+<text x="24" y="40" class="b" font-size="18">Configurazione guidata</text>
+<text x="24" y="62" class="m" font-size="13">Domande nel terminale, una prova per ogni voce, poi agenzia.toml. I segreti restano cifrati.</text>
+<rect x="24" y="82" width="672" height="236" rx="12" fill="var(--term)"/>
+<circle cx="42" cy="98" r="4.5" fill="#ec8a5f"/><circle cx="56" cy="98" r="4.5" fill="#e2b552"/><circle cx="70" cy="98" r="4.5" fill="#5cc28a"/>
+<g class="r r1"><text x="40" y="128" class="t"><tspan class="p">$</tspan> python -m motore.configura</text></g>
+<g class="r r2"><text x="40" y="150" class="t"><tspan class="tm">Nome dell'agenzia [</tspan>Immobiliare Esempio<tspan class="tm">]:</tspan></text></g>
+<g class="r r3"><text x="40" y="172" class="t"><tspan class="tm">PIT di Delera (non si vede):</tspan> ••••••••  <tspan class="ok">salvato nel Portachiavi</tspan></text></g>
+<g class="r r4"><text x="40" y="200" class="t"><tspan class="ok">pronta </tspan> Delera            <tspan class="tm">location letta, 7 utenti</tspan></text></g>
+<g class="r r5"><text x="40" y="220" class="t"><tspan class="ok">pronta </tspan> Oggetto Immobile  <tspan class="tm">campi e collegamenti</tspan></text></g>
+<g class="r r6"><text x="40" y="240" class="t"><tspan class="ok">pronta </tspan> Portali annunci   <tspan class="tm">getrix, idealista, subito</tspan></text></g>
+<g class="r r7"><text x="40" y="260" class="t"><tspan class="no">manca  </tspan> Ponte con Chrome  <tspan class="tm">carica l'estensione in chrome://extensions</tspan></text></g>
+<g class="r r8"><text x="40" y="280" class="t"><tspan class="ok">pronta </tspan> Bot Telegram      <tspan class="tm">token cifrato, 2 persone ammesse</tspan></text></g>
+<g class="r r9"><text x="40" y="304" class="t"><tspan class="tm">Scritto ~/agente-immobiliare/agenzia.toml. Rilancia per correggere.</tspan></text><rect class="cur" x="542" y="294" width="8" height="13"/></g>
+</svg>

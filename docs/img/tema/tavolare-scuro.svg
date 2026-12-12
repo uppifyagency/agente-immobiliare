@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 340" width="720" height="340" role="img" aria-labelledby="t d">
+<title id="t">Tavolare con token cifrato e foglio dei pignoramenti</title>
+<desc id="d">Una persona fa il login SPID. Il token di sessione resta cifrato sul computer per 7 giorni. L'agente legge le pratiche dal Giornale tavolare e aggiorna il foglio Excel dei pignoramenti con importi e priorità. Dati inventati.</desc>
+<style>
+svg{--bg:#fbf8f3;--card:#fff;--line:#e5dccd;--ink:#1f2933;--mute:#5f6b78;--acc:#c4572e;--teal:#1f7a6d;--gold:#a86a12}
+svg{--bg:#14191f;--card:#1e252d;--line:#313b46;--ink:#ece6db;--mute:#a3adb8;--acc:#ec8a5f;--teal:#52c4b1;--gold:#e2b552}
+text{font-family:ui-sans-serif,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;fill:var(--ink);font-size:12px}
+.m{fill:var(--mute)}.b{font-weight:700}.s{font-size:10.5px}
+.c{fill:var(--card);stroke:var(--line)}
+.r{animation:r 9s infinite both}
+.r2{animation-delay:.9s}.r3{animation-delay:1.8s}.r4{animation-delay:3.2s}.r5{animation-delay:4.1s}.r6{animation-delay:5s}.r7{animation-delay:6.2s}
+@keyframes r{0%{opacity:0;transform:translateY(6px)}6%,82%{opacity:1;transform:none}92%,100%{opacity:0}}
+.tempo{fill:var(--teal);transform-box:fill-box;transform-origin:left center;animation:tempo 9s linear infinite}
+@keyframes tempo{0%{transform:scaleX(1)}100%{transform:scaleX(.3)}}
+.freccia{stroke:var(--teal);stroke-width:1.5;fill:none;stroke-dasharray:4 5;animation:scorre 1s linear infinite}
+@keyframes scorre{to{stroke-dashoffset:-9}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<rect x="1" y="1" width="718" height="338" rx="18" fill="var(--bg)" stroke="var(--line)"/>
+<text x="24" y="40" class="b" font-size="18">Tavolare e foglio dei pignoramenti</text>
+<text x="24" y="62" class="m" font-size="13">Una persona fa il login SPID. Il token resta cifrato sul computer e il foglio si aggiorna.</text>
+<rect x="24" y="92" width="170" height="62" rx="12" class="c"/>
+<circle cx="48" cy="114" r="8" fill="none" stroke="var(--acc)" stroke-width="1.8"/><path d="M36 138 c2 -10 22 -10 24 0" fill="none" stroke="var(--acc)" stroke-width="1.8"/>
+<text x="70" y="118" class="b">Login SPID</text><text x="70" y="136" class="m s">fatto da una persona</text>
+<path d="M109 154 V180" stroke="var(--line)" stroke-width="2"/>
+<rect x="24" y="180" width="170" height="130" rx="12" class="c"/>
+<rect x="40" y="206" width="22" height="18" rx="3" fill="none" stroke="var(--teal)" stroke-width="1.8"/><path d="M44 206 v-5 a7 7 0 0 1 14 0 v5" fill="none" stroke="var(--teal)" stroke-width="1.8"/>
+<text x="72" y="214" class="b">Token cifrato</text><text x="72" y="230" class="m s">sessione del Tavolare</text>
+<text x="40" y="256" class="s">Portachiavi su Mac</text><text x="40" y="272" class="s">DPAPI su Windows</text>
+<rect x="40" y="284" width="138" height="8" rx="4" fill="var(--line)"/><rect class="tempo" x="40" y="284" width="138" height="8" rx="4"/>
+<text x="40" y="304" class="m s">vale 7 giorni dal login</text>
+<path class="freccia" d="M194 245 H220"/>
+<rect x="220" y="92" width="180" height="218" rx="12" class="c"/>
+<text x="234" y="116" class="m s">GIORNALE TAVOLARE</text>
+<g class="r"><rect x="232" y="128" width="156" height="44" rx="8" fill="var(--bg)"/><text x="244" y="146" class="b">GN 20/2026</text><text x="244" y="163" class="m s">dettaglio e PDF del Titolo</text></g>
+<g class="r r2"><rect x="232" y="180" width="156" height="44" rx="8" fill="var(--bg)"/><text x="244" y="198" class="b">GN 17/2026</text><text x="244" y="215" class="m s">dettaglio e PDF del Titolo</text></g>
+<g class="r r3"><rect x="232" y="232" width="156" height="44" rx="8" fill="var(--bg)"/><text x="244" y="250" class="b">GN 9/2026</text><text x="244" y="267" class="m s">stato cambiato</text></g>
+<text x="234" y="298" class="m s">un atto ogni 3 secondi</text>
+<path class="freccia" d="M400 200 H424"/>
+<rect x="424" y="92" width="272" height="218" rx="12" class="c"/>
+<rect x="424" y="92" width="272" height="34" rx="12" fill="var(--teal)" opacity=".14"/>
+<text x="436" y="114" class="b s">GN</text><text x="494" y="114" class="b s">Debitore</text><text x="584" y="114" class="b s">Precetto</text><text x="648" y="114" class="b s">Priorità</text>
+<g class="r r4"><text x="436" y="152">20/2026</text><text x="494" y="152">M. Esempio</text><text x="584" y="152">48.300 €</text><rect x="646" y="140" width="40" height="18" rx="9" fill="var(--acc)"/><text x="666" y="153" class="s b" text-anchor="middle" style="fill:#fff">ALTA</text></g>
+<g class="r r5"><text x="436" y="186">17/2026</text><text x="494" y="186">Esempio srl</text><text x="584" y="186">12.900 €</text><rect x="642" y="174" width="48" height="18" rx="9" fill="var(--gold)"/><text x="666" y="187" class="s b" text-anchor="middle" style="fill:#fff">MEDIA</text></g>
+<g class="r r6"><text x="436" y="220">9/2026</text><text x="494" y="220">L. Esempio</text><text x="584" y="220">7.450 €</text><rect x="642" y="208" width="48" height="18" rx="9" fill="var(--acc)"/><text x="666" y="221" class="s b" text-anchor="middle" style="fill:#fff">ALTA</text></g>
+<g class="r r7"><rect x="436" y="238" width="248" height="40" rx="8" fill="none" stroke="var(--acc)" stroke-dasharray="3 3"/><text x="448" y="256" class="s b" style="fill:var(--acc)">9/2026: stato cambiato, rivedere</text><text x="448" y="271" class="m s">la strategia scritta dalle persone resta</text></g>
+<text x="436" y="298" class="m s">Pignoramenti_Ufficio_2026.xlsx</text>
+</svg>
