@@ -7,7 +7,7 @@ Windows, Portachiavi su macOS) e si rimette nella tab dell'agente: vale finché 
 Chrome.
 
 Il login SPID lo fa una persona dell'agenzia, con la sua identità: il suo nome arriva dalla configurazione
-(variabile d'ambiente AGENTE_IMMOBILIARE_TAVOLARE_SPID) e compare solo nel messaggio che chiede di rifare il login.
+([tavolare] persona_spid in agenzia.toml) e compare solo nel messaggio che chiede di rifare il login.
 
     python -m motore.portali.tavolare salva    # legge il token dal Chrome e lo salva se è più nuovo
     python -m motore.portali.tavolare entra    # apre il Tavolare collegato e dice fino a quando
@@ -16,11 +16,11 @@ Il login SPID lo fa una persona dell'agenzia, con la sua identità: il suo nome 
 """
 import base64
 import json
-import os
 import sys
 import time
 from datetime import datetime
 
+from .. import agenzia
 from . import segreti
 from .browser import Scheda
 from .modello import ErrorePortale
@@ -73,14 +73,18 @@ LOGIN = "https://tavolare.regione.fvg.it/interrogazioni/jsp/login.jsp"
 
 def persona_spid() -> str:
     """Chi fa il login SPID per l'agenzia, dalla configurazione; "" se non è indicato."""
-    return os.environ.get("AGENTE_IMMOBILIARE_TAVOLARE_SPID", "").strip()
+    try:
+        t = agenzia.carica().tavolare
+    except agenzia.ErroreConfigurazione:
+        return ""
+    return t.persona_spid if t else ""
 
 
 def richiesta_login() -> str:
     chi = persona_spid()
     return (f"serve un login SPID di {chi} su {LOGIN} nel Chrome dell'agenzia" if chi else
             f"serve un login SPID su {LOGIN} nel Chrome dell'agenzia, fatto dalla persona indicata nella "
-            "configurazione (AGENTE_IMMOBILIARE_TAVOLARE_SPID)")
+            "configurazione dell'agenzia ([tavolare] persona_spid in agenzia.toml)")
 
 
 def salvato() -> str:

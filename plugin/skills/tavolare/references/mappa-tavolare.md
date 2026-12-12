@@ -6,12 +6,12 @@ Chrome di un'agenzia pilota. Ogni voce dice se è **provata** (chiamata fatta, r
 JavaScript, mai chiamata).
 
 Regole: solo lettura; 3 secondi fra una pratica e l'altra, nessun tetto giornaliero; le risposte restano sul
-computer dell'agenzia nella cartella di lavoro (`AGENTE_IMMOBILIARE_TAVOLARE`, predefinita
-`~/agente-immobiliare/tavolare`); i dati del Tavolare restano fuori da Delera.
+computer dell'agenzia nella cartella di lavoro (`tavolare/` dentro `[cartelle] lavoro` di
+`agenzia.toml`); i dati del Tavolare restano fuori da Delera.
 
 ## 1. Accesso
 
-- Login: SPID della persona dell'agenzia indicata nella configurazione (`AGENTE_IMMOBILIARE_TAVOLARE_SPID`), su
+- Login: SPID della persona dell'agenzia indicata nella configurazione (`[tavolare] persona_spid` di `agenzia.toml`), su
   LoginFVG. La sessione SPID muore in 32-45 minuti; il token JWT
   (`interrogazioniJwtToken`) vale 7 giorni. **Provato.**
 - Il token sta in un cookie di sessione e l'app lo legge dalla `sessionStorage` della singola tab.
@@ -58,7 +58,7 @@ Altre: `GET domanda/gn` (una domanda dal numero GN), `GET report/domande` (stess
 ### Valori fissi (elenchi, **provati**)
 
 - **Uffici**: gli `idUfficio` dei 6 uffici attivi sono in `motore.portali.giornale.UFFICI` (Cormons è soppresso).
-  L'ufficio dell'agenzia viene dalla configurazione (`AGENTE_IMMOBILIARE_UFFICIO_TAVOLARE`) o da `--ufficio`.
+  L'ufficio dell'agenzia viene dalla configurazione (`[tavolare] ufficio` di `agenzia.toml`) o da `--ufficio`.
 - **Tipi di richiesta**: `A` annotazione, `I` intavolazione, `P` prenotazione, `T` trasposizione.
 - **Tipologie** (164 voci, `GET` della lista tipologie dell'app). Quelle utili:
 

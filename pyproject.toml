@@ -1,14 +1,15 @@
 [project]
 name = "agente-immobiliare"
-version = "0.1.0"
-description = "Agente immobiliare per le agenzie partner Delera: ricerca sui portali, Tavolare, foglio dei pignoramenti."
+version = "0.2.0"
+description = "Agente immobiliare per le agenzie partner Delera: ricerca sui portali, CRM Delera, annunci, Tavolare."
 readme = "README.md"
 license = { file = "LICENSE" }
 requires-python = ">=3.10"
 dependencies = [
     "openpyxl",   # foglio dei pignoramenti
-    "Pillow",     # chiesto per le immagini; oggi nessun modulo lo importa
+    "Pillow",     # immagini dell'istantanea per la revisione degli annunci (revisione_modulo.py)
     "pymupdf",    # pagine PDF dei titoli del Tavolare (giornale.py)
+    "tomli; python_version < '3.11'",  # agenzia.toml su Python 3.10 (da 3.11 c'è tomllib)
 ]
 
 [project.optional-dependencies]
@@ -16,3 +17,8 @@ dev = ["pytest"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+
+# Il plugin gira dalla sua cartella (plugin/), non da un pacchetto installato: `pip install -e .` porta solo le
+# dipendenze. Senza questa riga setuptools si ferma su "Multiple top-level packages discovered in a flat-layout".
+[tool.setuptools]
+packages = []

@@ -7,7 +7,6 @@ un client per portale in motore/clienti, la sua mappa dei filtri in motore/filtr
 """
 import hashlib
 import json
-import os
 import platform
 import re
 import sys
@@ -17,6 +16,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
+from motore import agenzia  # noqa: E402
 from motore.clienti import PORTALI  # noqa: E402
 from motore.dettaglio import LETTORI  # noqa: E402
 from motore.dettagli import dettagli as leggi_dettagli, leggi_output  # noqa: E402
@@ -26,7 +26,7 @@ from motore.trova import trova  # noqa: E402
 from motore.unisci import unisci_output  # noqa: E402
 
 VERSIONE_PROTOCOLLO = "2025-06-18"
-VERSIONE = "0.1.0"
+VERSIONE = "0.2.0"
 MAPPE = Path(__file__).resolve().parent.parent / "motore" / "filtri"
 
 # I campi che servono alla prima scrematura (passo 4 del metodo); il resto resta nel file.
@@ -39,9 +39,11 @@ class Fermo(Exception):
 
 
 def cartella_di_lavoro() -> Path:
-    cartella = Path(os.environ.get("AGENTE_IMMOBILIARE_CARTELLA") or "~/agente-immobiliare/ricerche").expanduser()
-    cartella.mkdir(parents=True, exist_ok=True)
-    return cartella
+    """La cartella ricerche/ dentro la cartella di lavoro di agenzia.toml."""
+    try:
+        return agenzia.carica().cartella("ricerche")
+    except agenzia.ErroreConfigurazione as errore:
+        raise Fermo(f"Configurazione dell'agenzia da sistemare: {errore}. Dillo all'umano con queste parole.") from None
 
 
 def file_di_lavoro(nome: str) -> Path:

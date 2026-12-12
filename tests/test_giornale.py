@@ -7,6 +7,7 @@ import pytest
 from openpyxl.styles import PatternFill
 
 from motore.portali import giornale
+from tests.conftest import usa_agenzia
 from motore.portali.foglio_pignoramenti import modello_predefinito, modello_vuoto, scrivi
 
 
@@ -178,25 +179,24 @@ def test_il_tipo_di_creditore():
 
 
 def test_ogni_ufficio_cerca_con_il_suo_id_e_ha_la_sua_cartella(tmp_path, monkeypatch):
-    monkeypatch.setenv("AGENTE_IMMOBILIARE_TAVOLARE", str(tmp_path))
+    usa_agenzia(monkeypatch, tmp_path)
     assert "idUfficio=42386c57-d35f-43ea-a382-5c5ff6e04743&" in giornale.ricerca(
         "Gorizia", "01/01/2026", "10/12/2026", "pignoramenti", 0, 1)
-    assert giornale.cartella_corsia("pignoramenti", "Trieste") == tmp_path / "pignoramenti-Trieste"
-    assert giornale.cartella_corsia("pignoramenti", "Gradisca d'Isonzo") == tmp_path / "pignoramenti-Gradisca"
+    assert giornale.cartella_corsia("pignoramenti", "Trieste") == tmp_path / "tavolare" / "pignoramenti-Trieste"
+    assert giornale.cartella_corsia("pignoramenti", "Gradisca d'Isonzo") == tmp_path / "tavolare" / "pignoramenti-Gradisca"
 
 
-def test_l_ufficio_viene_dalla_configurazione_e_deve_esistere(monkeypatch):
-    monkeypatch.delenv("AGENTE_IMMOBILIARE_UFFICIO_TAVOLARE", raising=False)
-    assert giornale.ufficio_configurato() is None
-    monkeypatch.setenv("AGENTE_IMMOBILIARE_UFFICIO_TAVOLARE", "gorizia")
+def test_l_ufficio_viene_dalla_configurazione_e_deve_esistere(monkeypatch, tmp_path):
+    assert giornale.ufficio_configurato() is None  # agenzia.toml non c'è ancora
+    usa_agenzia(monkeypatch, tmp_path)
+    assert giornale.ufficio_configurato() is None  # c'è, senza Tavolare
+    usa_agenzia(monkeypatch, tmp_path, tavolare={"ufficio": "gorizia", "persona_spid": "la titolare"})
     assert giornale.ufficio_configurato() == "Gorizia"
-    monkeypatch.setenv("AGENTE_IMMOBILIARE_UFFICIO_TAVOLARE", "Atlantide")
     with pytest.raises(ValueError, match="Atlantide"):
-        giornale.ufficio_configurato()
+        usa_agenzia(monkeypatch, tmp_path, tavolare={"ufficio": "Atlantide", "persona_spid": "la titolare"})
 
 
 def test_senza_ufficio_la_riga_di_comando_lo_chiede(monkeypatch, capsys):
-    monkeypatch.delenv("AGENTE_IMMOBILIARE_UFFICIO_TAVOLARE", raising=False)
     with pytest.raises(SystemExit):
         giornale.main(["raccogli"])
     assert "--ufficio" in capsys.readouterr().err

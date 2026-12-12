@@ -10,18 +10,19 @@ rifai il foglio dei pignoramenti sul modello del foglio precedente dell'agenzia.
 provato: `references/mappa-tavolare.md`, da leggere solo se un passo fallisce in un modo che questa pagina non spiega.
 Le regole del foglio: `references/metodo-pignoramenti.md`.
 
-Configurazione (variabili d'ambiente; la configurazione guidata dell'agenzia le scriverà per te):
+Configurazione: sezione `[tavolare]` di `agenzia.toml`, scritta dalla skill `configura`
+(`python -m motore.configura`):
 
-- `AGENTE_IMMOBILIARE_UFFICIO_TAVOLARE`: l'ufficio tavolare dell'agenzia (Trieste, Gorizia, Monfalcone,
-  Gradisca d'Isonzo, Cervignano del Friuli, Pontebba). Senza, passa `--ufficio` a ogni comando.
-- `AGENTE_IMMOBILIARE_TAVOLARE_SPID`: nome della persona dell'agenzia che fa il login SPID.
-- `AGENTE_IMMOBILIARE_TAVOLARE`: cartella di lavoro (predefinita `~/agente-immobiliare/tavolare`).
+- `ufficio`: l'ufficio tavolare dell'agenzia (Trieste, Gorizia, Monfalcone, Gradisca d'Isonzo, Cervignano del
+  Friuli, Pontebba). Senza, passa `--ufficio` a ogni comando.
+- `persona_spid`: nome della persona dell'agenzia che fa il login SPID.
+- Dettagli, PDF e fogli vanno in `tavolare/` dentro la cartella di lavoro (`[cartelle] lavoro`).
 
 ## Regole
 
 - **Solo lettura.** Sul Tavolare non si compila e non si invia niente.
 - **Il login SPID lo fa una persona, mai tu.** L'accesso è quello della persona indicata in
-  `AGENTE_IMMOBILIARE_TAVOLARE_SPID` e vale 7 giorni dal suo login. Il token si salva cifrato per l'utente del
+  `[tavolare] persona_spid` e vale 7 giorni dal suo login. Il token si salva cifrato per l'utente del
   computer: DPAPI su Windows, Portachiavi su macOS.
 - **I dati restano qui.** Dettagli, PDF e fogli stanno nella cartella di lavoro di questo computer e, a fine giro, nella
   cartella Google Drive dell'agenzia. Mai in Delera, mai in chat oltre ai numeri GN.
