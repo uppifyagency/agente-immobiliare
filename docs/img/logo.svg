@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 300" width="960" height="300" role="img" aria-labelledby="t d">
+<title id="t">agente-immobiliare</title>
+<desc id="d">L'agente immobiliare per le agenzie, dentro Claude Code: ricerca su 13 portali, CRM Delera, annunci, Tavolare, bot Telegram.</desc>
+<style>
+svg{--bg:#fbf8f3;--card:#fff;--line:#e5dccd;--ink:#1f2933;--mute:#5f6b78;--acc:#c4572e;--teal:#1f7a6d;--gold:#a86a12}
+@media (prefers-color-scheme:dark){svg{--bg:#14191f;--card:#1e252d;--line:#313b46;--ink:#ece6db;--mute:#a3adb8;--acc:#ec8a5f;--teal:#52c4b1;--gold:#e2b552}}
+text{font-family:ui-sans-serif,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;fill:var(--ink)}
+.m{fill:var(--mute)}.b{font-weight:700}
+.chip rect{fill:var(--card);stroke:var(--line)}.chip text{font-size:13px;text-anchor:middle}
+.dot{fill:#fff;animation:pulsa 1.8s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.d2{animation-delay:.25s}.d3{animation-delay:.5s}
+@keyframes pulsa{0%,60%,100%{transform:translateY(0);opacity:1}30%{transform:translateY(-5px);opacity:.55}}
+.pin{animation:cade 6s ease-out infinite both;transform-box:fill-box;transform-origin:bottom center}
+.p2{animation-delay:.6s}.p3{animation-delay:1.2s}
+@keyframes cade{0%{transform:translateY(-24px);opacity:0}10%,85%{transform:none;opacity:1}95%,100%{opacity:0}}
+.scan{animation:scan 6s linear infinite}
+@keyframes scan{0%{transform:translateX(0);opacity:0}10%{opacity:.5}90%{opacity:.5}100%{transform:translateX(200px);opacity:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}.scan{opacity:0}}
+</style>
+<rect x="1" y="1" width="958" height="298" rx="22" fill="var(--bg)" stroke="var(--line)"/>
+<rect x="48" y="78" width="124" height="124" rx="28" fill="var(--acc)"/>
+<path d="M78 146 L110 116 L142 146 V176 H78 Z" fill="none" stroke="#fff" stroke-width="8" stroke-linejoin="round"/>
+<circle class="dot" cx="96" cy="160" r="5"/><circle class="dot d2" cx="110" cy="160" r="5"/><circle class="dot d3" cx="124" cy="160" r="5"/>
+<text x="200" y="132" class="b" font-size="44">agente-immobiliare</text>
+<text x="200" y="170" class="m" font-size="18">L'agente immobiliare per le agenzie, dentro Claude Code.</text>
+<g class="chip"><rect x="200" y="196" width="96" height="30" rx="15"/><text x="248" y="216">13 portali</text></g>
+<g class="chip"><rect x="304" y="196" width="96" height="30" rx="15"/><text x="352" y="216">CRM Delera</text></g>
+<g class="chip"><rect x="408" y="196" width="74" height="30" rx="15"/><text x="445" y="216">Annunci</text></g>
+<g class="chip"><rect x="490" y="196" width="82" height="30" rx="15"/><text x="531" y="216">Tavolare</text></g>
+<g class="chip"><rect x="580" y="196" width="110" height="30" rx="15"/><text x="635" y="216">Bot Telegram</text></g>
+<g transform="translate(720 70)">
+<rect width="200" height="150" rx="16" fill="var(--card)" stroke="var(--line)"/>
+<path d="M0 104 H200 M70 0 V150 M140 40 V150 M0 52 H140" stroke="var(--line)" stroke-width="6" fill="none"/>
+<rect class="scan" x="0" y="0" width="4" height="150" fill="var(--teal)"/>
+<g class="pin"><path d="M40 78 a12 12 0 1 1 24 0 c0 10 -12 22 -12 22 s-12 -12 -12 -22z" fill="var(--acc)"/><circle cx="52" cy="78" r="4.5" fill="var(--card)"/></g>
+<g class="pin p2"><path d="M100 30 a12 12 0 1 1 24 0 c0 10 -12 22 -12 22 s-12 -12 -12 -22z" fill="var(--teal)"/><circle cx="112" cy="30" r="4.5" fill="var(--card)"/></g>
+<g class="pin p3"><path d="M150 102 a12 12 0 1 1 24 0 c0 10 -12 22 -12 22 s-12 -12 -12 -22z" fill="var(--gold)"/><circle cx="162" cy="102" r="4.5" fill="var(--card)"/></g>
+</g>
+</svg>

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 340" width="720" height="340" role="img" aria-labelledby="t d">
+<title id="t">CRM Delera dall'API</title>
+<desc id="d">Una frase dell'agente diventa chiamate all'API di Delera: l'opportunità passa dalla fase Visita alla fase Trattativa, nascono una nota e un appuntamento. Nomi inventati.</desc>
+<style>
+svg{--bg:#fbf8f3;--card:#fff;--line:#e5dccd;--ink:#1f2933;--mute:#5f6b78;--acc:#c4572e;--teal:#1f7a6d;--gold:#a86a12}
+@media (prefers-color-scheme:dark){svg{--bg:#14191f;--card:#1e252d;--line:#313b46;--ink:#ece6db;--mute:#a3adb8;--acc:#ec8a5f;--teal:#52c4b1;--gold:#e2b552}}
+text{font-family:ui-sans-serif,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;fill:var(--ink);font-size:12px}
+.m{fill:var(--mute)}.b{font-weight:700}.s{font-size:10.5px}
+.c{fill:var(--card);stroke:var(--line)}
+.col{fill:var(--bg);stroke:var(--line);stroke-dasharray:3 4}
+.sposta{animation:sposta 9s cubic-bezier(.5,0,.3,1) infinite}
+@keyframes sposta{0%,24%{transform:translateX(-172px)}36%,100%{transform:none}}
+.dopo{animation:dopo 9s infinite both}.d2{animation-delay:.6s}.d3{animation-delay:1.2s}
+@keyframes dopo{0%,40%{opacity:0;transform:translateY(6px)}48%,88%{opacity:1;transform:none}96%,100%{opacity:0}}
+.scrive{animation:scrive 9s infinite both}
+@keyframes scrive{0%{opacity:0}6%,90%{opacity:1}98%,100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<rect x="1" y="1" width="718" height="338" rx="18" fill="var(--bg)" stroke="var(--line)"/>
+<text x="24" y="40" class="b" font-size="18">CRM Delera dall'API</text>
+<text x="24" y="62" class="m" font-size="13">Contatti, note, attività, opportunità, appuntamenti e schede Immobile, chiesti a parole.</text>
+<g class="scrive"><rect x="24" y="80" width="372" height="50" rx="14" class="c"/>
+<text x="40" y="101">«Sposta Giulia Esempio in trattativa e fissa</text><text x="40" y="118">la seconda visita giovedì alle 17»</text></g>
+<g class="dopo d3"><rect x="410" y="80" width="286" height="50" rx="14" fill="var(--teal)" opacity=".14"/>
+<text x="424" y="101" class="b" style="fill:var(--teal)">Fatto, riletto dal CRM:</text><text x="424" y="118" class="s">fase Trattativa, nota, visita gio 17:00</text></g>
+<rect x="24" y="146" width="160" height="176" rx="12" class="col"/><text x="38" y="168" class="b s">Nuovo contatto</text>
+<rect x="196" y="146" width="160" height="176" rx="12" class="col"/><text x="210" y="168" class="b s">Visita fatta</text>
+<rect x="368" y="146" width="160" height="176" rx="12" class="col"/><text x="382" y="168" class="b s">Trattativa</text>
+<rect x="540" y="146" width="156" height="176" rx="12" class="col"/><text x="554" y="168" class="b s">Vinta</text>
+<rect x="34" y="180" width="140" height="44" rx="8" class="c"/><text x="46" y="198" class="b">Paolo Esempio</text><text x="46" y="214" class="m s">bilocale, affitto</text>
+<rect x="34" y="232" width="140" height="44" rx="8" class="c"/><text x="46" y="250" class="b">Sara Esempio</text><text x="46" y="266" class="m s">villa, vendita</text>
+<rect x="206" y="180" width="140" height="44" rx="8" class="c"/><text x="218" y="198" class="b">Marco Esempio</text><text x="218" y="214" class="m s">trilocale, vendita</text>
+<rect x="550" y="180" width="136" height="44" rx="8" class="c"/><text x="562" y="198" class="b">Elena Esempio</text><text x="562" y="214" class="m s">attico, vendita</text>
+<g class="sposta"><rect x="378" y="180" width="140" height="44" rx="8" fill="var(--card)" stroke="var(--acc)" stroke-width="1.6"/><text x="390" y="198" class="b">Giulia Esempio</text><text x="390" y="214" class="m s">via Roma 12, vendita</text></g>
+<g class="dopo"><rect x="378" y="232" width="140" height="30" rx="8" class="c"/><path d="M390 241 h12 v12 h-12z M390 245 h12" fill="none" stroke="var(--teal)" stroke-width="1.4"/><text x="410" y="252" class="s">gio 17:00, visita</text></g>
+<g class="dopo d2"><rect x="378" y="270" width="140" height="30" rx="8" class="c"/><path d="M390 279 h10 l3 3 v9 h-13z" fill="none" stroke="var(--gold)" stroke-width="1.4"/><text x="410" y="290" class="s">nota aggiunta</text></g>
+</svg>

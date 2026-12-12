@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 340" width="720" height="340" role="img" aria-labelledby="t d">
+<title id="t">Annunci con revisore</title>
+<desc id="d">I dati della scheda Immobile di Delera riempiono i moduli di Getrix e idealista. Un revisore separato controlla la pagina compilata campo per campo. Il clic che salva o pubblica resta a una persona.</desc>
+<style>
+svg{--bg:#fbf8f3;--card:#fff;--line:#e5dccd;--ink:#1f2933;--mute:#5f6b78;--acc:#c4572e;--teal:#1f7a6d;--gold:#a86a12}
+@media (prefers-color-scheme:dark){svg{--bg:#14191f;--card:#1e252d;--line:#313b46;--ink:#ece6db;--mute:#a3adb8;--acc:#ec8a5f;--teal:#52c4b1;--gold:#e2b552}}
+text{font-family:ui-sans-serif,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;fill:var(--ink);font-size:12px}
+.m{fill:var(--mute)}.b{font-weight:700}.s{font-size:10.5px}
+.c{fill:var(--card);stroke:var(--line)}
+.base{fill:var(--line)}
+.bar{fill:var(--teal);transform-box:fill-box;transform-origin:left center}
+.g1{animation:g1 10s infinite}.g2{animation:g2 10s infinite}
+@keyframes g1{0%,4%{transform:scaleX(0)}22%,100%{transform:none}}
+@keyframes g2{0%,24%{transform:scaleX(0)}42%,100%{transform:none}}
+.v{animation:v 10s infinite both}.v2{animation-delay:.8s}.v3{animation-delay:1.6s}.v4{animation-delay:2.6s}
+@keyframes v{0%,46%{opacity:0;transform:translateX(-6px)}52%,90%{opacity:1;transform:none}97%,100%{opacity:0}}
+.lente{animation:lente 10s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes lente{0%,44%{transform:translateX(0)}52%{transform:translateX(6px)}60%{transform:translateX(-4px)}68%,100%{transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<rect x="1" y="1" width="718" height="338" rx="18" fill="var(--bg)" stroke="var(--line)"/>
+<text x="24" y="40" class="b" font-size="18">Annunci con revisore</text>
+<text x="24" y="62" class="m" font-size="13">Dalla scheda Immobile al modulo del portale. Un revisore controlla, una persona salva.</text>
+<rect x="24" y="92" width="170" height="218" rx="12" class="c"/>
+<text x="38" y="116" class="m s">SCHEDA IMMOBILE · DELERA</text>
+<text x="38" y="144">Tipologia</text><text x="180" y="144" text-anchor="end" class="b">appartamento</text>
+<text x="38" y="168">Superficie</text><text x="180" y="168" text-anchor="end" class="b">85 m²</text>
+<text x="38" y="192">Locali</text><text x="180" y="192" text-anchor="end" class="b">3</text>
+<text x="38" y="216">Bagni</text><text x="180" y="216" text-anchor="end" class="b">1</text>
+<text x="38" y="240">Piano</text><text x="180" y="240" text-anchor="end" class="b">2</text>
+<text x="38" y="264">Classe energetica</text><text x="180" y="264" text-anchor="end" class="b">D</text>
+<text x="38" y="292" class="m s">prezzo e agente: dall'opportunità</text>
+<path d="M194 150 H220 M194 252 H220" stroke="var(--teal)" stroke-width="1.5" stroke-dasharray="4 4"/>
+<rect x="220" y="92" width="232" height="108" rx="12" class="c"/><text x="234" y="116" class="b">Getrix</text><text x="438" y="116" text-anchor="end" class="m s">tab aperta</text>
+<rect class="base" x="234" y="130" width="204" height="8" rx="4"/><rect class="bar g1" x="234" y="130" width="204" height="8" rx="4"/>
+<rect class="base" x="234" y="148" width="204" height="8" rx="4"/><rect class="bar g1" x="234" y="148" width="160" height="8" rx="4"/>
+<rect class="base" x="234" y="166" width="204" height="8" rx="4"/><rect class="bar g1" x="234" y="166" width="184" height="8" rx="4"/>
+<rect class="base" x="234" y="184" width="204" height="8" rx="4"/><rect class="bar g1" x="234" y="184" width="120" height="8" rx="4"/>
+<rect x="220" y="202" width="232" height="108" rx="12" class="c"/><text x="234" y="226" class="b">idealista</text><text x="438" y="226" text-anchor="end" class="m s">tab aperta</text>
+<rect class="base" x="234" y="240" width="204" height="8" rx="4"/><rect class="bar g2" x="234" y="240" width="190" height="8" rx="4"/>
+<rect class="base" x="234" y="258" width="204" height="8" rx="4"/><rect class="bar g2" x="234" y="258" width="204" height="8" rx="4"/>
+<rect class="base" x="234" y="276" width="204" height="8" rx="4"/><rect class="bar g2" x="234" y="276" width="140" height="8" rx="4"/>
+<path d="M452 200 H476" stroke="var(--teal)" stroke-width="1.5" stroke-dasharray="4 4"/>
+<rect x="476" y="92" width="220" height="150" rx="12" class="c"/>
+<g class="lente"><circle cx="500" cy="118" r="9" fill="none" stroke="var(--acc)" stroke-width="2"/><path d="M507 125 l7 7" stroke="var(--acc)" stroke-width="2.4" stroke-linecap="round"/></g>
+<text x="524" y="117" class="b">Revisore separato</text><text x="524" y="133" class="m s">guarda la pagina, non lo script</text>
+<g class="v"><path d="M492 160 l4 4 l8 -9" fill="none" stroke="var(--teal)" stroke-width="2"/><text x="512" y="165">campi verificati</text></g>
+<g class="v v2"><path d="M492 184 l4 4 l8 -9" fill="none" stroke="var(--teal)" stroke-width="2"/><text x="512" y="189">riga nascosta controllata</text></g>
+<g class="v v3"><circle cx="498" cy="208" r="5" fill="none" stroke="var(--gold)" stroke-width="2"/><text x="512" y="213">vuoti: prezzo, agente</text></g>
+<g class="v v4"><path d="M492 228 l12 0" stroke="var(--teal)" stroke-width="2"/><text x="512" y="233" class="m s">nessun salvataggio partito</text></g>
+<rect x="476" y="254" width="220" height="56" rx="12" fill="none" stroke="var(--acc)" stroke-width="1.5" stroke-dasharray="4 4"/>
+<rect x="490" y="268" width="72" height="28" rx="8" fill="var(--acc)"/><text x="526" y="287" text-anchor="middle" class="b" style="fill:#fff">Salva</text>
+<text x="572" y="279" class="b s">clic di una persona</text><text x="572" y="294" class="m s">dopo prezzo e foto</text>
+</svg>
