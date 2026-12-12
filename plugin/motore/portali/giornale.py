@@ -5,7 +5,7 @@
     python -m motore.portali.giornale foglio [--ufficio <ufficio>] [--modello <foglio precedente .xlsx>] [--uscita <file .xlsx>]
 
 L'ufficio tavolare (uno di UFFICI) si passa con --ufficio o si legge dalla configurazione dell'agenzia
-(variabile d'ambiente AGENTE_IMMOBILIARE_UFFICIO_TAVOLARE). Ogni ufficio ha la sua cartella e il suo foglio.
+([tavolare] ufficio in agenzia.toml). Ogni ufficio ha la sua cartella e il suo foglio.
 
 `raccogli` entra nel Tavolare con il token salvato (tavolare.entra), cerca gli atti della corsia nel periodo
 (predefinito: dal 1° gennaio dell'anno a oggi), e per ogni pratica salva il dettaglio e il PDF da leggere con le prime
@@ -23,12 +23,13 @@ Mappa dell'API e prove: references/mappa-tavolare.md nella skill tavolare. Servo
 import argparse
 import base64
 import json
-import os
 import sys
 import time
 from datetime import date, datetime, timedelta
 from pathlib import Path
 from urllib.parse import quote
+
+from .. import agenzia
 
 # Uffici tavolari attivi del portale FVG (lista-uffici.json, letta il 10/12/2026; Cormons è soppresso dal 2012).
 UFFICI = {
@@ -67,9 +68,7 @@ CHIAMA = r"""(async () => {
 
 def cartella() -> Path:
     """Dove restano dettagli, PDF e fogli: sul computer dell'agenzia, mai in Delera."""
-    base = Path(os.environ.get("AGENTE_IMMOBILIARE_TAVOLARE") or "~/agente-immobiliare/tavolare").expanduser()
-    base.mkdir(parents=True, exist_ok=True)
-    return base
+    return agenzia.carica().cartella("tavolare")
 
 
 def millisecondi(giorno: str) -> int:
@@ -124,14 +123,12 @@ def ricerca(ufficio: str, dal: str, al: str, corsia: str, pagina: int, dimension
 
 
 def ufficio_configurato() -> str | None:
-    """L'ufficio tavolare dell'agenzia dalla configurazione, se c'è. ValueError se non è un ufficio del portale."""
-    valore = os.environ.get("AGENTE_IMMOBILIARE_UFFICIO_TAVOLARE", "").strip()
-    if not valore:
+    """L'ufficio tavolare di agenzia.toml, se c'è (agenzia.py lo controlla). None anche se il file manca ancora:
+    allora la riga di comando chiede --ufficio."""
+    if not agenzia.percorso().exists():
         return None
-    trovato = next((u for u in UFFICI if u.lower() == valore.lower()), None)
-    if trovato is None:
-        raise ValueError(f"AGENTE_IMMOBILIARE_UFFICIO_TAVOLARE={valore!r}: gli uffici sono {', '.join(UFFICI)}")
-    return trovato
+    t = agenzia.carica().tavolare
+    return t.ufficio if t else None
 
 
 def nome_breve(ufficio: str) -> str:

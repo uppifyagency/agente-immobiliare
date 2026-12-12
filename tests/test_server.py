@@ -14,6 +14,7 @@ from motore import trova as motore_trova
 from motore.clienti import PORTALI
 from motore.portali.modello import Annuncio, Pagina
 from motore.trasporto import Bloccato
+from tests.conftest import usa_agenzia
 
 RADICE = pathlib.Path(__file__).resolve().parents[1]
 spec = importlib.util.spec_from_file_location("server", RADICE / "plugin" / "server" / "server.py")
@@ -113,7 +114,7 @@ def portale_finto(monkeypatch, tmp_path, risposta):
                 raise risposta
             return risposta
 
-    monkeypatch.setenv("AGENTE_IMMOBILIARE_CARTELLA", str(tmp_path))
+    usa_agenzia(monkeypatch, tmp_path)
     monkeypatch.setattr(motore_trova, "PORTALI", {"finto": Client})
     monkeypatch.setattr(trasporto, "TRASPORTI", {"chrome": Trasporto})
 
@@ -147,7 +148,7 @@ def test_cerca_filtro_sconosciuto_lo_nomina(monkeypatch, tmp_path):
     errore, testo = chiama("cerca", {"portale": "finto", "comune": "Trieste", "contratto": "vendita",
                                      "filtri": {"prezzoMassimo": 250000}})
     assert errore and "prezzoMassimo" in testo and "prezzo_max" in testo
-    assert list(tmp_path.iterdir()) == []
+    assert list(tmp_path.rglob("*.json")) == []
 
 
 def test_cerca_captcha_dice_di_fermarsi(monkeypatch, tmp_path):

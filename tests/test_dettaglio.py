@@ -11,6 +11,7 @@ from motore.clienti import PORTALI
 from motore.dettaglio import SENZA_LETTORE, LETTORI, lettore_di
 from motore.portali.modello import Annuncio, ErrorePortale, ErroreRichiesta, Esito, Richiesta, Risultato
 from motore.trasporto import Bloccato, Risposta
+from tests.conftest import usa_agenzia
 
 spec = importlib.util.spec_from_file_location(
     "server", pathlib.Path(__file__).resolve().parents[1] / "plugin" / "server" / "server.py")
@@ -147,7 +148,8 @@ def ambiente(monkeypatch, tmp_path):
     monkeypatch.setitem(trasporto.TRASPORTI, "http", Trasporto)
 
     def scrivi(portale: str, annunci: list[Annuncio]) -> pathlib.Path:
-        percorso = tmp_path / f"{portale}.json"
+        (tmp_path / "ricerche").mkdir(exist_ok=True)
+        percorso = tmp_path / "ricerche" / f"{portale}.json"
         richiesta = Richiesta.da_json({"id": portale, "portale": portale, "contratto": "vendita", "comune": "Muggia"})
         trova.salva(percorso, richiesta, Risultato(stato=Esito.FATTO, annunci=annunci, pagine_lette=1))
         return percorso
@@ -195,7 +197,7 @@ def test_un_annuncio_rimosso_si_salta_e_gli_altri_si_leggono(ambiente, monkeypat
                         vivo: (PAGINE / "bakeca-p3vk299889548.html").read_text(encoding="utf-8")}
     percorso = scrivi("bakeca", [annuncio("bakeca", "p1", rimosso), annuncio("bakeca", "p2", cambiato),
                                  annuncio("bakeca", "p3vk299889548", vivo)])
-    monkeypatch.setenv("AGENTE_IMMOBILIARE_CARTELLA", str(percorso.parent))
+    usa_agenzia(monkeypatch, percorso.parent.parent)
 
     errore, esito = chiama_server("dettagli", {"file": percorso.name, "id": ["p1", "p2", "p3vk299889548"]})
 
@@ -215,7 +217,7 @@ def test_dopo_un_annuncio_rimosso_un_blocco_ferma_subito_e_tiene_quello_letto(am
     Trasporto.pagine = {rimosso: 404, vivo: (PAGINE / "bakeca-p3vk299889548.html").read_text(encoding="utf-8")}
     percorso = scrivi("bakeca", [annuncio("bakeca", i, u) for i, u in
                                  (("p1", rimosso), ("p3vk299889548", vivo), ("p4", bloccato), ("p5", dopo))])
-    monkeypatch.setenv("AGENTE_IMMOBILIARE_CARTELLA", str(percorso.parent))
+    usa_agenzia(monkeypatch, percorso.parent.parent)
 
     errore, testo = chiama_server("dettagli", {"file": percorso.name, "id": ["p1", "p3vk299889548", "p4", "p5"]})
 

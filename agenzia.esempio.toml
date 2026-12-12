@@ -1,0 +1,45 @@
+# Esempio di agenzia.toml, la configurazione dell'agenzia per agente-immobiliare.
+#
+# Non serve copiarlo a mano: la configurazione guidata (skill `configura`, oppure dalla cartella plugin/
+# `python -m motore.configura`) fa le domande, prova ogni voce e scrive il file vero in
+# ~/agente-immobiliare/agenzia.toml. Per usare un altro percorso: variabile d'ambiente AGENTE_IMMOBILIARE_AGENZIA.
+#
+# Il file lo legge e lo controlla solo plugin/motore/agenzia.py: una sezione o una chiave sconosciuta, un testo
+# vuoto dove serve o un ufficio tavolare che non esiste fermano l'agente con un messaggio che dice cosa correggere.
+#
+# I segreti NON stanno qui. Il PIT di Delera e il token del Tavolare stanno cifrati per l'utente del computer
+# (Portachiavi su macOS, DPAPI su Windows), in plugin/motore/portali/segreti.py.
+
+# Obbligatoria.
+[agenzia]
+nome = "Agenzia Esempio"                 # testo, non vuoto
+zone = ["Gorizia", "Monfalcone"]         # città e zone di lavoro, elenco di testi (può essere vuoto)
+
+# Facoltativa. Percorsi completi o che iniziano con ~ (anche su Windows: ~ è la cartella dell'utente).
+[cartelle]
+lavoro = "~/agente-immobiliare"                 # predefinita; dentro: ricerche/, tavolare/, annunci/, delera-mappa.json
+consegne = "~/agente-immobiliare/consegne"      # predefinita <lavoro>/consegne: i file da mandare o caricare su Drive
+
+# Obbligatoria.
+[delera]
+location_id = "abcDEF1234567890ghij"     # Delera > Impostazioni > Profilo dell'attività > Location ID
+
+# Gli utenti della location Delera, uno per tabella. La configurazione guidata li legge da Delera.
+[[utenti]]
+nome = "Anna Esempio"
+delera_id = "utente0000000000001"
+ruolo = "amministratore"                 # "amministratore" o "agente" (predefinito "agente")
+
+[[utenti]]
+nome = "Luca Esempio"
+delera_id = "utente0000000000002"
+ruolo = "agente"
+
+# Facoltativa. I portali su cui l'agenzia pubblica gli annunci: getrix, idealista, subito.
+[annunci]
+portali = ["getrix", "idealista", "subito"]
+
+# Facoltativa: senza ufficio il Tavolare non si usa.
+[tavolare]
+ufficio = "Gorizia"            # Trieste, Gorizia, Monfalcone, Gradisca d'Isonzo, Cervignano del Friuli, Pontebba
+persona_spid = "Anna Esempio"  # chi fa il login SPID: compare nel messaggio che chiede di rifarlo

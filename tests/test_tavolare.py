@@ -3,6 +3,7 @@ import base64
 import json
 
 from motore.portali import tavolare
+from tests.conftest import usa_agenzia
 
 
 def token(exp: int) -> str:
@@ -41,8 +42,7 @@ def test_il_token_passa_dalla_cassaforte_del_computer(monkeypatch):
     assert tavolare.salva(nuovo) and tavolare.salvato() == nuovo
 
 
-def test_il_login_lo_chiede_alla_persona_della_configurazione(monkeypatch):
-    monkeypatch.setenv("AGENTE_IMMOBILIARE_TAVOLARE_SPID", "la titolare")
+def test_il_login_lo_chiede_alla_persona_della_configurazione(monkeypatch, tmp_path):
+    assert "persona_spid in agenzia.toml" in tavolare.richiesta_login()  # agenzia.toml non c'è ancora
+    usa_agenzia(monkeypatch, tmp_path, tavolare={"ufficio": "Gorizia", "persona_spid": "la titolare"})
     assert "login SPID di la titolare" in tavolare.richiesta_login()
-    monkeypatch.delenv("AGENTE_IMMOBILIARE_TAVOLARE_SPID")
-    assert "AGENTE_IMMOBILIARE_TAVOLARE_SPID" in tavolare.richiesta_login()
