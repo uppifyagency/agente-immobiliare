@@ -26,7 +26,7 @@ from motore.trova import trova  # noqa: E402
 from motore.unisci import unisci_output  # noqa: E402
 
 VERSIONE_PROTOCOLLO = "2025-06-18"
-VERSIONE = "0.2.0"
+VERSIONE = "0.3.0"
 MAPPE = Path(__file__).resolve().parent.parent / "motore" / "filtri"
 
 # I campi che servono alla prima scrematura (passo 4 del metodo); il resto resta nel file.
