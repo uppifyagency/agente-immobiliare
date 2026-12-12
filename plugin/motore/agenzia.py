@@ -45,6 +45,24 @@ class Tavolare:
 
 
 @dataclass(frozen=True)
+class Ammesso:
+    nome: str
+    telegram_id: str
+
+
+@dataclass(frozen=True)
+class Telegram:
+    cartella: Path               # la cartella del bot: cwd della sessione, con CLAUDE.md, guardia e consegne/
+    responsabile: str            # chi fa dal computer quello che il bot non fa (cancellare file, impostazioni, …)
+    ammessi: tuple[Ammesso, ...]
+
+    @property
+    def consegne(self) -> Path:
+        """Dentro la cartella del bot: il bot non vede fuori dal suo cwd, e il connettore di Drive carica da qui."""
+        return self.cartella / "consegne"
+
+
+@dataclass(frozen=True)
 class Agenzia:
     nome: str
     zone: tuple[str, ...]
@@ -54,6 +72,7 @@ class Agenzia:
     utenti: tuple[Utente, ...]
     portali_annunci: tuple[str, ...]
     tavolare: Tavolare | None
+    telegram: Telegram | None = None
 
     def cartella(self, nome: str) -> Path:
         """Una sottocartella della cartella di lavoro (ricerche, tavolare, annunci, …), creata se manca."""
@@ -97,7 +116,10 @@ SCHEMA = {
     "utenti": {"nome", "delera_id", "ruolo"},
     "annunci": {"portali"},
     "tavolare": {"ufficio", "persona_spid"},
+    "telegram": {"cartella", "responsabile"},
+    "ammessi": {"nome", "telegram_id"},
 }
+TABELLE_MULTIPLE = ("utenti", "ammessi")  # si scrivono [[utenti]] e [[ammessi]]
 OBBLIGATORIE = ("agenzia", "delera")
 
 
@@ -121,9 +143,9 @@ def _sconosciute(dati: dict, dove: str) -> None:
     for sezione, valore in dati.items():
         if sezione not in SCHEMA:
             raise ErroreConfigurazione(f"{dove}: sezione sconosciuta [{sezione}]; le sezioni sono {', '.join(SCHEMA)}")
-        righe = valore if sezione == "utenti" else [valore]
+        righe = valore if sezione in TABELLE_MULTIPLE else [valore]
         if not isinstance(righe, list) or not all(isinstance(r, dict) for r in righe):
-            forma = "[[utenti]]" if sezione == "utenti" else f"[{sezione}]"
+            forma = f"[[{sezione}]]" if sezione in TABELLE_MULTIPLE else f"[{sezione}]"
             raise ErroreConfigurazione(f"{dove}: {sezione} va scritta come tabella {forma}")
         for riga in righe:
             for chiave in riga:
@@ -175,7 +197,30 @@ def da_dizionario(dati: dict, dove: str = "agenzia.toml") -> Agenzia:
         utenti=tuple(utenti),
         portali_annunci=portali,
         tavolare=tavolare,
+        telegram=_telegram(dati, dove, lavoro),
     )
+
+
+def _telegram(dati: dict, dove: str, lavoro: Path) -> Telegram | None:
+    ammessi = []
+    for riga in dati.get("ammessi", []):
+        nome, numero = _testo(riga, "ammessi", "nome"), _testo(riga, "ammessi", "telegram_id")
+        if not numero.isdigit():
+            raise ErroreConfigurazione(
+                f"{dove}: ammessi.telegram_id di {nome} deve essere il numero dell'utente Telegram (solo cifre, lo dà "
+                f"@userinfobot), non {numero!r}")
+        ammessi.append(Ammesso(nome, numero))
+    if "telegram" not in dati:
+        if ammessi:
+            raise ErroreConfigurazione(f"{dove}: ci sono [[ammessi]] ma manca la sezione [telegram]")
+        return None
+    if not ammessi:
+        raise ErroreConfigurazione(f"{dove}: [telegram] senza [[ammessi]]: nessuno potrebbe scrivere al bot")
+    sezione = dati["telegram"]
+    cartella = Path(_testo(sezione, "telegram", "cartella", False) or str(lavoro / "bot")).expanduser()
+    if not cartella.is_absolute():
+        raise ErroreConfigurazione(f"{dove}: telegram.cartella deve essere un percorso completo (o iniziare con ~)")
+    return Telegram(cartella, _testo(sezione, "telegram", "responsabile", False) or ammessi[0].nome, tuple(ammessi))
 
 
 # --- scrittura ---
@@ -188,15 +233,15 @@ def _valore(v) -> str:
 
 
 def in_toml(dati: dict) -> str:
-    """Il dizionario nella forma di agenzia.toml: tabelle semplici e [[utenti]], valori testo o elenco di testi."""
+    """Il dizionario nella forma di agenzia.toml: tabelle semplici, [[utenti]] e [[ammessi]], valori testo o elenco di testi."""
     righe = ["# Configurazione dell'agenzia per agente-immobiliare.",
              f"# La scrive `{COMANDO_CONFIGURA}`: rilanciala per cambiare una voce. Schema: agenzia.esempio.toml.", ""]
     for sezione in SCHEMA:
         if sezione not in dati:
             continue
-        if sezione == "utenti":
-            for utente in dati["utenti"]:
-                righe.append("[[utenti]]")
+        if sezione in TABELLE_MULTIPLE:
+            for utente in dati[sezione]:
+                righe.append(f"[[{sezione}]]")
                 righe += [f"{k} = {_valore(v)}" for k, v in utente.items()]
                 righe.append("")
             continue

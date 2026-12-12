@@ -7,8 +7,8 @@
 # Il file lo legge e lo controlla solo plugin/motore/agenzia.py: una sezione o una chiave sconosciuta, un testo
 # vuoto dove serve o un ufficio tavolare che non esiste fermano l'agente con un messaggio che dice cosa correggere.
 #
-# I segreti NON stanno qui. Il PIT di Delera e il token del Tavolare stanno cifrati per l'utente del computer
-# (Portachiavi su macOS, DPAPI su Windows), in plugin/motore/portali/segreti.py.
+# I segreti NON stanno qui. Il PIT di Delera, il token del Tavolare e quello del bot Telegram stanno cifrati per
+# l'utente del computer (Portachiavi su macOS, DPAPI su Windows), in plugin/motore/portali/segreti.py.
 
 # Obbligatoria.
 [agenzia]
@@ -43,3 +43,18 @@ portali = ["getrix", "idealista", "subito"]
 [tavolare]
 ufficio = "Gorizia"            # Trieste, Gorizia, Monfalcone, Gradisca d'Isonzo, Cervignano del Friuli, Pontebba
 persona_spid = "Anna Esempio"  # chi fa il login SPID: compare nel messaggio che chiede di rifarlo
+
+# Facoltativa: il bot Telegram dell'agenzia (skill `configura`, passo Telegram). Il token del bot NON sta qui:
+# sta cifrato come il PIT. Senza [telegram] il bot non c'è.
+[telegram]
+cartella = "~/agente-immobiliare/bot"   # predefinita <lavoro>/bot: la cartella della sessione del bot, con consegne/
+responsabile = "Anna Esempio"           # chi fa dal computer quello che il bot non fa (predefinito: il primo ammesso)
+
+# Chi può scrivere al bot, una tabella per persona. Il numero lo dà @userinfobot su Telegram.
+[[ammessi]]
+nome = "Anna Esempio"
+telegram_id = "100000001"
+
+[[ammessi]]
+nome = "Luca Esempio"
+telegram_id = "100000002"

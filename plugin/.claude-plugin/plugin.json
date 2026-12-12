@@ -1,5 +1,5 @@
 {
   "name": "agente-immobiliare",
-  "version": "0.2.0",
-  "description": "Agente immobiliare per le agenzie partner Delera: ricerca sui portali, CRM Delera, annunci, Tavolare, configurazione guidata."
+  "version": "0.3.0",
+  "description": "Agente immobiliare per le agenzie partner Delera: ricerca sui portali, CRM Delera, annunci, Tavolare, bot Telegram, configurazione guidata."
 }
