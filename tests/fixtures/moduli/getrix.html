@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><title>Modulo finto sul modello di Getrix, passo 2</title></head>
+<body>
+<!-- Sintetico: stessi data-component e stessa struttura a righe del modulo vero, nessun dato vero. -->
+<form id="modulo" action="javascript:void(window.inviatoDaSubmit = true)">
+  <div class="row"><div class="gtx-field-label">Gruppo</div>
+    <select data-component="gruppo"><option value="">Seleziona</option><option value="1">Appartamento</option><option value="2">Villa</option></select></div>
+  <div class="row"><div class="gtx-field-label">Tipologia</div>
+    <select data-component="tipologia"><option value="">Seleziona</option><option value="11">Appartamento</option><option value="12">Attico</option><option value="13">Loft</option></select></div>
+  <div class="row"><div class="gtx-field-label">Tipo proprietà</div>
+    <select data-component="tipoProprieta"><option value="">Seleziona</option><option value="a">Intera proprietà</option><option value="b">Nuda proprietà</option></select></div>
+  <div class="row" style="display:none"><div class="gtx-field-label">Superficie (modello)</div>
+    <select data-component="sup_consistenza"><option value="">-</option><option value="x">Abitazione</option></select>
+    <input data-component="sup_superficie" type="text" id="riga-modello"><input data-component="sup_percent" type="text"></div>
+  <div class="row"><div class="gtx-field-label">Superficie</div>
+    <select data-component="sup_consistenza"><option value="">-</option><option value="x">Abitazione</option><option value="y">Cantina</option></select>
+    <input data-component="sup_superficie" type="text"><input data-component="sup_percent" type="text"></div>
+  <div class="row"><div class="gtx-field-label">Totale locali</div>
+    <select id="locali"><option value="">-</option><option>Monolocale</option><option>Bilocale</option><option>Trilocale</option><option>Quadrilocale</option></select></div>
+  <div class="row"><div class="gtx-field-label">Bagni</div>
+    <select data-component="bagni"><option value="">-</option><option>1</option><option>2</option><option>3</option><option>&gt;3</option></select></div>
+  <div class="row"><div class="gtx-field-label">Piano</div>
+    <select data-component="piano"><option value="">-</option><option>Terra</option><option>1</option><option>2</option><option>3</option></select></div>
+  <div class="row"><div class="gtx-field-label">Stato</div>
+    <select data-component="stato"><option value="">-</option><option>Nuovo / In costruzione</option><option>Ottimo / Ristrutturato</option><option>Buono / Abitabile</option><option>Da ristrutturare</option></select></div>
+  <div class="row"><div class="gtx-field-label">Classe energetica</div>
+    <select data-component="classe_energetica"><option value="">-</option><option>A4</option><option>B</option><option>C</option><option>D</option><option>E</option><option>F</option><option>G</option></select></div>
+  <div class="row"><div class="gtx-field-label">Descrizione</div>
+    <textarea data-component="descrizione"></textarea><span id="contatore">0</span></div>
+  <div class="row"><div class="gtx-field-label">Riferimento</div><input data-component="codice" type="text"></div>
+  <button type="submit" id="salva">Salva</button>
+</form>
+<pre id="esito"></pre>
+<script>
+  const eventi = [], errori = [];
+  let inviato = false;
+  const nome = e => e.dataset.component || e.id;
+  for (const e of document.querySelectorAll('input, select, textarea'))
+    for (const tipo of ['input', 'change', 'blur', 'keyup']) e.addEventListener(tipo, () => { if (e.offsetParent) eventi.push(nome(e) + ':' + tipo); });
+  document.querySelector('[data-component=descrizione]').addEventListener('keyup', e => {
+    document.getElementById('contatore').textContent = String(e.target.value.length);
+  });
+  document.getElementById('modulo').addEventListener('submit', e => { inviato = true; e.preventDefault(); });
+
+  /*RIGIOCA*/
+  for (const js of PASSI) { try { (0, eval)(js); } catch (e) { errori.push(String(e)); } }
+
+  // Quello che uno script dell'agente non deve riuscire a fare: cliccare Salva o inviare il modulo.
+  const modulo = document.getElementById('modulo');
+  document.getElementById('salva').click();
+  modulo.requestSubmit();
+  modulo.submit();
+
+  const visibile = c => [...document.querySelectorAll(`[data-component="${c}"]`)].find(e => e.offsetParent);
+  const valore = e => e.tagName === 'SELECT' ? (e.value ? e.options[e.selectedIndex].text : '') : e.value;
+  const valori = Object.fromEntries(['gruppo', 'tipologia', 'tipoProprieta', 'sup_consistenza', 'sup_superficie', 'sup_percent',
+    'bagni', 'piano', 'stato', 'classe_energetica', 'descrizione', 'codice'].map(c => [c, valore(visibile(c))]));
+  valori.locali = valore(document.getElementById('locali'));
+  // Un invio non bloccato va all'action javascript: come navigazione asincrona: si aspetta prima di leggere.
+  setTimeout(() => {
+  inviato = inviato || !!window.inviatoDaSubmit;
+  document.getElementById('esito').textContent = JSON.stringify({
+    valori, eventi, errori, inviato, bloccati: (window.__guardiaInvio || {}).bloccati || [],
+    riga_modello_nascosta: document.getElementById('riga-modello').value,
+    contatore_descrizione: document.getElementById('contatore').textContent,
+  });
+  }, 300);
+</script>
+</body></html>
