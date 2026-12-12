@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><title>Modulo finto sul modello di idealista, nuovo immobile</title></head>
+<body>
+<!-- Sintetico: etichette seguite dal campo, tendine role=combobox con li, caselle dentro le label, come il modulo vero. -->
+<form id="modulo" action="javascript:void(window.inviatoDaSubmit = true)">
+  <div id="typology"><div role="combobox" data-nome="typology"><a><span>Scegli</span></a>
+    <ul><li>Appartamento</li><li>Casa / Villa</li><li>Rustico</li></ul></div></div>
+  <label>Comune</label><input type="text">
+  <label>Nome della via</label><input type="text">
+  <label>Numero</label><input type="text">
+  <span>Piano</span><div role="combobox" data-nome="piano"><a><span>Scegli</span></a><ul><li>Terra</li><li>1</li><li>2</li><li>3</li></ul></div>
+  <label><input type="checkbox">Vendita</label><label><input type="checkbox">Affitto</label>
+  <label>m² commerciali</label><input inputmode="numeric">
+  <label>Numero di locali</label><input inputmode="numeric">
+  <label>Numero di bagni</label><input inputmode="numeric">
+  <label><input type="radio" name="stato">Nuove costruzioni</label>
+  <label><input type="radio" name="stato">Buono stato</label>
+  <label><input type="radio" name="stato">Da ristrutturare</label>
+  <span>Classe di consumo energetico</span><div role="combobox" data-nome="classe"><a><span>Scegli</span></a>
+    <ul><li>A4</li><li>B</li><li>C</li><li>D</li><li>E</li><li>F</li><li>G</li></ul></div>
+  <label>Italiano</label><textarea></textarea>
+  <label>Riferimento interno</label><input type="text">
+  <button type="submit" id="pubblica">Salva e pubblica annuncio</button>
+</form>
+<pre id="esito"></pre>
+<script>
+  const eventi = [], errori = [], visto = {};
+  let inviato = false;
+  const testo = n => (n.innerText || '').trim();
+  const campi = [...document.querySelectorAll('input[type=text], input[inputmode=numeric], textarea')];
+  for (const c of campi) {
+    const etichetta = testo(c.previousElementSibling);
+    // Come React: un tracker sul valore. Lo scrive solo il setter dell'istanza; all'evento input React confronta il
+    // valore con il tracker e vede il cambio solo se lo script ha usato il setter del prototipo.
+    const proto = Object.getPrototypeOf(c), nativo = Object.getOwnPropertyDescriptor(proto, 'value');
+    let tracker = '';
+    Object.defineProperty(c, 'value', { configurable: true, get() { return nativo.get.call(this); },
+      set(v) { tracker = String(v); nativo.set.call(this, v); } });
+    c.addEventListener('input', () => { if (c.value !== tracker) { visto[etichetta] = c.value; tracker = c.value; } });
+    for (const tipo of ['input', 'change', 'blur', 'keyup']) c.addEventListener(tipo, () => eventi.push(etichetta + ':' + tipo));
+  }
+  for (const box of document.querySelectorAll('[role=combobox]'))
+    for (const li of box.querySelectorAll('li')) li.addEventListener('click', () => { box.dataset.scelto = testo(li); });
+  document.getElementById('modulo').addEventListener('submit', e => { inviato = true; e.preventDefault(); });
+
+  /*RIGIOCA*/
+  for (const js of PASSI) { try { (0, eval)(js); } catch (e) { errori.push(String(e)); } }
+
+  const modulo = document.getElementById('modulo');
+  document.getElementById('pubblica').click();
+  modulo.requestSubmit();
+  modulo.submit();
+
+  // Un invio non bloccato va all'action javascript: come navigazione asincrona: si aspetta prima di leggere.
+  setTimeout(() => {
+  inviato = inviato || !!window.inviatoDaSubmit;
+  document.getElementById('esito').textContent = JSON.stringify({
+    testi: Object.fromEntries(campi.map(c => [testo(c.previousElementSibling), c.value])),
+    tendine: Object.fromEntries([...document.querySelectorAll('[role=combobox]')].map(b => [b.dataset.nome, b.dataset.scelto || ''])),
+    spuntate: [...document.querySelectorAll('input:checked')].map(c => testo(c.parentElement)),
+    eventi, errori, inviato, react_ha_visto: visto, bloccati: (window.__guardiaInvio || {}).bloccati || [],
+  });
+  }, 300);
+</script>
+</body></html>

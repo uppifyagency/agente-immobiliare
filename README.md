@@ -1,7 +1,8 @@
 # agente-immobiliare
 
 Agente immobiliare per le agenzie partner Delera, come plugin di Claude Code. Cerca le case su 13 portali,
-legge il Tavolare e prepara il foglio dei pignoramenti. Lo stato di ogni funzione e la sua prova sono in
+lavora sul CRM Delera, prepara gli annunci su Getrix e idealista e lavora nelle aree riservate di subito senza
+pubblicare, legge il Tavolare e prepara il foglio dei pignoramenti. Lo stato di ogni funzione e la sua prova sono in
 [FUNZIONI.md](FUNZIONI.md).
 
 ## Requisiti
@@ -12,29 +13,34 @@ legge il Tavolare e prepara il foglio dei pignoramenti. Lo stato di ogni funzion
 
 ## Installazione
 
-1. Installa il ponte tra Chrome e il motore: `python plugin/installa_ponte.py`.
-2. Il comando ti dice cosa fare in Chrome, una volta sola: carica l'estensione `agente-immobiliare` da
-   `chrome://extensions` e accendi "Consenti script utente".
-3. Rilancia `python plugin/installa_ponte.py` e controlla che dica che il ponte funziona.
-4. Aggiungi la cartella `plugin/` a Claude Code come plugin. Il server MCP si chiama `agente-immobiliare`.
+1. `pip install -e .` dalla radice del repo.
+2. Dalla cartella `plugin/`, la configurazione guidata: `python -m motore.configura`. Chiede i dati dell'agenzia, il
+   PIT di Delera (senza mostrarlo, cifrato nel Portachiavi su macOS o con DPAPI su Windows), prova ogni voce,
+   installa il ponte con Chrome e scrive `~/agente-immobiliare/agenzia.toml`. Rilanciarla corregge senza rifare.
+3. Se dice che il ponte con Chrome manca, una volta sola: in `chrome://extensions` accendi Modalità sviluppatore,
+   carica l'estensione `agente-immobiliare` dalla cartella che indica e accendi "Consenti script utente".
+4. Aggiungi la cartella `plugin/` a Claude Code come plugin. Il server MCP si chiama `agente-immobiliare`; la skill
+   `benvenuto` controlla l'installazione.
 
 ## Configurazione
 
-| Variabile | A cosa serve |
-|---|---|
-| `AGENTE_IMMOBILIARE_CARTELLA` | Dove salvare i risultati delle ricerche (predefinita `~/agente-immobiliare/ricerche`). |
-| `AGENTE_IMMOBILIARE_TAVOLARE` | Dove salvare dettagli, titoli e fogli del Tavolare (predefinita `~/agente-immobiliare/tavolare`). |
-| `AGENTE_IMMOBILIARE_UFFICIO_TAVOLARE` | L'ufficio tavolare dell'agenzia, per esempio `Gorizia`. |
-| `AGENTE_IMMOBILIARE_TAVOLARE_SPID` | Chi entra nel Tavolare con il suo SPID. Il nome compare nel messaggio di accesso. |
-| `AGENTE_IMMOBILIARE_PYTHON` | L'interprete Python del server MCP (predefinito `python`). |
+Tutta in `agenzia.toml`, letto e controllato da `plugin/motore/agenzia.py`. Lo schema commentato è
+[agenzia.esempio.toml](agenzia.esempio.toml). I segreti (PIT di Delera, token del Tavolare) non stanno nel file.
 
-La configurazione guidata arriva con una PR successiva. Fino ad allora queste variabili sostituiscono le sue domande.
+| Variabile d'ambiente | A cosa serve |
+|---|---|
+| `AGENTE_IMMOBILIARE_AGENZIA` | Un altro percorso per `agenzia.toml` (predefinito `~/agente-immobiliare/agenzia.toml`). |
+| `AGENTE_IMMOBILIARE_PYTHON` | L'interprete Python del server MCP (predefinito `python`). |
 
 ## Test
 
 ```sh
 python -m pytest -q
 ```
+
+I test di Delera girano su un CRM finto in locale (`tests/delera_finto.py`); quelli degli annunci rigiocano la
+compilazione su moduli finti in Chrome headless (`tests/fixtures/moduli/`) e si saltano se Chrome non c'è. La prova dal
+vivo delle ricette di Delera, su una location di prova: `python strumenti/prova_delera.py`.
 
 Le prove offline rileggono risposte dei portali registrate e ridotte in `tests/fixtures/`, senza dati personali.
 Trieste compare solo lì e nelle voci `prova` delle mappe dei filtri: è la città su cui le risposte sono state
