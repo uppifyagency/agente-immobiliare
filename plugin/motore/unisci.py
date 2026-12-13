@@ -10,7 +10,8 @@ from dataclasses import asdict
 from pathlib import Path
 
 from .portali.modello import Annuncio
-from .portali.unione import Immobile, indirizzo_di, raggruppa
+from .portali.foto import confronta
+from .portali.unione import Immobile, avvisi_gruppo, da_verificare, indirizzo_di, raggruppa
 from .trova import carica_json, scrivi, unisci
 
 
@@ -35,28 +36,33 @@ def etichetta(immobile: Immobile) -> str:
     return f"{migliore.titolo or migliore.indirizzo or migliore.id}, {prezzo}"
 
 
-def contenuto(immobili: list[Immobile], fonti: list[Path], annunci_in: int) -> dict:
+def contenuto(immobili: list[Immobile], fonti: list[Path], annunci_in: int, foto_simili=frozenset()) -> dict:
     return {
         "fonti": [percorso.name for percorso in fonti],
         "annunci": annunci_in,
         "immobili": len(immobili),
         "su_piu_portali": sum(len(i.annunci) > 1 for i in immobili),
+        "da_verificare": da_verificare(immobili, foto_simili),
         "gruppi": [{
             "etichetta": etichetta(i),
             "portali": list(i.portali),
             "link": [a.url for a in i.annunci],
             "motivo": i.motivo,
+            "avvisi": avvisi_gruppo(i),
             "annunci": [asdict(a) for a in i.annunci],
         } for i in immobili],
     }
 
 
-def unisci_output(fonti: list[Path], uscita: Path) -> dict:
+def unisci_output(fonti: list[Path], uscita: Path, *, confronta_foto: bool = False) -> dict:
     """Raggruppa per immobile gli annunci dei file di ricerca in fonti e scrive il risultato in uscita."""
     annunci: list[dict] = []
     for percorso in fonti:
         annunci = unisci(annunci, carica_json(percorso)["annunci"])
-    risultato = contenuto(raggruppa([Annuncio.da_json(a) for a in annunci]), fonti, len(annunci))
+    schede = [Annuncio.da_json(a) for a in annunci]
+    simili, rapporto = confronta(schede) if confronta_foto else (set(), {"stato": "disattivato"})
+    risultato = contenuto(raggruppa(schede, simili), fonti, len(annunci), simili)
+    risultato["foto"] = rapporto
     scrivi(uscita, risultato)
     return risultato
 
@@ -65,10 +71,11 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Unisce gli output di trova.py e dettagli.py di più portali per immobile.")
     parser.add_argument("output", type=Path, nargs="+")
     parser.add_argument("--uscita", type=Path, required=True)
+    parser.add_argument("--confronta-foto", action="store_true", help="Confronta le foto pubbliche dei portali supportati")
     args = parser.parse_args(argv)
 
     try:
-        risultato = unisci_output(args.output, args.uscita)
+        risultato = unisci_output(args.output, args.uscita, confronta_foto=args.confronta_foto)
     except (OSError, json.JSONDecodeError, KeyError, TypeError) as errore:
         print(f"errore: {errore!r}", file=sys.stderr)
         return 3

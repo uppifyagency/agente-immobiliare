@@ -53,15 +53,30 @@ portale ha una mappa dei filtri in `plugin/motore/filtri/<portale>.json`. Lo str
 
 ## Come si uniscono i doppioni
 
-Lo strumento `unisci` riconosce la stessa casa su portali diversi in due modi.
+Lo strumento `unisci` raggruppa le pubblicazioni di portali diversi e conserva ogni link.
+La skill ripete il confronto dopo aver letto i dettagli. Il risultato indica perché gli annunci
+sono stati uniti e quali casi richiedono ancora un controllo.
 
-- **Per via**, quando entrambi gli annunci danno la via: stesso tipo e nome di strada, stesso civico o civico
-  assente su uno dei due, prezzo entro il 2%, m² entro il 10%.
-- **Per descrizione**, quando almeno uno non dà la via: almeno il 70% delle sequenze di tre parole in comune, stesso prezzo, m² entro
-  il 10%, stesso piano. Un testo modello, copiato su molti annunci dello stesso portale, non conta.
+- **Indirizzo e prezzo.** Il confronto tiene conto delle abbreviazioni, del civico nel titolo
+  e del prezzo prima di un ribasso. A parità di strada, con civici compatibili, la tolleranza
+  è del 2% sul prezzo e del 10% sulla superficie.
+- **Testo e riferimento.** Se mancano l’indirizzo o i metri quadrati, il motore confronta le
+  descrizioni a parità di prezzo. Cerca almeno il 70% di sequenze di tre parole in comune
+  e scarta i testi modello. Se manca la superficie, sulla stessa via può usare anche
+  il riferimento della stessa agenzia.
+- **Foto di copertina.** La skill usa `confronta_foto: true` per Immobiliare.it, idealista e Casa.it.
+  Il confronto tiene conto di ritagli e filigrane. Una foto simile può completare una scheda
+  senza metratura quando coincidono prezzo, strada e almeno uno fra piano e agenzia.
+  Le gallerie complete restano escluse.
 
-Due annunci dello stesso portale non si uniscono mai. Le regole complete sono in
-`plugin/motore/portali/unione.py`.
+Ogni annuncio deve essere compatibile con tutti gli altri del gruppo. Due annunci dello stesso
+portale restano separati. In `avvisi` trovi i dati da controllare dentro un gruppo, per esempio
+un piano rialzato indicato altrove come primo piano. In `da_verificare` trovi coppie di gruppi
+ancora distinti. Un’agenzia può proporre più alloggi con lo stesso riferimento.
+
+Il rapporto `foto` indica le copertine lette, quelle escluse e gli errori. Senza Pillow o quando
+un’immagine manca il confronto prosegue con gli altri dati. Per lavorare offline sui file salvati,
+ometti `confronta_foto` o impostalo su `false`. Da riga di comando l’opzione è `--confronta-foto`.
 
 ## Limiti
 

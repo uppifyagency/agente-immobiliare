@@ -39,7 +39,9 @@ telefono non elimina nulla senza una conferma.
 </picture>
 
 L'agente sceglie i portali, scrive i filtri che ognuno accetta e legge gli annunci. La stessa casa pubblicata su più
-portali arriva una volta sola, con tutti i link. Le aste stanno in una sezione a parte.
+portali può essere riconosciuta dall’indirizzo, dal testo e dal riferimento dell’agenzia. Su Immobiliare.it,
+idealista e Casa.it l’agente confronta anche le foto di copertina. Conserva tutti i link e segnala i casi
+dubbi. Le aste stanno in una sezione a parte.
 
 > «Il cliente cerca un trilocale a Bologna, massimo 250.000 euro, con ascensore.»
 

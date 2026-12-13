@@ -1,13 +1,13 @@
 [project]
 name = "agente-immobiliare"
-version = "0.3.0"
+version = "0.4.0"
 description = "Agente immobiliare per le agenzie partner Delera: ricerca sui portali, CRM Delera, annunci, Tavolare, bot Telegram."
 readme = "README.md"
 license = { file = "LICENSE" }
 requires-python = ">=3.10"
 dependencies = [
     "openpyxl",   # foglio dei pignoramenti
-    "Pillow",     # immagini dell'istantanea per la revisione degli annunci (revisione_modulo.py)
+    "Pillow",     # copertine degli annunci e immagini dell'istantanea per la revisione degli annunci (revisione_modulo.py)
     "pymupdf",    # pagine PDF dei titoli del Tavolare (giornale.py)
     "tomli; python_version < '3.11'",  # agenzia.toml su Python 3.10 (da 3.11 c'è tomllib)
 ]

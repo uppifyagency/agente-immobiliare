@@ -13,6 +13,14 @@ server suo. Il plugin parla con:
 - Telegram, solo se l'agenzia usa il bot;
 - Claude, attraverso Claude Code, come ogni sessione di Claude Code.
 
+## Foto degli annunci
+
+Con `confronta_foto` attivo il plugin scarica fino a 30 copertine pubbliche per chiamata dai server
+di immagini di Immobiliare.it, idealista e Casa.it. Usa HTTPS senza cookie, credenziali o reindirizzamenti.
+Il confronto avviene sul computer dell’agenzia. Il modulo conserva in memoria le impronte delle immagini
+e restituisce gli identificativi delle coppie simili. Non salva le immagini su disco.
+Per usare solo i dati dei file di ricerca, passa `confronta_foto: false` a `unisci`.
+
 ## I segreti
 
 Tre segreti, tutti cifrati per l'utente del computer:
