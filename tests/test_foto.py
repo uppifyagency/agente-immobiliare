@@ -109,3 +109,24 @@ def test_motivo_foto_nella_verifica_del_terzo_portale(coppia):
     coppie, _ = foto.confronta([a, b])
     gruppo, = raggruppa([a, b, c], coppie)
     assert "descrizione" in gruppo.motivo and "foto di copertina" in gruppo.motivo
+
+
+def test_scarica_con_tls_del_trasporto(monkeypatch):
+    from unittest.mock import MagicMock
+
+    foto._tls_foto.cache_clear()
+    tls = MagicMock()
+    connessione = MagicMock()
+    risposta = connessione.return_value.getresponse.return_value.__enter__.return_value
+    risposta.status = 302
+    monkeypatch.setattr(foto, "_contesto_tls", tls)
+    monkeypatch.setattr(foto, "HTTPSConnection", connessione)
+    try:
+        for _ in range(2):
+            assert foto.scarica("https://pwm.im-cdn.it/image/123/xxl.jpg") is None
+        tls.assert_called_once_with()
+        connessione.assert_called_with("pwm.im-cdn.it", timeout=4, context=tls.return_value)
+        risposta.read.assert_not_called()
+        assert connessione.return_value.close.call_count == 2
+    finally:
+        foto._tls_foto.cache_clear()
