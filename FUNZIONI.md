@@ -37,9 +37,10 @@ con tutti i 26 link conservati. Una coppia resta da verificare per superfici div
 pubblicazioni, non di un censimento degli alloggi. Fonte nel registro privato della pilota,
 `prove/2026-12-13-consolidamento-ricerca.md`, plugin 0.3.21.
 
-**Core, 13 dicembre 2026.** Con Python 3.12 su macOS, `python3 -m pytest -q -rs` ha dato 503 test passati,
-6 sottoprove passate e 2 test Windows saltati (host.bat e DPAPI). I 39 test di
+**Core, 13 dicembre 2026.** Con Python 3.12 su macOS, `python3 -m pytest -q -rs` ha dato 504 test passati,
+6 sottoprove passate e 2 test Windows saltati (host.bat e DPAPI). I 40 test di
 `python3 -m pytest -q tests/test_foto.py tests/test_unione.py tests/test_server.py` sono passati.
 La ripetizione offline sui medesimi dati e sulle copertine salvate ha prodotto gli stessi gruppi e link del PC.
-Il repository contiene solo casi sintetici per queste nuove prove. Il core non ha eseguito una nuova ricerca
+Una seconda prova via MCP su stdio, con configurazione sintetica e download HTTPS reale delle 22 copertine,
+ha conservato i 26 link senza errori di download. Il repository contiene solo casi sintetici per queste nuove prove. Il core non ha eseguito una nuova ricerca
 dal vivo per questa verifica.

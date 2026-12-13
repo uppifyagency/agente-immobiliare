@@ -9,6 +9,7 @@ from math import sqrt
 from time import monotonic
 from urllib.parse import urlsplit
 
+from ..trasporto import _contesto_tls
 from .unione import chiave, incompatibili, testo_prezzo
 
 try:
@@ -27,9 +28,15 @@ MAX_FOTO = 30
 MAX_SECONDI = 25
 
 
+@lru_cache(maxsize=1)
+def _tls_foto():
+    """Una sola lettura delle radici di sistema anche se ci sono molte copertine."""
+    return _contesto_tls()
+
+
 def scarica(url):
     parti = urlsplit(url)
-    conn = HTTPSConnection(parti.hostname, timeout=4)
+    conn = HTTPSConnection(parti.hostname, timeout=4, context=_tls_foto())
     try:
         conn.request("GET", parti.path)
         with conn.getresponse() as risposta:
