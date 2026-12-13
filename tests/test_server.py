@@ -5,7 +5,7 @@ import os
 import pathlib
 import subprocess
 import sys
-from dataclasses import replace
+from dataclasses import asdict, replace
 
 import pytest
 
@@ -185,3 +185,32 @@ def test_stdio_in_utf8_anche_con_un_sistema_in_cp1252():
     filtri, sconosciuto = [json.loads(riga) for riga in esito.stdout.decode("utf-8").splitlines()]
     assert "Forlì" in filtri["result"]["content"][0]["text"]
     assert sconosciuto["error"]["message"] == "strumento sconosciuto: città"
+
+
+def test_unisci_rilegge_dettagli_e_segnala_conflitti(tmp_path, monkeypatch):
+    usa_agenzia(monkeypatch, tmp_path)
+    cartella = tmp_path / "ricerche"
+    cartella.mkdir(exist_ok=True)
+    esempio = asdict(annuncio("esempio"))
+    testo = "Bilocale con terrazza cucina abitabile camera matrimoniale studio e bagno al primo piano del palazzo"
+    dati = dict(esempio, indirizzo="Via Roma 12", prezzo=520, piano="1", descrizione=testo,
+                mq=50, dettaglio=None, agenzia=None, comune="Bologna")
+    file = ["a.json", "b.json"]
+
+    def salva(nome, annuncio):
+        (cartella / nome).write_text(json.dumps({"annunci": [annuncio]}), encoding="utf-8")
+
+    salva(file[0], dati)
+    altro = dict(dati, portale="idealista", url="https://example.org/b", mq=None, descrizione=None)
+    salva(file[1], altro)
+    errore, risultato = chiama("unisci", {"file": file})
+    assert not errore and risultato["immobili"] == 2 and len(risultato["da_verificare"]) == 1
+    altro["dettaglio"] = dict(descrizione=testo, caratteristiche=[], letto_il="oggi")
+    salva(file[1], altro)
+    errore, risultato = chiama("unisci", {"file": file})
+    assert not errore and risultato["immobili"] == 1 and not risultato["da_verificare"]
+    assert set(risultato["gruppi"][0]["link"]) == {dati["url"], altro["url"]}
+    salva(file[1], dict(altro, mq=35))
+    errore, risultato = chiama("unisci", {"file": file})
+    assert not errore and risultato["immobili"] == 2
+    assert "superfici diverse" in risultato["da_verificare"][0]["motivo"]

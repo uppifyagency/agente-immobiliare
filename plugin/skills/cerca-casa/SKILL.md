@@ -53,9 +53,11 @@ Se `cerca` rifiuta una chiave o un valore, correggi con quello che dice l'errore
 
 ## 5. Unire
 
-Con due o più file di ricerca chiama `unisci`. Da lì ragioni per casa, non per annuncio.
+Con due o più file di ricerca chiama `unisci` con `confronta_foto: true`, anche quando ripeti l'unione dopo i dettagli. Per ricerche offline o senza rete ometti il parametro. Il campo `foto` riporta le copertine confrontate sui tre portali supportati, i limiti e gli errori. Se Pillow manca o una foto non è leggibile, usa gli altri dati e indica il limite. Una foto diversa può mostrare un altro ambiente della stessa casa. Una foto simile può essere comune a più alloggi. Da lì ragioni per casa, non per annuncio.
 
-L'unione riconosce la stessa casa solo quando gli annunci danno la via, e solo tra portali diversi. Quindi controlla tu, prima di proporre:
+Leggi gli `avvisi` di ogni gruppo e segnala i dati incerti nella proposta. Controlla le coppie in `da_verificare`. Sono gruppi ancora separati. Confronta i riferimenti dell'agenzia, le descrizioni, le foto e gli eventuali dati discordanti. Se un annuncio propone più alloggi, distingui le offerte anche quando i portali pubblicano lo stesso testo. Conserva tutti i link e indica quando hai riconosciuto tu una copia. Se mancano prove, lascia le case separate.
+
+Controlla anche questi casi prima di proporre:
 
 - Due gruppi con prezzo, metratura, zona e piano quasi uguali, su portali che non danno la via: guarda foto e descrizione. Se è la stessa casa, proponila una volta con tutti i link e scrivi che l'abbinamento è tuo.
 - La stessa casa pubblicata due volte sullo stesso portale, da due agenzie, non viene mai unita.
@@ -78,6 +80,8 @@ Scarta e ordina con i campi della lista:
 `dettagli` funziona su quasi tutti i portali: la sua descrizione dice quali. Sugli altri risponde con il motivo, per esempio che la lista di quel portale è già completa. Usalo sui candidati, un portale solo per casa: se la casa è su due portali, scegli quello che ha il dettaglio.
 
 Per i candidati degli altri portali lavori con i campi della lista e con il file, e lo scrivi: "letto solo dalla lista, da aprire dal link". Non aprire le pagine dei portali con altri strumenti per supplire.
+
+Dopo aver letto i dettagli, ripeti una volta `unisci` sugli stessi file. Lavora sui nuovi gruppi e ricontrolla `da_verificare`. Riporta separatamente quanti gruppi ha prodotto il plugin e quante offerte distingui dopo la verifica.
 
 Con la descrizione completa valuta ogni preferenza: soddisfatta, smentita o non verificabile, citando la frase dell'annuncio o il campo. Non dedurre la vista mare da "luminoso", né "niente lavori" da "buono stato".
 

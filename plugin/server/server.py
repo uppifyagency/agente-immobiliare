@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Server MCP locale del plugin agente-immobiliare.
 
-Solo libreria standard: sul computer del cliente non si installa nulla.
+Il confronto facoltativo delle copertine usa Pillow.
 Parla MCP su stdio, un messaggio JSON per riga. Gli strumenti di ricerca chiamano il motore in plugin/motore:
 un client per portale in motore/clienti, la sua mappa dei filtri in motore/filtri.
 """
@@ -26,7 +26,7 @@ from motore.trova import trova  # noqa: E402
 from motore.unisci import unisci_output  # noqa: E402
 
 VERSIONE_PROTOCOLLO = "2025-06-18"
-VERSIONE = "0.3.0"
+VERSIONE = json.loads((Path(__file__).resolve().parents[1] / ".claude-plugin" / "plugin.json").read_text(encoding="utf-8"))["version"]
 MAPPE = Path(__file__).resolve().parent.parent / "motore" / "filtri"
 
 # I campi che servono alla prima scrematura (passo 4 del metodo); il resto resta nel file.
@@ -174,14 +174,16 @@ def unisci(argomenti):
         raise ErroreRichiesta("servono almeno due file di ricerca da unire")
     impronta = hashlib.sha1("|".join(sorted(map(str, fonti))).encode()).hexdigest()[:6]
     uscita = cartella_di_lavoro() / f"{date.today()}-unione-{impronta}.json"
-    risultato = unisci_output(fonti, uscita)
+    risultato = unisci_output(fonti, uscita, confronta_foto=argomenti.get("confronta_foto") is True)
     return {
         "file": str(uscita),
         "annunci_in_ingresso": risultato["annunci"],
         "immobili": risultato["immobili"],
+        "foto": risultato["foto"],
+        "da_verificare": risultato["da_verificare"],
         "su_piu_portali": risultato["su_piu_portali"],
         "gruppi": [
-            {"etichetta": g["etichetta"], "link": g["link"], "motivo": g["motivo"],
+            {"etichetta": g["etichetta"], "link": g["link"], "motivo": g["motivo"], "avvisi": g["avvisi"],
              "annunci": [riassunto(a) for a in g["annunci"]]}
             for g in risultato["gruppi"]
         ],
@@ -303,11 +305,14 @@ STRUMENTI = {
             "gruppo solo, con i link di ogni portale e il motivo per cui gli annunci sono stati uniti. Non apre "
             "Chrome. Salva l'unione in un file e restituisce, per ogni casa, etichetta, link, motivo e i campi "
             "di scrematura di ogni annuncio (un campo che manca è un dato assente). Da qui in avanti si ragiona "
-            "per casa, non per annuncio."
+            "per casa. da_verificare segnala possibili doppioni ancora separati. Dopo dettagli ripeti unisci."
         ),
         "schema": {
             "type": "object",
             "properties": {
+                "confronta_foto": {"type": "boolean", "default": False,
+                                   "description": "Confronta localmente le copertine pubbliche di Immobiliare.it, "
+                                                  "idealista e Casa.it. Scarica fino a 30 immagini per chiamata."},
                 "file": {"type": "array", "items": {"type": "string"}, "minItems": 2,
                          "description": "I percorsi di due o più file restituiti da cerca."},
             },

@@ -23,3 +23,13 @@ def usa_agenzia(monkeypatch, lavoro: pathlib.Path, **sezioni) -> pathlib.Path:
     monkeypatch.setenv(agenzia.VARIABILE, str(file))
     agenzia.scrivi(dati, file)
     return file
+
+
+def annuncio_sintetico():
+    from motore.portali.modello import Annuncio
+
+    return Annuncio(portale="esempio", id="1", url="https://example.org/a", titolo="Bilocale",
+                    prezzo=600, mq=50, locali="2", bagni=None, piano="1", ascensore=None,
+                    indirizzo="Via Roma 11", zona=None, lat=None, lon=None, descrizione=None,
+                    foto=None, agenzia=None, condizione=None, caratteristiche=[], ribasso_pct=None,
+                    letto_il="2026-12-13T10:00:00Z")
