@@ -97,7 +97,8 @@ Un annuncio d'asta ha il campo `asta`: data, offerta minima, tribunale, procedur
 
 ## 9. La proposta
 
-Rispondi in chat, in italiano semplice, senza termini tecnici: chi legge è un agente immobiliare. Salva la selezione in un file solo se te lo chiede.
+Rispondi in chat, in italiano semplice, senza termini tecnici: chi legge è un agente immobiliare. La chat porta solo la
+proposta corta; tutte le altre case vanno nel file Excel (punto 10).
 
 1. **La richiesta come l'hai capita**, in una riga, deduzioni comprese.
 2. **Da 3 a 5 case in ordine.** Per ognuna: tipo, via o zona, piano, prezzo, mq. I link di tutti i portali che la pubblicano. Due righe sul perché risponde alla richiesta, con le parole dell'annuncio. Poi "Da verificare": cosa non torna e cosa l'annuncio non dice.
@@ -110,6 +111,28 @@ Se le case buone sono meno di tre, proponi quelle. Non riempire la lista.
 Mai scrivere un dato che l'annuncio non dà. Un campo che manca è un dato assente e si dice ("spese condominiali non indicate"). Se un numero sembra strano (mq, anno di costruzione, prezzo al metro) o i portali non concordano, segnalalo: non correggerlo.
 
 La selezione è per l'agente. Al cliente la manda lui.
+
+## Cosa non fare
+
+- Mai entrare con un account dell'agenzia su un portale per cercare, e mai chiedere credenziali. Se il portale segna quell'account come automatico, l'agenzia perde il canale con cui pubblica.
+- Mai usare sui portali strumenti che pilotano il browser dal debug remoto (CDP), né altri strumenti del browser al posto di `cerca` e `dettagli`.
+- Mai aggirare un blocco o un CAPTCHA: niente servizi di risoluzione, niente cambi di rete, niente tentativi ripetuti.
+- Mai più di una ricerca per volta su un portale `chrome`.
+
+## 10. Il file con tutte le case
+
+Ogni ricerca finisce anche in un Excel con tutte le case che `unisci` ha trovato, non solo quelle proposte: se il
+cliente vuole altro, l'agente ha già il resto senza rifare la ricerca.
+
+1. Scrivi `giudizi.json` nella cartella delle ricerche. Le chiavi sono il link di un annuncio qualsiasi della casa:
+   `{"richiesta": "<la richiesta in una riga>", "case": {"<link>": {"esito": "proposta 1", "motivo": "...", "da_verificare": "..."}}}`.
+   Esiti: `proposta N` (nell'ordine della chat), `tenuta` (buona ma non proposta), `scartata` (con il motivo),
+   `copia di <link>` (la stessa casa di un altro gruppo). Metti tutte le case che hai giudicato: proposte, tenute,
+   scartate più vicine e copie riconosciute. Le altre restano «non valutata» e non le inventi.
+2. Dalla cartella del plugin: `python strumenti/selezione_excel.py <ultimo file di unione> <giudizi.json> <cartella delle ricerche>/Case_<comune>_<AAAA-MM-GG>.xlsx`.
+   Se `giudizi_senza_casa` non è vuoto, quel link non è in nessun gruppo: correggilo e rilancia.
+3. In fondo alla proposta scrivi quante case ci sono nel file e quante non valutate. Se la richiesta arriva da
+   una chat che accetta allegati (per esempio Telegram), allega il file alla risposta.
 
 ## Cosa non fare
 
