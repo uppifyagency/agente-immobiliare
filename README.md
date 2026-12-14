@@ -249,4 +249,4 @@ finto in locale. I test degli annunci usano Chrome headless e si saltano se Chro
 
 ## Licenza
 
-Proprietaria, tutti i diritti riservati a Uppify Agency. Vedi [LICENSE](LICENSE).
+MIT, Copyright (c) 2026 Uppify Agency. Vedi [LICENSE](LICENSE).
