@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/img/tema/logo-scuro.svg">
-    <img src="docs/img/tema/logo-chiaro.svg" alt="agente-immobiliare: l'agente immobiliare per le agenzie, dentro Claude Code" width="860">
+    <source media="(prefers-color-scheme: dark)" srcset="docs/img/tema/hero-scuro.svg">
+    <img src="docs/img/tema/hero-chiaro.svg" alt="agente-immobiliare: una richiesta in italiano entra nell'agente, che cerca su 13 portali, tiene il CRM Delera, prepara gli annunci, legge il Tavolare e risponde da Telegram; l'ultimo clic resta a una persona" width="100%">
   </picture>
 </p>
 
