@@ -1,12 +1,14 @@
 [project]
 name = "agente-immobiliare"
-version = "0.5.0"
+version = "0.5.1"
 description = "Agente immobiliare per le agenzie partner Delera: ricerca sui portali, CRM Delera, annunci, Tavolare, bot Telegram."
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
 requires-python = ">=3.10"
 dependencies = [
+    "pywinpty>=3.0,<4; sys_platform == 'win32'",
+    "psutil>=6,<8; sys_platform == 'win32'",
     "openpyxl",   # foglio dei pignoramenti
     "Pillow",     # copertine degli annunci e immagini dell'istantanea per la revisione degli annunci (revisione_modulo.py)
     "pymupdf",    # pagine PDF dei titoli del Tavolare (giornale.py)

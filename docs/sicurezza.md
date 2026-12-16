@@ -36,7 +36,11 @@ La cassaforte è `plugin/motore/portali/segreti.py`:
 - **macOS**: il Portachiavi di login, voce «password generica» con servizio `agente-immobiliare`. Il valore passa al
   comando `security` dallo standard input, mai negli argomenti, così non compare nell'elenco dei processi.
 - **Windows**: DPAPI. Il file cifrato sta in `%LOCALAPPDATA%\agente-immobiliare-ponte`. Solo l'utente Windows che lo
-  ha scritto può rileggerlo.
+  ha scritto può rileggerlo. Per l'avvio automatico senza desktop, la procedura chiede prima conferma e
+  crea anche `telegram-autonomo.bin` per il solo token Telegram. Questa copia usa DPAPI macchina e
+  un elenco di permessi esplicito per l'utente che installa. Chi ottiene il file può decifrarlo sullo
+  stesso PC. Non copiarlo nelle consegne o nei backup condivisi. La sostituzione o cancellazione del
+  token invalida la copia locale. Riconfigura l'avvio dopo aver cambiato il token.
 
 I segreti non stanno in `agenzia.toml`, né in un file `.env`, né nella chat. Il token del bot passa solo
 nell'ambiente della sessione del bot, all'accensione. Se qualcuno incolla un PIT o un token in una chat, va

@@ -203,6 +203,7 @@ class TelegramFinto(http.server.BaseHTTPRequestHandler):
 
 @pytest.fixture
 def con_telegram(mondo, monkeypatch, tmp_path):
+    monkeypatch.setattr("motore.bot_windows.prepara_token", lambda token: None)
     """Sopra il mondo: Telegram finto, HOME temporaneo, Claude Code, launchctl e schtasks finti."""
     server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), TelegramFinto)
     threading.Thread(target=server.serve_forever, daemon=True).start()

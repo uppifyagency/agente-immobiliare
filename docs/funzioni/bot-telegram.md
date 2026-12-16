@@ -50,8 +50,25 @@ quando risponde, chiudi con `/exit`.
 ## Avvio automatico
 
 - macOS: il LaunchAgent `it.uppify.agente-immobiliare.bot` parte all'accesso e riparte quando la sessione si chiude.
-- Windows: l'attività pianificata `AgenteImmobiliare-BotTelegram` parte all'accesso e ogni 5 minuti. Se il bot è
-  acceso, Windows salta il giro.
+- Windows, dalla 0.5.1. L'attività `AgenteImmobiliare-BotTelegram` parte all'accensione con l'account
+  dell'installatore in modalità S4U, anche senza desktop o collegamento SSH. Il terminale virtuale
+  controlla ogni 30 secondi che il processo Telegram appartenga alla sessione avviata. Dopo quattro
+  assenze consecutive termina la sessione. Windows ritenta fino a tre volte a distanza di un minuto
+  e ripete l'avvio ogni cinque minuti, ignorando i doppioni. Il controllo riguarda il processo,
+  non la ricezione di messaggi. Chrome e SPID richiedono ancora un desktop.
+
+### Aggiornamento Windows
+
+Dalla radice del progetto esegui `py -m pip install -e .` per installare pywinpty e psutil.
+Ferma il bot precedente e disabilita eventuali attività personalizzate per lo stesso canale.
+Da `plugin/` rilancia `py -m motore.configura` con l'account del bot e i permessi per registrare
+un'attività al boot. Accetta l'avvio automatico dopo aver letto le [regole sul token](../sicurezza.md).
+La configurazione sostituisce l'attività del core con lo stesso nome. Aggiornare solo i file
+lascia il vecchio trigger al login. Dopo una rotazione del token ripeti la configurazione.
+
+Controlla `Get-ScheduledTask AgenteImmobiliare-BotTelegram`, `Get-ScheduledTaskInfo AgenteImmobiliare-BotTelegram`
+e `avvii.log` nella cartella del bot. Per rimuovere l'avvio e la copia del token di servizio, dalla cartella
+`plugin/` esegui `py -c "from motore.bot import togli_avvio; togli_avvio()"`.
 
 Per riavviarlo su macOS:
 

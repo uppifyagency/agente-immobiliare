@@ -281,16 +281,17 @@ def plist(a: agenzia.Agenzia, etichetta: str = ETICHETTA) -> bytes:
 
 
 def comando_attivita(a: agenzia.Agenzia) -> str:
-    """PowerShell che registra l'attività: all'accesso e ogni 5 minuti, un giro solo alla volta (IgnoreNew)."""
+    """PowerShell che registra l'attività: al boot e ogni 5 minuti, un giro solo alla volta (IgnoreNew)."""
     avvia = _telegram(a).cartella / "avvia.ps1"
     argomenti = f'-NoProfile -ExecutionPolicy Bypass -File "{avvia}"'
     return "; ".join([
-        f"$a = New-ScheduledTaskAction -Execute 'powershell.exe' -Argument {_ps(argomenti)}",
-        "$t1 = New-ScheduledTaskTrigger -AtLogOn -User $env:USERNAME",
+        "$ErrorActionPreference = 'Stop'",
+        f"$a = New-ScheduledTaskAction -Execute 'powershell.exe' -Argument {_ps(argomenti + ' -Autonomo')}",
+        "$t1 = New-ScheduledTaskTrigger -AtStartup",
         "$t2 = New-ScheduledTaskTrigger -Once -At (Get-Date) -RepetitionInterval (New-TimeSpan -Minutes 5)",
         "$s = New-ScheduledTaskSettingsSet -MultipleInstances IgnoreNew -ExecutionTimeLimit ([TimeSpan]::Zero) "
-        "-AllowStartIfOnBatteries -DontStopIfGoingOnBatteries",
-        "$p = New-ScheduledTaskPrincipal -UserId $env:USERNAME -LogonType Interactive",
+        "-AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -StartWhenAvailable -RestartCount 3 -RestartInterval (New-TimeSpan -Minutes 1)",
+        "$p = New-ScheduledTaskPrincipal -UserId ([Security.Principal.WindowsIdentity]::GetCurrent().Name) -LogonType S4U -RunLevel Limited",
         f"Register-ScheduledTask -TaskName {_ps(ATTIVITA)} -Action $a -Trigger $t1,$t2 -Settings $s -Principal $p "
         "-Force | Out-Null",
     ])
@@ -325,9 +326,13 @@ def installa_avvio(a: agenzia.Agenzia, piattaforma: str = sys.platform, etichett
             raise ErroreBot(f"launchctl bootstrap non riuscito: {(r.stderr or r.stdout).strip()}")
         return f"installato e acceso ({file})"
     if piattaforma == "win32":
+        from . import bot_windows
         prima = avvio_installato(piattaforma)
+        bot_windows.prepara_token(segreti.leggi(NOME_SEGRETO))
         r = _esegui(["powershell.exe", "-NoProfile", "-Command", comando_attivita(a)])
         if r.returncode != 0:
+            if not prima:
+                bot_windows.file_servizio().unlink(missing_ok=True)
             raise ErroreBot(f"Register-ScheduledTask non riuscito: {(r.stderr or r.stdout).strip()}")
         return f"attività {ATTIVITA} " + ("aggiornata" if prima else "registrata: parte entro 5 minuti")
     raise ErroreBot("l'avvio automatico c'è solo su macOS (LaunchAgent) e Windows (Utilità di pianificazione)")
@@ -338,7 +343,10 @@ def togli_avvio(piattaforma: str = sys.platform, etichetta: str = ETICHETTA, car
         _esegui(["launchctl", "bootout", f"{_dominio()}/{etichetta}"])
         file_plist(etichetta, cartella_agenti).unlink(missing_ok=True)
     elif piattaforma == "win32":
+        from . import bot_windows
+        _esegui(["schtasks", "/end", "/tn", ATTIVITA])
         _esegui(["schtasks", "/delete", "/tn", ATTIVITA, "/f"])
+        bot_windows.file_servizio().unlink(missing_ok=True)
 
 
 # --- prerequisiti: Claude, Bun, plugin Telegram, cartella accettata ---
@@ -525,10 +533,14 @@ def _in_terminale_finto(argv: list[str], cartella: Path, ambiente: dict) -> int:
     return os.waitstatus_to_exitcode(stato_uscita)
 
 
-def avvia() -> int:
+def avvia(autonomo=False) -> int:
     a = agenzia.carica()
     t = _telegram(a)
-    token = segreti.leggi(NOME_SEGRETO)
+    if autonomo:
+        from .bot_windows import leggi_token
+        token = leggi_token()
+    else:
+        token = segreti.leggi(NOME_SEGRETO)
     if not token:
         print(f"manca il token del bot ({NOME_SEGRETO}): lancia la configurazione guidata, passo Telegram")
         return SENZA_TOKEN
@@ -544,6 +556,9 @@ def avvia() -> int:
     argv = [claude, "--channels", CANALE, "--plugin-dir", str(PLUGIN)]
     print(f"avvio in {t.cartella}: claude --channels {CANALE} --plugin-dir {PLUGIN}")
     sys.stdout.flush()
+    if autonomo:
+        from .bot_windows import esegui
+        return esegui(argv, t.cartella, ambiente, cartella_stato())
     if sys.platform != "win32" and not sys.stdin.isatty():
         return _in_terminale_finto(argv, t.cartella, ambiente)
     return subprocess.call(argv, cwd=t.cartella, env=ambiente)
@@ -554,9 +569,13 @@ def main(argv: list[str] | None = None) -> int:
         sys.stdout.reconfigure(encoding="utf-8")
     p = argparse.ArgumentParser(prog="python -m motore.bot", description=__doc__,
                                 formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("comando", choices=["prepara", "avvia", "stato"])
+    p.add_argument("comando", choices=["prepara", "avvia", "autonomo", "stato"])
     a = p.parse_args(argv)
     try:
+        if a.comando == "autonomo":
+            if sys.platform != "win32":
+                raise ErroreBot("Avvio senza desktop disponibile su Windows")
+            return avvia(autonomo=True)
         if a.comando == "avvia":
             return avvia()
         conf = agenzia.carica()

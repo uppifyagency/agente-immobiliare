@@ -69,8 +69,9 @@ Dopo il Tavolare la configurazione chiede se l'agenzia usa il bot. Se sì:
 6. **Prima accensione** nel terminale, una volta sola: Claude Code chiede «Ti fidi di questa cartella?»; rispondi sì,
    scrivi al bot da Telegram, e quando risponde chiudi con `/exit`.
 7. **Avvio automatico**: su macOS un LaunchAgent (`it.uppify.agente-immobiliare.bot`) che parte all'accesso e riparte
-   quando la sessione si chiude; su Windows l'attività `AgenteImmobiliare-BotTelegram`, all'accesso e ogni 5 minuti
-   (se il bot è acceso Windows salta il giro).
+   quando la sessione si chiude; su Windows l'attività `AgenteImmobiliare-BotTelegram`, al boot senza desktop e ogni
+   5 minuti, con una sola istanza. Richiede pywinpty e psutil. Spiega prima che la copia di servizio del token
+   Telegram usa DPAPI macchina con accesso al file riservato all'utente. Non installare due attività per lo stesso bot.
 
 Cosa fa il bot da solo e cosa chiede: tutto parte subito tranne eliminare (contatti, opportunità, file su Drive, mail,
 eventi, chiamate DELETE), che chiede ✅ ai telefoni delle persone ammesse. Cancellare file, spegnere, chiudere

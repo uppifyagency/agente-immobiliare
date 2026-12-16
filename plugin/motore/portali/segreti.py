@@ -1,7 +1,7 @@
 """Segreti dell'agente cifrati per l'utente del computer: una sola interfaccia, due casseforti.
 
 - Windows: DPAPI (CryptProtectData) su un file nella cartella del ponte. Solo l'utente Windows che l'ha scritto può
-  rileggerlo.
+  rileggerlo. La copia opzionale per il bot senza desktop usa invece DPAPI macchina e ACL (bot_windows.py).
 - macOS: il Portachiavi di login, voce "password generica" con servizio `agente-immobiliare` e account = nome del
   segreto. Si usa il comando `security`; il valore passa sullo stdin di `security -i`, mai negli argomenti del
   processo, così non compare in `ps`. Si salva in base64: `find-generic-password -w` stampa in esadecimale i dati
@@ -37,7 +37,7 @@ def _file(nome: str):
     return host.cartella() / f"{nome}.bin"
 
 
-def _dpapi(dati: bytes, cifra: bool) -> bytes:
+def _dpapi(dati: bytes, cifra: bool, *, macchina: bool = False) -> bytes:
     """CryptProtectData / CryptUnprotectData: solo l'utente Windows che l'ha scritto può rileggerlo."""
     import ctypes
     from ctypes import wintypes
@@ -48,7 +48,8 @@ def _dpapi(dati: bytes, cifra: bool) -> bytes:
     ingresso = Blob(len(dati), ctypes.cast(ctypes.create_string_buffer(dati, len(dati)), ctypes.POINTER(ctypes.c_char)))
     uscita = Blob()
     funzione = ctypes.windll.crypt32.CryptProtectData if cifra else ctypes.windll.crypt32.CryptUnprotectData
-    if not funzione(ctypes.byref(ingresso), None, None, None, None, 0, ctypes.byref(uscita)):
+    flag = 4 if cifra and macchina else 0  # CRYPTPROTECT_LOCAL_MACHINE
+    if not funzione(ctypes.byref(ingresso), None, None, None, None, flag, ctypes.byref(uscita)):
         raise ErroreSegreti(f"DPAPI: errore {ctypes.GetLastError()}")
     try:
         return ctypes.string_at(uscita.pbData, uscita.cbData)
@@ -107,6 +108,8 @@ def salva(nome: str, valore: str) -> None:
     if _piattaforma() == "darwin":
         _portachiavi_salva(nome, valore)
         return
+    if nome == "telegram-token":
+        (host.cartella() / "telegram-autonomo.bin").unlink(missing_ok=True)
     _file(nome).parent.mkdir(parents=True, exist_ok=True)
     _file(nome).write_bytes(_dpapi(valore.encode("utf-8"), cifra=True))
 
@@ -127,6 +130,8 @@ def cancella(nome: str) -> bool:
     _controlla(nome)
     if _piattaforma() == "darwin":
         return _portachiavi_cancella(nome)
+    if nome == "telegram-token":
+        (host.cartella() / "telegram-autonomo.bin").unlink(missing_ok=True)
     try:
         _file(nome).unlink()
         return True

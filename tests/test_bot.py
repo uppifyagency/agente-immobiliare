@@ -134,7 +134,7 @@ def test_avvia_ps1_ha_percorsi_veri_tra_apici(monkeypatch, casa):
     assert nome == "avvia.ps1" and "{{" not in testo
     assert r"& 'C:\Programmi\Python 3.12\python.exe' -m motore.bot avvia" in testo
     assert f"$bot = '{a.telegram.cartella}'" in testo and f"$env:AGENTE_IMMOBILIARE_AGENZIA = '" in testo
-    assert "taskkill /T /F" in testo and "plugin:telegram@" in testo and bot.ATTIVITA in testo
+    assert "taskkill" not in testo and "motore.bot autonomo" in testo and bot.ATTIVITA in testo
     assert bot._ps("l'agenzia") == "'l''agenzia'"
 
 
@@ -205,14 +205,16 @@ def test_launchagent_si_installa_una_volta_e_si_ricarica_solo_se_cambia(monkeypa
     assert not file.exists() and not comandi.caricato
 
 
-def test_attivita_di_windows_all_accesso_e_ogni_5_minuti_un_giro_alla_volta(monkeypatch, casa):
+def test_attivita_di_windows_al_boot_e_ogni_5_minuti_un_giro_alla_volta(monkeypatch, casa):
     a = con_bot(monkeypatch, casa)
     comandi = Comandi()
     monkeypatch.setattr(bot, "_esegui", comandi)
+    monkeypatch.setattr(bot.segreti, "leggi", lambda nome: "prova")
+    monkeypatch.setattr("motore.bot_windows.prepara_token", lambda token: None)
     assert "registrata" in bot.installa_avvio(a, "win32")
     comando = comandi.fatti[-1][-1]
-    for pezzo in ("-AtLogOn", "-RepetitionInterval (New-TimeSpan -Minutes 5)", "-MultipleInstances IgnoreNew",
-                  "-LogonType Interactive", f"-TaskName '{bot.ATTIVITA}'", "-Force",
+    for pezzo in ("-AtStartup", "-RepetitionInterval (New-TimeSpan -Minutes 5)", "-MultipleInstances IgnoreNew",
+                  "-LogonType S4U", f"-TaskName '{bot.ATTIVITA}'", "-Force", "-Autonomo", "-RestartCount 3",
                   f'-File "{a.telegram.cartella / "avvia.ps1"}"'):
         assert pezzo in comando
     assert "aggiornata" in bot.installa_avvio(a, "win32")

@@ -225,7 +225,11 @@ def installa_bot(domande: Domande, a: agenzia.Agenzia) -> None:
                        "Rilancia la configurazione quando puoi.")
             return
         bot.accendi_qui(a)
-    if domande.si("Bot: installo l'avvio automatico (all'accesso al computer, e riparte da solo)?"):
+    if sys.platform == "win32":
+        domande.di("Per partire senza desktop salvo una copia del token Telegram cifrata per questo PC. "
+                   "Solo il tuo account ha accesso al file. Chi ne ottiene una copia sul PC può decifrarla.")
+    quando = "all’accensione, anche senza desktop" if sys.platform == "win32" else "all’accesso al computer"
+    if domande.si(f"Bot: installo l'avvio automatico ({quando}, e riparte da solo)?"):
         domande.di("Bot: avvio automatico " + bot.installa_avvio(a))
 
 def _elenco(testo: str) -> list[str]:
