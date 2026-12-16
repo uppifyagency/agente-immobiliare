@@ -44,3 +44,12 @@ La ripetizione offline sui medesimi dati e sulle copertine salvate ha prodotto g
 Una seconda prova via MCP su stdio, con configurazione sintetica e download HTTPS reale delle 22 copertine,
 ha conservato i 26 link senza errori di download. Il repository contiene solo casi sintetici per queste nuove prove. Il core non ha eseguito una nuova ricerca
 dal vivo per questa verifica.
+
+## Giro settimanale dalla versione 0.5.0
+
+Il [giro del Tavolare](plugin/skills/tavolare/references/giro.md) aggiunge raccolta incrementale per ufficio,
+unione pignoramenti, successioni, compravendite di cinque anni prima, registro unico e lista per nuda proprietà.
+Le prove in `tests/test_giro.py` usano dati sintetici e generano Excel reali. Coprono anche il recupero dopo
+interruzione, i GN uguali in uffici diversi, i destinatari ammessi e il blocco di consegne incomplete.
+La prova del comando completo simula portale, Claude Code e Drive. Non certifica la pianificazione Windows,
+la revisione di scansioni reali, il login SPID, gli invii Telegram o il caricamento su Drive in produzione.

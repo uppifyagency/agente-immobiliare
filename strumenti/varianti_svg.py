@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import pathlib
 import re
+import runpy
 import sys
 
 RADICE = pathlib.Path(__file__).resolve().parent.parent
@@ -21,7 +22,9 @@ SCURO = re.compile(r"@media \(prefers-color-scheme:dark\)\{(svg\{[^{}]*\})\}\n?"
 
 
 def varianti() -> dict[pathlib.Path, str]:
-    file = {}
+    # La copertina ha un generatore proprio e non parte da un SVG adattivo.
+    hero = runpy.run_path(str(TEMA / "hero.py"))
+    file = {TEMA / f"hero-{tema}.svg": hero["svg"](tema) for tema in hero["TEMI"]}
     for svg in sorted(IMG.glob("*.svg")):
         testo = svg.read_text(encoding="utf-8")
         if not SCURO.search(testo):

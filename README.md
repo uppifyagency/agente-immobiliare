@@ -103,6 +103,10 @@ L'agente legge le pratiche e riscrive il foglio Excel dei pignoramenti, tenendo 
 
 > «Aggiorna i pignoramenti e dimmi quali pratiche sono diventate ad alta priorità.»
 
+Con il [giro settimanale](plugin/skills/tavolare/references/giro.md) puoi riunire più uffici, seguire successioni
+e compravendite di cinque anni prima e incrociare i dati in un registro unico. La mappatura delle proprietà
+permette anche di preparare un foglio separato per la nuda proprietà.
+
 [Come si usa](docs/funzioni/tavolare.md)
 
 ### Si configura con una guida

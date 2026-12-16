@@ -1,6 +1,6 @@
 ---
 name: tavolare
-description: Aggiorna dal Tavolare FVG il foglio Excel dei pignoramenti dell'ufficio tavolare dell'agenzia (nuove pratiche, stati cambiati, importi, indirizzi) e lo mette nella cartella Google Drive dell'agenzia. Usala ogni settimana o quando qualcuno chiede "aggiorna i pignoramenti", "cosa c'è di nuovo al Tavolare", "il foglio dei pignoramenti", "ci sono pignoramenti nuovi?", "quando scade l'accesso al Tavolare?".
+description: Aggiorna dal Tavolare FVG il foglio Excel dei pignoramenti dell'ufficio tavolare dell'agenzia (nuove pratiche, stati cambiati, importi, indirizzi) e lo mette nella cartella Google Drive dell'agenzia. Usala anche per successioni, compravendite di cinque anni prima, registro unico e nuda proprietà. Usala ogni settimana o quando qualcuno chiede "aggiorna i pignoramenti", "cosa c'è di nuovo al Tavolare", "il foglio dei pignoramenti", "ci sono pignoramenti nuovi?", "quando scade l'accesso al Tavolare?".
 ---
 
 # Tavolare: il foglio dei pignoramenti
@@ -17,6 +17,13 @@ Configurazione: sezione `[tavolare]` di `agenzia.toml`, scritta dalla skill `con
   Friuli, Pontebba). Senza, passa `--ufficio` a ogni comando.
 - `persona_spid`: nome della persona dell'agenzia che fa il login SPID.
 - Dettagli, PDF e fogli vanno in `tavolare/` dentro la cartella di lavoro (`[cartelle] lavoro`).
+
+## Giro di più uffici
+
+Per il giro settimanale, le successioni, le compravendite di cinque anni prima, il registro unico e la nuda
+proprietà segui [la guida al giro](references/giro.md). Il comando completo gestisce già raccolta, revisione
+e consegna configurata. Non ripetere la consegna manuale. Per una richiesta di sola elaborazione usa
+`fogli` o il comando specifico per la nuda proprietà.
 
 ## Regole
 
